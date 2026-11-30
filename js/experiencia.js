@@ -293,6 +293,22 @@
   }
   window.APP = window.APP || {}; window.APP.hoverPlay = hoverPlay;
   $$("video[data-hover]").forEach(hoverPlay);
+  /* video[data-view]: corre solo mientras está en pantalla (silencio, en bucle) */
+  (function () {
+    var vs = $$("video[data-view]");
+    if (!vs.length || reduce || !("IntersectionObserver" in window)) return;
+    var saver = navigator.connection && navigator.connection.saveData;
+    if (saver) return;
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting) { if (v.preload === "none") v.preload = "auto"; var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: .45 });
+    vs.forEach(function (v) { vio.observe(v); });
+  })();
+
 
   /* ---------- 5 · Presentación: «¿Quién soy?» se arma y se desarma ---------- */
   var title = $("[data-kin]");
@@ -431,7 +447,7 @@
         return '<div class="sala-tt" data-i="' + i + '" aria-hidden="true"><span class="sala-k">' + esc(T("Escena")) + " " + pad(i + 1) + " · " + esc(d.anio || "") + "</span><h2>" + esc(d.titulo) + "</h2><p>" + esc(T("Aquí soy")) + " " + esc(T(d.soy || "")) + ".</p></div>";
       }).join("") +
       "</div>" +
-      '<div class="sala-top"><span class="label">' + esc(T("Capítulo 02 · Audiovisual")) + '</span><span class="sala-n" aria-hidden="true"><b id="sala-n">01</b> / <span id="sala-t">' + pad(LIST.length) + "</span></span></div>" +
+      '<div class="sala-top"><span class="label">' + esc(T("Capítulo 2 · Audiovisual")) + '</span><span class="sala-n" aria-hidden="true"><b id="sala-n">01</b> / <span id="sala-t">' + pad(LIST.length) + "</span></span></div>" +
       '<div class="sala-bot">' +
       '<button class="sala-nav prev" type="button"><small>← ' + esc(T("Anterior")) + '</small><b id="sala-pv"></b></button>' +
       '<div class="sala-mid"><p class="sala-meta" id="sala-meta"></p><a class="sala-go" id="sala-go" href="#">' + esc(T("Entrar a la escena")) + ' <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i></a></div>' +

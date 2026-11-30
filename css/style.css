@@ -2587,8 +2587,8 @@ a.cr-rl:hover i{transform:translateX(4px)}
 .fmx-h .fmx-txt .ch-btn{justify-self:end;align-self:end}
 .fmx-sc{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:var(--space-4)}
 .fmx-sc .fs{display:block;overflow:hidden;border-radius:var(--space-4);border:1px solid rgba(255,255,255,.16);background:#000;box-shadow:0 40px 70px -40px rgba(0,0,0,.9);position:relative}
-.fmx-sc .fs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
-.fmx-sc .fs:hover img{transform:scale(1.04)}
+.fmx-sc .fs :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.fmx-sc .fs:hover :is(img,video){transform:scale(1.04)}
 .fmx-sc .fs-a{grid-row:1/3;aspect-ratio:16/9}
 @media(max-width:900px){
   .fmx{padding-block:var(--space-7);gap:var(--space-5)}
@@ -2601,3 +2601,6 @@ a.cr-rl:hover i{transform:translateX(4px)}
   .fmx-sc .fs-a{grid-column:1/-1;grid-row:auto}
   .fmx-sc .fs-b,.fmx-sc .fs-c{aspect-ratio:16/9}
 }
+
+/* Capítulo: la palabra en grande, no el número suelto */
+.ch-n{font-size:clamp(1.9rem,4.4vw,3.6rem);line-height:1;white-space:nowrap;-webkit-text-stroke-width:1px}

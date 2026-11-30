@@ -17,6 +17,11 @@
   var lang = root.lang === "en" ? "en" : "es";
 
   var EN = {
+    "Capítulo 1": "Chapter 1",
+    "Capítulo 2": "Chapter 2",
+    "Capítulo 3": "Chapter 3",
+    "Capítulo 4": "Chapter 4",
+    "Capítulo 5": "Chapter 5",
     "Era un trabajo de clase, pero lo planteé como un programa de verdad: que alguien lo viera de principio a fin sin notar que es de universidad.": "It was a class assignment, but I treated it like a real show: so people would watch it start to finish without noticing it's a university project.",
     "Hice la dirección de fotografía, la cámara y la edición completa, con las decisiones de un programa que sale al aire.": "I did the cinematography, the camera work and the full edit, with the decisions of a show that goes on air.",
     "Cuidé cada plano y cada corte como si fuera para televisión.": "I treated every shot and every cut as if it were for television.",
@@ -27,10 +32,10 @@
     "Todos": "All",
     "Tipo de sitio": "Type of site",
     "Sitios": "Sites",
-    "Capítulo 03 · Diseño": "Chapter 03 · Design",
-    "Capítulo 04 · Web": "Chapter 04 · Web",
-    "Capítulo 05 · Contacto": "Chapter 05 · Contact",
-    "Capítulo 05 · Próxima escena": "Chapter 05 · Next scene",
+    "Capítulo 3 · Diseño": "Chapter 3 · Design",
+    "Capítulo 4 · Web": "Chapter 4 · Web",
+    "Capítulo 5 · Contacto": "Chapter 5 · Contact",
+    "Capítulo 5 · Próxima escena": "Chapter 5 · Next scene",
     "Diseño que se toca": "Design you can touch",
     "Marca, impresos y publicaciones. Ábrelos, gíralos y hojéalos: así se ven en la mesa, no en un PDF.": "Brand, print and publications. Open them, turn them and flip through them: this is how they look on the table, not in a PDF.",
     "Marca e impresos": "Brand and print",
@@ -83,7 +88,7 @@
     /* ---------- marco común ---------- */
     /* ---------- web ---------- */
     "Sitios que se navegan": "Sites you can browse",
-    "Capítulo 05 · Web": "Chapter 05 · Web",
+    "Capítulo 5 · Web": "Chapter 5 · Web",
     "Sitios que se navegan.": "Sites you can browse.",
     "Unos los hice de cero; a otros les sumé páginas.": "Some I built from scratch; to others I added pages.",
     "Cada pantalla abre el sitio en vivo, en una pestaña nueva.": "Each screen opens the live site in a new tab.",
@@ -142,9 +147,9 @@
     "y no supe responder con un solo oficio. Así que respondo con proyectos: grabo": "and I couldn't answer with a single craft. So I answer with projects: I shoot",
     ", edito": ", I edit",
     "y cuento historias": "and I tell stories",
-    "Capítulo 01 · Sobre mí": "Chapter 01 · About",
-    "Capítulo 06 · Contacto": "Chapter 06 · Contact",
-    "Capítulo 06 · Próxima escena": "Chapter 06 · Next scene",
+    "Capítulo 1 · Sobre mí": "Chapter 1 · About",
+    "Capítulo 6 · Contacto": "Chapter 6 · Contact",
+    "Capítulo 6 · Próxima escena": "Chapter 6 · Next scene",
     "Conoce el origen": "Meet the origin",
     "Entrar a la sala de proyección": "Enter the screening room",
     "Ver los impresos": "See the print work",
@@ -400,7 +405,7 @@
 
     /* ---------- audiovisual ---------- */
     "Audiovisual · Alex Pino": "Film & video · Alex Pino",
-    "Capítulo 02 · Audiovisual": "Chapter 02 · Film & video",
+    "Capítulo 2 · Audiovisual": "Chapter 2 · Film & video",
     "Cinco escenas.": "Five scenes.",
     "Un papel distinto en cada una.": "A different role in each one.",
     "Entra a la que te llame, o filtra por el oficio que buscas.": "Step into the one that calls you, or filter by the craft you need.",
@@ -441,7 +446,7 @@
 
     /* ---------- gráfico ---------- */
     "Gráfico · Alex Pino": "Graphic · Alex Pino",
-    "Capítulo 03 · Gráfico": "Chapter 03 · Graphic",
+    "Capítulo 3 · Gráfico": "Chapter 3 · Graphic",
     "Impresos que se tocan": "Print you can touch",
     "Ábrelos, gíralos y hojéalos. Así se ven en la mesa, no en un PDF.": "Open them, turn them, flip through them. This is how they look on the table, not in a PDF.",
     "Piezas": "Pieces",
@@ -490,7 +495,7 @@
 
     /* ---------- editorial ---------- */
     "Editorial · Alex Pino": "Editorial · Alex Pino",
-    "Capítulo 04 · Editorial": "Chapter 04 · Editorial",
+    "Capítulo 4 · Editorial": "Chapter 4 · Editorial",
     "Publicaciones para hojear": "Publications to flip through",
     "Escoge una de la estantería y pasa las páginas: con el cursor, arrastrando o con las flechas.": "Pick one from the shelf and turn the pages: with the cursor, by dragging, or with the arrow keys.",
     "Catálogo de moda": "Fashion catalog",
