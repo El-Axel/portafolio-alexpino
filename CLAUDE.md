@@ -33,7 +33,7 @@
 - HTML, CSS y JavaScript sin frameworks ni build. Los scripts son clásicos (no módulos); se prueba con Live Server.
 - Páginas:
   - `index.html` (Inicio: claqueta REC, portada con la cámara jugable, cifras, Escenas, Quién soy en corto, Más trabajo, llamado a contacto)
-  - `sobre-mi.html`, `audiovisual.html`, `grafico.html`, `editorial.html`, `contacto.html`, `404.html`
+  - `sobre-mi.html`, `audiovisual.html`, `diseno.html` (Gráfico + Editorial en una página con pestañas; `grafico.html` y `editorial.html` solo redirigen), `web.html`, `contacto.html`, `404.html`
   - una por proyecto: `proyecto-austin.html`, `proyecto-la-cepa.html`, `proyecto-telecafe.html`, `proyecto-paisajes-intimos.html`, `proyecto-nos-fui-pues-mijo.html`. Cada una es casi vacía (`<body data-page="proyecto" data-id="...">`) y la arma `js/proyecto.js`.
 - `js/data.js`: TODO el contenido. Cada proyecto tiene `pagina` (su archivo) y `set` (su puesta en escena). Cada pieza de Gráfico tiene `vitrina`.
 - `js/shell.js`: barra superior, fondo, pie, créditos finales, visor y ayudas de TODAS las páginas. Se cambian aquí una sola vez.
@@ -100,8 +100,8 @@
 
 ## Pendientes que dependen de Alex
 - Nos fui pues mijo:
-  - YouTube bloquea el video fuera de su página por una canción con derechos (LatinAutor - UMPG). Por eso tiene `embed: false` y muestra un botón para verlo allá. Para que se reproduzca dentro del sitio, Alex tiene que subir una versión sin esa canción o un mp4 de su parte;
-  - problema, proceso, solución y resultado (hoy vacíos; el caso no se muestra);
+  - (LISTO PARA ACTIVAR: ver tools/nosfui/LEEME.md) YouTube bloquea el video fuera de su página por una canción con derechos (LatinAutor - UMPG). Por eso tiene `embed: false` y muestra un botón para verlo allá. Para que se reproduzca dentro del sitio, Alex tiene que subir una versión sin esa canción o un mp4 de su parte;
+  - caso (propuesta C, nov. 2026, ya cargado): confirmar nombre del evento del Colombo y duración del magazine si quiere sumarlos;
   - los bloques del magazine con su segundo de inicio, para la escaleta;
   - los segundos de `camaras` (los monitores CAM 1-3 muestran el magazine desde 40:25, 43:25 y 47:25; ajustarlos a momentos buenos);
   - confirmar la frase "Aquí soy…".
@@ -145,7 +145,7 @@
 
 ## Vidrio y sección Web
 - Sección 31 de style.css: vidrio esmerilado (tokens `--gl-fill`, `--gl-hi`, `--gl-rim`, `--gl-drop`) aplicado con un solo `:is(...)` a paneles, chips, botones, barra lateral. Versión clara con los mismos tokens bajo `html[data-theme="light"]`; gen_light.py no regenera esas reglas.
-- web.html (Capítulo 05 · Web): datos en `D.web` (grupo "cero" = hechas de cero en código; "modificadas" = WordPress + Elementor), render en experiencia.js §8, CSS sección 32. Capturas en assets/web (primer pantallazo, 1280 px). Contacto pasó a ser 06 en el menú; atajos 1–6.
+- web.html (Capítulo 04 · Web): escenario con ventana + tira (experiencia.js §8, CSS «Web: escenario»), filtros Todos / «Las programé yo» / «Páginas que sumé»; datos en `D.web` (grupo "cero" = programadas por Alex; "modificadas" = WordPress + Elementor), render en experiencia.js §8, CSS sección 32. Capturas en assets/web (primer pantallazo, 1280 px). Contacto pasó a ser 06 en el menú; atajos 1–6.
 - Mis Finanzas va sin captura a propósito: la app abierta mostraba datos personales de Alex. Tarjeta tipográfica hasta que él mande una captura con datos de ejemplo.
 - Pregón de la plaza = Escena 06 (proyecto universitario; cámara, dirección de fotografía y producción de las cápsulas + la web). El podcast NO se menciona (pedido de Alex). Sin cifra: el resultado es el tráiler publicado y el sitio en línea. El número de escenas en el Inicio sale de `D.destacados.length` (`--n`).
 
@@ -160,7 +160,7 @@
 - cursors.js: las cifras de la portada tienen red de seguridad (si el cursor no las anima en 6 s, cuentan solas).
 
 ## Recorrido lineal (pedido de Alex: que el visitante no se salte capítulos)
-- Orden: Inicio → Sobre mí (01) → Audiovisual (02) → Gráfico (03) → Editorial (04) → Web (05) → Contacto (06). Lista CHAPS en experiencia.js §10.
+- Orden: Inicio → Sobre mí (01) → Audiovisual (02) → Diseño (03: Marca e impresos + Editorial) → Web (04) → Contacto (05). Atajos 1–5. Lista CHAPS en experiencia.js §10.
 - La portada es un tráiler por capítulos (`.chap#cap-0n`, data-chap, data-light). Ningún elemento de la portada lleva directo a un proyecto: el programa de escenas lleva a `audiovisual.html?e=N` (la sala abre en esa escena). Las cifras ya no son enlaces.
 - Capítulo 01: frase con imágenes dentro (`[data-words]` + `.pill`, referencia Hero Studio); las palabras se encienden con el scroll. Si se cambia el texto, actualizar los fragmentos en i18n.js (se traducen antes de partir en palabras).
 - Capítulos 03–05 (adelantos, elegidos por Alex en el artifact «Home con profundidad», nov. 2026):

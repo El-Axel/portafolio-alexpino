@@ -28,7 +28,7 @@
   /* ---------- 1 · Escena actual en la barra lateral ---------- */
   var scene = $("#rail-scene");
   if (scene) {
-    var names = { "inicio": "Escena 00 · Inicio", "sobre-mi": "El origen", "audiovisual": "Escenas", "grafico": "Gráfico", "editorial": "Editorial", "web": "Web", "contacto": "Próxima escena", "404": "Toma perdida" };
+    var names = { "inicio": "Escena 00 · Inicio", "sobre-mi": "El origen", "audiovisual": "Escenas", "diseno": "Diseño", "web": "Web", "contacto": "Próxima escena", "404": "Toma perdida" };
     var label = names[page] || "";
     if (page === "proyecto") {
       var id = body.dataset.id, i = LIST.findIndex(function (d) { return d.id === id; });
@@ -58,8 +58,8 @@
   // el «look» de cada capítulo: ajustes de cámara que cambian al elegirlo (decoración de la interfaz, no datos de Alex)
   var CAM_LOOK = {
     "inicio": ["800", "5600K", "f/2.8", "180°", "0.6", "35 mm"], "sobre-mi": ["640", "4300K", "f/1.8", "180°", "0.3", "50 mm"],
-    "audiovisual": ["800", "5600K", "f/2.8", "180°", "0.9", "24 mm"], "grafico": ["400", "5000K", "f/5.6", "172.8°", "CLEAR", "100 mm"],
-    "editorial": ["400", "3200K", "f/4", "180°", "0.3", "50 mm"], "web": ["1600", "6500K", "f/2", "90°", "CLEAR", "35 mm"],
+    "audiovisual": ["800", "5600K", "f/2.8", "180°", "0.9", "24 mm"], "diseno": ["400", "4200K", "f/4", "176°", "CLEAR", "75 mm"],
+    "web": ["1600", "6500K", "f/2", "90°", "CLEAR", "35 mm"],
     "contacto": ["800", "3200K", "f/1.4", "180°", "0.6", "85 mm"]
   };
   var camKeys = ["iso", "wb", "f", "sh", "nd", "lens"], camHist = $("#cam-hist"), camLuma = {};
@@ -514,38 +514,65 @@
     if (cur > 0) setTimeout(function () { sala.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }, 400);
   }
 
-  /* ---------- 8 · Web: cada sitio en su ventana, con lo que hice y con qué ---------- */
+  /* ---------- 7b · Reels en un carril con flechas (pedido: menos muro, más fluido) ---------- */
+  (function () {
+    var rl = $("#reels"); if (page !== "audiovisual" || !rl) return;
+    var wrap = rl.parentNode, nav = document.createElement("div");
+    nav.className = "reels-nav";
+    nav.innerHTML = '<button type="button" class="rn-p" aria-label="' + esc(T("Anterior")) + '">←</button><button type="button" class="rn-n" aria-label="' + esc(T("Siguiente")) + '">→</button>';
+    wrap.insertBefore(nav, rl);
+    var by = function (d) { var r = $(".reel", rl); rl.scrollBy({ left: d * ((r ? r.offsetWidth : 200) + 24) * 2, behavior: reduce ? "auto" : "smooth" }); };
+    $(".rn-p", nav).addEventListener("click", function () { by(-1); });
+    $(".rn-n", nav).addEventListener("click", function () { by(1); });
+  })();
+
+  /* ---------- 8 · Web: un escenario con el sitio en su ventana y la tira para elegir ----------
+     Filtros: todos · las programé yo · páginas que sumé. Flechas del teclado y de la tira. */
   var websEl = $("#webs");
   if (page === "web" && websEl && D.web) {
-    var GROUPS = [
-      ["cero", "Hechas de cero", "Diseño y código míos, de principio a fin"],
-      ["modificadas", "Páginas que sumé", "Sitios de otros: home, páginas y micrositios en WordPress + Elementor"]
-    ];
     var host = function (u) { try { var x = new URL(u); return x.host.replace(/^www\./, "") + (x.pathname.length > 1 ? x.pathname.replace(/\/$/, "") : ""); } catch (e) { return u; } };
-    var k = 0;
-    websEl.innerHTML = GROUPS.map(function (g, gi) {
-      var items = D.web.filter(function (w) { return w.grupo === g[0]; });
-      if (!items.length) return "";
-      return '<div class="wb-group"><header class="bhead reveal"><span class="kf"></span><h2>' + esc(T(g[1])) + '</h2><p class="label">' + esc(T(g[2])) + '</p><span class="tcode">' + pad(gi + 1) + "</span></header>" +
-        items.map(function (w) {
-          k++;
-          var scr = w.img
-            ? '<img src="' + esc(w.img) + '" alt="' + esc(T("Captura de") + " " + w.titulo) + '" loading="lazy">'
-            : '<span class="wb-tile"><b>' + esc(w.titulo) + "</b><small>" + esc(T(w.tipo)) + "</small></span>";
-          return '<article class="wb reveal">' +
-            '<a class="wb-win" href="' + esc(w.url) + '" target="_blank" rel="noopener" aria-label="' + esc(T("Abrir") + " " + w.titulo + " " + T("en una pestaña nueva")) + '">' +
-            '<span class="wb-bar" aria-hidden="true"><i></i><i></i><i></i><span class="wb-url">' + esc(host(w.url)) + '</span><span class="wb-go">' + esc(T("Abrir")) + ' ↗</span></span>' +
-            '<span class="wb-scr">' + scr + "</span></a>" +
-            '<div class="wb-meta"><p class="label"><span class="wb-n">' + pad(k) + "</span>" + esc(T(w.tipo)) + "</p><h3>" + esc(w.titulo) + "</h3>" +
-            '<dl class="ficha"><div><dt>' + esc(T("Lo que hice")) + "</dt><dd>" + esc(T(w.hice)) + "</dd></div><div><dt>" + esc(T("Con qué")) + "</dt><dd>" + esc(T(w.con)) + "</dd></div>" +
-            (w.anio ? "<div><dt>" + esc(T("Año")) + "</dt><dd>" + esc(w.anio) + "</dd></div>" : "") + "</dl>" +
-            '<p class="wb-why">' + esc(T(w.funciona)) + "</p>" +
-            '<a class="plink" href="' + esc(w.url) + '" target="_blank" rel="noopener">' + esc(T("Ver en vivo")) + " ↗</a></div></article>";
-        }).join("") + "</div>";
-    }).join("");
-    var wr = $$(".reveal", websEl);
-    if (reduce || !("IntersectionObserver" in window)) wr.forEach(function (r) { r.classList.add("in"); });
-    else { var wio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); wio.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" }); wr.forEach(function (r) { wio.observe(r); }); }
+    var FILT = [["todos", "Todos"], ["cero", "Las programé yo"], ["modificadas", "Páginas que sumé"]];
+    var WL = D.web.slice(), wcur = 0, wf = "todos";
+    var vis = function () { return WL.filter(function (w) { return wf === "todos" || w.grupo === wf; }); };
+    var scrOf = function (w) {
+      return w.img ? '<img src="' + esc(w.img) + '" alt="' + esc(T("Captura de") + " " + w.titulo) + '">'
+        : '<span class="wb-tile"><b>' + esc(w.titulo) + "</b><small>" + esc(T(w.tipo)) + "</small></span>";
+    };
+    websEl.innerHTML =
+      '<div class="wx-filt" role="tablist" aria-label="' + esc(T("Tipo de sitio")) + '">' + FILT.map(function (f, i) {
+        return '<button type="button" role="tab" class="wx-f' + (i === 0 ? " on" : "") + '" data-f="' + f[0] + '" aria-selected="' + (i === 0) + '">' + esc(T(f[1])) + "</button>";
+      }).join("") + "</div>" +
+      '<div class="wx-main"><a class="wx-win" id="wx-win" target="_blank" rel="noopener"><span class="wb-bar" aria-hidden="true"><i></i><i></i><i></i><span class="wb-url" id="wx-url"></span><span class="wb-go">' + esc(T("Abrir")) + ' ↗</span></span><span class="wx-scr" id="wx-scr"></span></a>' +
+      '<div class="wx-info" id="wx-info" aria-live="polite"></div></div>' +
+      '<div class="wx-strip" id="wx-strip" role="tablist" aria-label="' + esc(T("Sitios")) + '"></div>';
+    var winEl = $("#wx-win"), urlEl = $("#wx-url"), scrEl = $("#wx-scr"), infoEl = $("#wx-info"), stripEl = $("#wx-strip");
+    var drawWeb = function (swap) {
+      var L = vis(); if (wcur >= L.length) wcur = 0; var w = L[wcur];
+      winEl.href = w.url; winEl.setAttribute("aria-label", T("Abrir") + " " + w.titulo + " " + T("en una pestaña nueva")); urlEl.textContent = host(w.url);
+      var paint = function () {
+        scrEl.innerHTML = scrOf(w);
+        infoEl.innerHTML = '<p class="label"><span class="wb-n">' + pad(wcur + 1) + " / " + pad(L.length) + "</span>" + esc(T(w.tipo)) + "</p><h2>" + esc(w.titulo) + "</h2>" +
+          '<dl class="ficha"><div><dt>' + esc(T("Lo que hice")) + "</dt><dd>" + esc(T(w.hice)) + "</dd></div><div><dt>" + esc(T("Con qué")) + "</dt><dd>" + esc(T(w.con)) + "</dd></div>" +
+          (w.anio ? "<div><dt>" + esc(T("Año")) + "</dt><dd>" + esc(w.anio) + "</dd></div>" : "") + "</dl>" +
+          '<p class="wb-why">' + esc(T(w.funciona)) + '</p><a class="btn primary" href="' + esc(w.url) + '" target="_blank" rel="noopener">' + esc(T("Ver en vivo")) + " ↗</a>";
+        winEl.classList.remove("wx-in"); infoEl.classList.remove("wx-in"); void winEl.offsetWidth; winEl.classList.add("wx-in"); infoEl.classList.add("wx-in");
+      };
+      if (swap && !reduce) { winEl.classList.add("wx-out"); setTimeout(function () { winEl.classList.remove("wx-out"); paint(); }, 160); } else paint();
+      stripEl.innerHTML = L.map(function (s, i) {
+        return '<button type="button" role="tab" class="wx-t' + (i === wcur ? " on" : "") + '" data-i="' + i + '" aria-selected="' + (i === wcur) + '" aria-label="' + esc(s.titulo) + '"><span class="wx-th">' + scrOf(s) + "</span><b>" + esc(s.titulo) + "</b></button>";
+      }).join("");
+    };
+    stripEl.addEventListener("click", function (e) { var b = e.target.closest(".wx-t"); if (b) { wcur = +b.dataset.i; drawWeb(true); } });
+    $(".wx-filt", websEl).addEventListener("click", function (e) {
+      var b = e.target.closest(".wx-f"); if (!b) return; wf = b.dataset.f; wcur = 0;
+      $$(".wx-f", websEl).forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
+      drawWeb(true);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (html.classList.contains("menu-open") || e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test((e.target.tagName || ""))) return;
+      var n = vis().length; if (e.key === "ArrowRight") { wcur = (wcur + 1) % n; drawWeb(true); } else if (e.key === "ArrowLeft") { wcur = (wcur - 1 + n) % n; drawWeb(true); }
+    });
+    drawWeb(false);
   }
 
   /* ---------- 9 · La luz de set: una sola luz suave que sigue a la sección ----------
@@ -569,15 +596,14 @@
   /* ---------- 10 · Recorrido lineal ----------
      La portada es un tráiler por capítulos (cada uno lleva a su página) y
      cada página termina con «Siguiente capítulo». Así el visitante sigue un
-     orden: Inicio → Sobre mí → Audiovisual → Gráfico → Editorial → Web → Contacto. */
+     orden: Inicio → Sobre mí → Audiovisual → Diseño → Web → Contacto. */
   var CHAPS = [
     ["index.html", "inicio", "00", "Inicio", "¿Quién soy?"],
     ["sobre-mi.html", "sobre-mi", "01", "Sobre mí", "El origen"],
     ["audiovisual.html", "audiovisual", "02", "Audiovisual", "Seis escenas"],
-    ["grafico.html", "grafico", "03", "Diseño gráfico", "Cartas, habladores y marcas"],
-    ["editorial.html", "editorial", "04", "Editorial", "Publicaciones para hojear"],
-    ["web.html", "web", "05", "Web", "Sitios que se navegan"],
-    ["contacto.html", "contacto", "06", "Contacto", "Próxima escena"]
+    ["diseno.html", "diseno", "03", "Diseño", "Marca, impresos y editorial"],
+    ["web.html", "web", "04", "Web", "Sitios que se navegan"],
+    ["contacto.html", "contacto", "05", "Contacto", "Próxima escena"]
   ];
   var chIdx = -1; CHAPS.forEach(function (c, i) { if (c[1] === page) chIdx = i; });
   var mainEl = $("main");
@@ -624,7 +650,7 @@
         var P = mrPubs[k]; if (!P) return;
         var w = mrW * o.w, hh = w / (2 * P.ar), x0 = mrW * o.x, y0 = mrH * o.y, a = P.pg[o.i] || P.pg[1], b = P.pg[o.i + 1] || null;
         h += '<span class="mr-cv" style="left:' + (x0 + w * .62) + "px;top:" + (y0 - hh * .1) + "px;width:" + w / 2 + "px;height:" + hh + "px;transform:rotate(" + (o.r + 7) + "deg);" + mrBg(P.pg[0]) + '"></span>';
-        h += '<a class="mr-it" href="editorial.html" aria-label="' + esc(P.b.titulo) + '" style="left:' + x0 + "px;top:" + y0 + "px;width:" + w + "px;height:" + hh + "px;transform:rotate(" + o.r + 'deg)"><span style="' + mrBg(a) + '"></span><span style="' + (b ? mrBg(b) : "") + '"></span></a>';
+        h += '<a class="mr-it" href="diseno.html#editorial" aria-label="' + esc(P.b.titulo) + '" style="left:' + x0 + "px;top:" + y0 + "px;width:" + w + "px;height:" + hh + "px;transform:rotate(" + o.r + 'deg)"><span style="' + mrBg(a) + '"></span><span style="' + (b ? mrBg(b) : "") + '"></span></a>';
         h += '<span class="mr-tag" style="left:' + (x0 + w * .04) + "px;top:" + (y0 + hh + 10) + "px;transform:rotate(" + o.r * .6 + 'deg)">' + esc(P.b.titulo) + "<small>" + esc(P.b.tipo) + "</small></span>";
       });
       mrMat.innerHTML = h;

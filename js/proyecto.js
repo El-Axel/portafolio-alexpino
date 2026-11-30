@@ -144,8 +144,8 @@
     var habl = (D.grafico || []).filter(function (g) { return g.id === "hablador"; })[0];
     var mesa = carta || habl ? '<section class="wrap enmesa reveal"><header class="bhead"><span class="kf"></span><h2>Y en la mesa</h2><p class="label">El mismo hotel, en impreso</p><span class="tcode">' + n + "</span></header>" +
       '<div class="ruler" aria-hidden="true"></div><div class="em-row">' +
-      (carta ? '<a class="em-item" href="grafico.html#carta-la-cepa"><span class="em-pic menu"><img src="' + esc(carta.paginas[0]) + '" alt=""><img src="' + esc(carta.paginas[2] || carta.paginas[1]) + '" alt=""></span><b>Carta del restaurante</b><small>Hojéala →</small></a>' : "") +
-      (habl ? '<a class="em-item" href="grafico.html#hablador"><span class="em-pic tent"><img src="' + esc(habl.imagenes[0]) + '" alt=""></span><b>Hablador de mesa</b><small>Gíralo →</small></a>' : "") +
+      (carta ? '<a class="em-item" href="diseno.html#carta-la-cepa"><span class="em-pic menu"><img src="' + esc(carta.paginas[0]) + '" alt=""><img src="' + esc(carta.paginas[2] || carta.paginas[1]) + '" alt=""></span><b>Carta del restaurante</b><small>Hojéala →</small></a>' : "") +
+      (habl ? '<a class="em-item" href="diseno.html#hablador"><span class="em-pic tent"><img src="' + esc(habl.imagenes[0]) + '" alt=""></span><b>Hablador de mesa</b><small>Gíralo →</small></a>' : "") +
       "</div></section>" : "";
     return '<section class="stage wrap"><div class="phones-row">' + phones + "</div>" +
       '<p class="stage-note">Así se ven en el celular de quien va a reservar. Toca uno para verlo con sonido.</p></section>' + mesa;
@@ -249,7 +249,16 @@
     });
     // las cámaras muestran el magazine de verdad (en silencio), solo en pantallas grandes
     var feeds = $$(".cam-feed");
-    if (v.embed === false) {
+    if (v.tipo === "local") {
+      // video propio (mp4): cada cámara es el mismo archivo, en silencio, desde su segundo
+      if (feeds.length && fine && !U.saveData && !reduce) feeds.forEach(function (f) {
+        var m = document.createElement("video"); m.muted = true; m.loop = true; m.playsInline = true; m.preload = "metadata"; m.setAttribute("aria-hidden", "true");
+        m.src = v.src + "#t=" + Math.max(0, +f.dataset.t);
+        m.addEventListener("loadeddata", function () { var q = m.play(); if (q && q.catch) q.catch(function () {}); });
+        f.appendChild(m); f.closest(".cam").classList.add("feed");
+      });
+      else feeds.forEach(function (f) { f.closest(".cam").classList.add("feed"); });
+    } else if (v.embed === false) {
       // sin embebido: cada cámara muestra un fotograma real del magazine
       feeds.forEach(function (f, i) {
         f.innerHTML = '<img src="https://i.ytimg.com/vi/' + esc(v.id) + "/hq" + ((i % 3) + 1) + '.jpg" alt="" loading="lazy">';

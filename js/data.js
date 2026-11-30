@@ -50,6 +50,13 @@ window.PORTFOLIO = {
     negativa: 2,
     /* el CV en PDF (lo genera tools/cv.html; ver CLAUDE.md) */
     cv: "assets/cv/CV-Alex-Pino.pdf",
+    hago: [
+      { k: "vertical", nombre: "Contenido vertical", texto: "Reels y videos cortos para Meta y TikTok, pensados para que el primer segundo enganche.", verbos: "Grabo · Edito", ejemplos: ["La Cepa · Hotel Pinares Plaza", "San Isidro · Puerto Caldas"], resultado: "+40 % en reservas · La Cepa", href: "audiovisual.html#reels-wrap", fmt: "v", imgs: ["assets/poster/la-cepa-vacaciones.jpg", "assets/poster/san-isidro.jpg", "assets/poster/video-corto-web.jpg", "assets/poster/corto-03.jpg"] },
+      { k: "horizontal", nombre: "Contenido horizontal", texto: "Documental, magazine, YouTube y televisión: historias largas que se sostienen con ritmo.", verbos: "Grabo · Edito · Cuento", ejemplos: ["Por encima de la mesa · Telecafé", "Nos fui pues mijo", "Pregón de la plaza", "Austin Marchese"], resultado: "Al aire en Telecafé · +80.000 seguidores en 4 meses (Austin)", href: "audiovisual.html", fmt: "h", imgs: ["assets/poster/por-encima-de-la-mesa.jpg", "assets/poster/sala-nosfui.jpg", "assets/poster/sala-pregon.jpg", "assets/poster/sala-austin.jpg"] },
+      { k: "diseno", nombre: "Diseño", texto: "Marca, impresos y editorial con la misma línea que el video: carta, hablador, manual de marca y piezas para redes.", verbos: "Cuento", ejemplos: ["Carta y hablador de La Cepa", "Bai Rural", "Arbórea"], resultado: "", href: "diseno.html", fmt: "s", imgs: ["assets/grafico/carta-la-cepa/p01.jpg", "assets/grafico/bai-rural/portada.jpg", "assets/grafico/arborea/p01.jpg", "assets/grafico/importadora-maka/p01.jpg"] },
+      { k: "fotografia", nombre: "Fotografía", texto: "Dirección de fotografía en rodaje y foto fija en set.", verbos: "Grabo", ejemplos: ["Dirección de fotografía en Nos fui pues mijo y Pregón de la plaza", "Foto fija en Por encima de la mesa"], resultado: "", href: "audiovisual.html", fmt: "h", imgs: ["assets/poster/sala-paisajes.jpg", "assets/poster/sala-pregon.jpg"] },
+      { k: "web", nombre: "Web", texto: "Sitios hechos en código y páginas en WordPress que se ven bien y cargan rápido.", verbos: "Cuento", ejemplos: ["Pregón de la plaza", "Gladys del Campo", "Audigesco"], resultado: "", href: "web.html", fmt: "h", imgs: ["assets/web/pregon-web.jpg", "assets/web/gladys.jpg", "assets/web/audigesco.jpg", "assets/web/claqueta.jpg"] }
+    ],
     herramientas: ["Premiere Pro", "DaVinci Resolve", "After Effects", "Photoshop", "Illustrator", "Figma"],
 
     /* Fuera de cámara: lo que te gusta cuando no estás grabando (música, fútbol, cine…).
@@ -98,6 +105,60 @@ window.PORTFOLIO = {
                    poster: "assets/poster/la-cepa-vacaciones.jpg" }
      Para tener los dos en un caso, usa una lista: comparar: [ {...}, {...} ] */
   destacados: [
+    {
+      id: "pregon",
+      sala: "assets/poster/sala-pregon.jpg",
+      pagina: "proyecto-pregon-de-la-plaza.html",
+      set: "cine",
+      titulo: "Pregón de la plaza",
+      cliente: "Proyecto universitario",
+      anio: "2026",
+      roles: ["Cámara", "Dirección de fotografía", "Producción"],
+      soy: "el que lleva la cámara a la plaza",
+      formato: "Cápsulas documentales · Web",
+      hice: ["Fui camarógrafo y director de fotografía de las cápsulas documentales.", "Produje el rodaje en las plazas de mercado.", "Diseñé y programé el sitio web del proyecto."],
+      cifra: "",
+      cifraTexto: "Cápsulas documentales y sitio web",
+      descripcion: "Cámara, dirección de fotografía y producción de cápsulas documentales sobre las plazas de mercado del Eje Cafetero, y el sitio web del proyecto.",
+      caso: {
+        problema: "Las plazas de mercado del Eje Cafetero son memoria viva, pero desde afuera solo parecen ruido y desorden.",
+        proceso: "Rodaje en las plazas, con la gente que las mueve, para unas cápsulas documentales.",
+        solucion: "Cápsulas con la imagen al servicio de la gente de la plaza, y un sitio web que las reúne con el archivo visual y el mapa de las plazas.",
+        resultado: "El tráiler de las cápsulas está publicado y el sitio está en línea con 14 plazas mapeadas."
+      },
+      videos: [
+        { tipo: "youtube", id: "9jISh5-TYGk", titulo: "Tráiler de las cápsulas" }
+      ],
+      verTambien: { href: "web.html", texto: "Ver el sitio web del proyecto" }
+    },
+    {
+      id: "nosfui",
+      sala: "assets/poster/sala-nosfui.jpg",
+      pagina: "proyecto-nos-fui-pues-mijo.html",
+      set: "control",
+      titulo: "Nos fui pues mijo",
+      cliente: "Proyecto académico · Diseño Crossmedia, 5.º semestre",
+      anio: "2025",
+      roles: ["Dirección de fotografía", "Cámara", "Edición"],
+      soy: "el que arma un programa entero, del lente a la línea de tiempo",
+      formato: "Magazine",
+      hice: ["Dirigí la fotografía del magazine.", "Operé la cámara.", "Edité el programa completo."],
+      cifra: "",
+      cifraTexto: "Magazine completo",
+      descripcion: "Magazine: dirección de fotografía, cámara y edición.",
+      /* PENDIENTE (Alex): problema, proceso, solución y resultado. Mientras estén vacíos, no se muestran. */
+      caso: { problema: "Era un trabajo de clase, pero lo planteé como un programa de verdad: que alguien lo viera de principio a fin sin notar que es de universidad.", proceso: "Hice la dirección de fotografía, la cámara y la edición completa, con las decisiones de un programa que sale al aire.", solucion: "Cuidé cada plano y cada corte como si fuera para televisión.", resultado: "El Colombo lleno viendo el magazine." },
+      /* Bloques del magazine para los monitores de la sala de control: { titulo, t } con t en segundos.
+         El primero es donde arranca el magazine dentro del video (39:25). Agrega más bloques cuando los tengas. */
+      bloques: [{ titulo: "Arranca el magazine", t: 2365 }],
+      /* Cámaras de la sala de control: cada una muestra el magazine desde un segundo distinto
+         y al tocarla "corta" el programa a ese momento. Ajusta "t" (en segundos) a los momentos que quieras mostrar. */
+      camaras: [{ rol: "Dirección de fotografía", t: 2425 }, { rol: "Cámara", t: 2605 }, { rol: "Edición", t: 2845 }],
+      /* embed: false → YouTube bloquea este video fuera de su página por una canción con derechos
+         (reclamo de LatinAutor - UMPG). El sitio lo muestra con vista previa y un botón para verlo en YouTube.
+         Si subes una versión sin esa canción (o un mp4 en assets/video), quita "embed: false" o cambia el video. */
+      videos: [{ tipo: "local", src: "assets/video/nosfui-avance.mp4", poster: "assets/poster/nosfui-avance.jpg", titulo: "Avance del magazine" }, { tipo: "youtube", id: "pH4I3-CPcwU", inicio: 2365, embed: false, titulo: "Nos fui pues mijo" }]
+    },
     {
       id: "austin",
       sala: "assets/poster/sala-austin.jpg",
@@ -154,35 +215,7 @@ window.PORTFOLIO = {
         { tipo: "local", vertical: true, src: "assets/video/corto-03.mp4", poster: "assets/poster/corto-03.jpg", titulo: "Cocina y barra" },
         { tipo: "local", vertical: true, src: "assets/video/corto-05.mp4", poster: "assets/poster/corto-05.jpg", titulo: "Sabores que cuentan historias" }
       ],
-      verTambien: { texto: "Ver la carta y el hablador", href: "grafico.html#carta-la-cepa" }
-    },
-    {
-      id: "telecafe",
-      sala: "assets/poster/por-encima-de-la-mesa.jpg",
-      pagina: "proyecto-telecafe.html",
-      set: "television",
-      // fotogramas sacados del tráiler (no son la foto fija; si tienes la foto fija, ponla en "fotos")
-      fotogramas: ["assets/telecafe/f01.jpg", "assets/telecafe/f02.jpg", "assets/telecafe/f03.jpg", "assets/telecafe/f04.jpg", "assets/telecafe/f05.jpg", "assets/telecafe/f06.jpg", "assets/telecafe/f07.jpg", "assets/telecafe/f08.jpg", "assets/telecafe/f09.jpg", "assets/telecafe/f10.jpg", "assets/telecafe/f11.jpg", "assets/telecafe/f12.jpg"],
-      fotos: [],            // foto fija del set: agrega aquí las rutas cuando las tengas
-      titulo: "Por encima de la mesa",
-      cliente: "Telecafé · InsignVisualMedia",
-      anio: "2026",
-      roles: ["Edición", "Foto fija", "Making of"],
-      soy: "el que cuida la historia hasta que llega a la televisión",
-      formato: "Serie documental para televisión abierta",
-      hice: ["Edité los capítulos de la serie.", "Hice la foto fija en el set.", "Registré el making of del rodaje."],
-      cifra: "Al aire",
-      cifraTexto: "en Telecafé",
-      descripcion: "Serie documental para televisión abierta.",
-      caso: {
-        problema: "Una serie documental que tenía que cumplir el estándar técnico de un canal de televisión abierta.",
-        proceso: "Edición de los capítulos, foto fija en el set y registro del making of durante el rodaje.",
-        solucion: "Un montaje que respeta el relato de cada capítulo y entrega con las especificaciones del canal.",
-        resultado: "La serie salió al aire en Telecafé. Cumplir el estándar de la televisión abierta fue la prueba."
-      },
-      videos: [
-        { tipo: "local", src: "assets/video/por-encima-de-la-mesa.mp4", poster: "assets/poster/por-encima-de-la-mesa.jpg", titulo: "Tráiler" }
-      ]
+      verTambien: { texto: "Ver la carta y el hablador", href: "diseno.html#carta-la-cepa" }
     },
     {
       id: "ckabai",
@@ -211,59 +244,34 @@ window.PORTFOLIO = {
       ]
     },
     {
-      id: "nosfui",
-      sala: "assets/poster/sala-nosfui.jpg",
-      pagina: "proyecto-nos-fui-pues-mijo.html",
-      set: "control",
-      titulo: "Nos fui pues mijo",
-      cliente: "Proyecto académico · Diseño Crossmedia, 5.º semestre",
-      anio: "2025",
-      roles: ["Dirección de fotografía", "Cámara", "Edición"],
-      soy: "el que arma un programa entero, del lente a la línea de tiempo",
-      formato: "Magazine",
-      hice: ["Dirigí la fotografía del magazine.", "Operé la cámara.", "Edité el programa completo."],
-      cifra: "",
-      cifraTexto: "Magazine completo",
-      descripcion: "Magazine: dirección de fotografía, cámara y edición.",
-      /* PENDIENTE (Alex): problema, proceso, solución y resultado. Mientras estén vacíos, no se muestran. */
-      caso: { problema: "", proceso: "", solucion: "", resultado: "" },
-      /* Bloques del magazine para los monitores de la sala de control: { titulo, t } con t en segundos.
-         El primero es donde arranca el magazine dentro del video (39:25). Agrega más bloques cuando los tengas. */
-      bloques: [{ titulo: "Arranca el magazine", t: 2365 }],
-      /* Cámaras de la sala de control: cada una muestra el magazine desde un segundo distinto
-         y al tocarla "corta" el programa a ese momento. Ajusta "t" (en segundos) a los momentos que quieras mostrar. */
-      camaras: [{ rol: "Dirección de fotografía", t: 2425 }, { rol: "Cámara", t: 2605 }, { rol: "Edición", t: 2845 }],
-      /* embed: false → YouTube bloquea este video fuera de su página por una canción con derechos
-         (reclamo de LatinAutor - UMPG). El sitio lo muestra con vista previa y un botón para verlo en YouTube.
-         Si subes una versión sin esa canción (o un mp4 en assets/video), quita "embed: false" o cambia el video. */
-      videos: [{ tipo: "youtube", id: "pH4I3-CPcwU", inicio: 2365, embed: false, titulo: "Nos fui pues mijo" }]
-    },
-    {
-      id: "pregon",
-      sala: "assets/poster/sala-pregon.jpg",
-      pagina: "proyecto-pregon-de-la-plaza.html",
-      set: "cine",
-      titulo: "Pregón de la plaza",
-      cliente: "Proyecto universitario",
+      id: "telecafe",
+      sala: "assets/poster/por-encima-de-la-mesa.jpg",
+      pagina: "proyecto-telecafe.html",
+      set: "television",
+      // fotogramas sacados del tráiler (no son la foto fija; si tienes la foto fija, ponla en "fotos")
+      fotogramas: ["assets/telecafe/f01.jpg", "assets/telecafe/f02.jpg", "assets/telecafe/f03.jpg", "assets/telecafe/f04.jpg", "assets/telecafe/f05.jpg", "assets/telecafe/f06.jpg", "assets/telecafe/f07.jpg", "assets/telecafe/f08.jpg", "assets/telecafe/f09.jpg", "assets/telecafe/f10.jpg", "assets/telecafe/f11.jpg", "assets/telecafe/f12.jpg"],
+      fotos: [],            // foto fija del set: agrega aquí las rutas cuando las tengas
+      titulo: "Por encima de la mesa",
+      cliente: "Telecafé · InsignVisualMedia",
       anio: "2026",
-      roles: ["Cámara", "Dirección de fotografía", "Producción"],
-      soy: "el que lleva la cámara a la plaza",
-      formato: "Cápsulas documentales · Web",
-      hice: ["Fui camarógrafo y director de fotografía de las cápsulas documentales.", "Produje el rodaje en las plazas de mercado.", "Diseñé y programé el sitio web del proyecto."],
-      cifra: "",
-      cifraTexto: "Cápsulas documentales y sitio web",
-      descripcion: "Cámara, dirección de fotografía y producción de cápsulas documentales sobre las plazas de mercado del Eje Cafetero, y el sitio web del proyecto.",
+      roles: ["Edición", "Foto fija", "Making of"],
+      soy: "el que cuida la historia hasta que llega a la televisión",
+      formato: "Serie documental para televisión abierta",
+      hice: ["Edité los capítulos de la serie.", "Hice la foto fija en el set.", "Registré el making of del rodaje."],
+      cifra: "Al aire",
+      cifraTexto: "en Telecafé",
+      descripcion: "Serie documental para televisión abierta.",
       caso: {
-        problema: "Las plazas de mercado del Eje Cafetero son memoria viva, pero desde afuera solo parecen ruido y desorden.",
-        proceso: "Rodaje en las plazas, con la gente que las mueve, para unas cápsulas documentales.",
-        solucion: "Cápsulas con la imagen al servicio de la gente de la plaza, y un sitio web que las reúne con el archivo visual y el mapa de las plazas.",
-        resultado: "El tráiler de las cápsulas está publicado y el sitio está en línea con 14 plazas mapeadas."
+        problema: "Una serie documental que tenía que cumplir el estándar técnico de un canal de televisión abierta.",
+        proceso: "Edición de los capítulos, foto fija en el set y registro del making of durante el rodaje.",
+        solucion: "Un montaje que respeta el relato de cada capítulo y entrega con las especificaciones del canal.",
+        resultado: "La serie salió al aire en Telecafé. Cumplir el estándar de la televisión abierta fue la prueba."
       },
       videos: [
-        { tipo: "youtube", id: "9jISh5-TYGk", titulo: "Tráiler de las cápsulas" }
-      ],
-      verTambien: { href: "web.html", texto: "Ver el sitio web del proyecto" }
+        { tipo: "local", src: "assets/video/por-encima-de-la-mesa.mp4", poster: "assets/poster/por-encima-de-la-mesa.jpg", titulo: "Tráiler" }
+      ]
     }
+
   ],
 
   /* Videoclips: cambia "cliente", "roles" y los títulos por los reales (artista / canción). */

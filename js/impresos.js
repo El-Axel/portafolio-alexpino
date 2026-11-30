@@ -261,16 +261,26 @@
   var vit = $("#vitrinas");
   if (vit) {
     var items = (D.grafico || []).filter(function (g) { return V[g.vitrina]; });
-    vit.innerHTML = '<nav class="vt-index wrap" aria-label="Piezas">' + items.map(function (g, i) {
-      return '<a href="#' + esc(g.id) + '"><span>' + pad(i + 1) + "</span>" + esc(g.titulo.split(" · ")[0]) + "</a>";
+    vit.innerHTML = '<nav class="vt-index wrap" aria-label="Piezas" role="tablist">' + items.map(function (g, i) {
+      return '<a href="#' + esc(g.id) + '" role="tab" data-id="' + esc(g.id) + '"><img src="' + esc(g.portada || "") + '" alt="" loading="lazy"><span>' + pad(i + 1) + "</span><b>" + esc(g.titulo.split(" · ")[0]) + "</b></a>";
     }).join("") + "</nav>" + items.map(function (g, i) {
       // cada pieza cambia de material: papel, oscuro, semitono…
       var tone = ["tone-mist", "", "tone-petrol", "tone-film", "tone-sand"][i % 5];
       return V[g.vitrina](g, i).replace('<section class="vitrina', '<section class="tone pad ' + tone + ' vitrina');
     }).join("");
     items.forEach(function (g) { var sec = document.getElementById(g.id); if (V[g.vitrina].wire) V[g.vitrina].wire(sec, g); });
-    // si llegan con #ancla (por ejemplo desde La Cepa), bajar a esa pieza
-    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 60); }
+    // una pieza a la vez: el índice con miniaturas elige cuál se ve
+    var vtLinks = $$(".vt-index a", vit), secs = items.map(function (g) { return document.getElementById(g.id); });
+    var showPiece = function (id, scroll) {
+      var k = items.findIndex(function (g) { return g.id === id; }); if (k < 0) k = 0;
+      secs.forEach(function (s, i) { if (!s) return; s.hidden = i !== k; if (i === k) s.classList.add("vt-on"); else s.classList.remove("vt-on"); });
+      vtLinks.forEach(function (a, i) { a.classList.toggle("on", i === k); a.setAttribute("aria-selected", i === k); });
+      $$(".reveal", secs[k]).forEach(function (r) { r.classList.add("in"); });
+      if (scroll) { var ix = $(".vt-index", vit); if (ix) ix.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+    };
+    vtLinks.forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); showPiece(a.dataset.id, false); try { history.replaceState(null, "", "#" + a.dataset.id); } catch (x) {} }); });
+    APP.showPiece = showPiece;
+    showPiece(items.some(function (g) { return "#" + g.id === location.hash; }) ? location.hash.slice(1) : items[0].id, false);
     APP.flipFirst = function () { var s = $(".vt-libro"); return s && s._fb; };
   }
 
@@ -301,8 +311,30 @@
     APP.flipFirst = function () { return fb; };
   }
 
+
+  /* ======================================================================
+     DISEÑO: dos pestañas (Marca e impresos · Editorial) en una sola página
+     #grafico / #editorial o el id de una pieza (por ejemplo #carta-la-cepa)
+     ====================================================================== */
+  var dzBar = $(".dz-bar");
+  if (dzBar) {
+    var tabsEl = $$(".dz-tab", dzBar), panels = { grafico: $("#dz-grafico"), editorial: $("#dz-editorial") };
+    var setTab = function (t, focus) {
+      tabsEl.forEach(function (b) { var on = b.dataset.t === t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+      Object.keys(panels).forEach(function (k) { if (panels[k]) panels[k].hidden = k !== t; });
+      $$(".reveal", panels[t]).forEach(function (r) { r.classList.add("in"); });
+      if (focus) { var tp = dzBar.getBoundingClientRect().top + window.scrollY - 96; window.scrollTo({ top: Math.max(0, Math.min(tp, window.scrollY > tp ? window.scrollY : tp)), behavior: reduce ? "auto" : "smooth" }); }
+    };
+    tabsEl.forEach(function (b) {
+      b.addEventListener("click", function () { setTab(b.dataset.t, true); try { history.replaceState(null, "", "#" + b.dataset.t); } catch (x) {} });
+      b.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { var o = tabsEl[tabsEl.indexOf(b) ? 0 : 1]; o.focus(); o.click(); } });
+    });
+    var h0 = (location.hash || "").slice(1);
+    setTab(h0 === "editorial" ? "editorial" : "grafico", false);
+  }
+
   // las apariciones de estas páginas nacieron después de que main.js revisara la página
-  var rev = $$(".vitrinas .reveal, .mesa .reveal");
+  var rev = $$(".vitrinas .reveal, .mesa .reveal").filter(function (r) { return !r.closest("[hidden]"); });
   if (reduce || !("IntersectionObserver" in window)) rev.forEach(function (r) { r.classList.add("in"); });
   else { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" }); rev.forEach(function (r) { io.observe(r); }); }
 })();

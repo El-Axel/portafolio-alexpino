@@ -445,7 +445,7 @@
   function renderReels(list, mount, wrap) {
     if (!mount || !list || !list.length) return;
     wrap.hidden = false;
-    $("#reels-n").textContent = list.length + " piezas";
+    $("#reels-n").textContent = "";
     mount.innerHTML = list.map(function (r, i) {
       return '<button class="reel reveal" type="button" data-i="' + i + '" data-of="' + esc(oficiosOf(r, "edicion")) + '" aria-label="Ver ' + esc(r.titulo) + '">' +
         '<video muted loop playsinline preload="none" poster="' + esc(r.poster) + '" data-src="' + esc(r.src) + '"></video>' +
@@ -1028,9 +1028,9 @@
      1–5: saltar a cada sección · 0: quitar el filtro · ?: ver los atajos */
   (function keys() {
     var help = $("#keys"), hint = $("#kbd-hint"), hud = $("#hud"), hudT = 0;
-    var SECS = ["sobre-mi", "audiovisual", "grafico", "editorial", "web", "contacto"];
-    var PAGES = ["sobre-mi.html", "audiovisual.html", "grafico.html", "editorial.html", "web.html", "contacto.html"];
-    var NAMES = { audiovisual: "Audiovisual", "reels-wrap": "Reels", grafico: "Gráfico", editorial: "Editorial", web: "Web", "sobre-mi": "Sobre mí", contacto: "Contacto" };
+    var SECS = ["sobre-mi", "audiovisual", "diseno", "web", "contacto"];
+    var PAGES = ["sobre-mi.html", "audiovisual.html", "diseno.html", "web.html", "contacto.html"];
+    var NAMES = { audiovisual: "Audiovisual", "reels-wrap": "Reels", diseno: "Diseño", web: "Web", "sobre-mi": "Sobre mí", contacto: "Contacto" };
     function nameOf(el) {
       if (el.classList.contains("project")) return $("h3", el).textContent;
       if (el.classList.contains("scard")) return $(".sc-title", el).textContent;

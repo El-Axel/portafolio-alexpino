@@ -47,9 +47,9 @@ Abrir `index.html` con doble clic también funciona, pero los videos de YouTube 
 ├── index.html                 Inicio (tráiler por capítulos 01–06)
 ├── sobre-mi.html              Sobre mí (origen, Grabo/Edito/Cuento, línea de tiempo)
 ├── audiovisual.html           Escenas audiovisuales + reels y videoclips
-├── grafico.html               Diseño gráfico (vitrinas interactivas)
-├── editorial.html             Diseño editorial (estantería + libro)
-├── web.html                   Sitios y apps web (hechas de cero / páginas que sumé)
+├── diseno.html                Diseño: pestañas Marca e impresos (vitrinas) y Editorial (estantería + libro)
+├── grafico.html / editorial.html   redirigen a diseno.html
+├── web.html                   Sitios y apps web (las programé yo / páginas que sumé)
 ├── contacto.html              "Arma tu pedido" → WhatsApp
 ├── proyecto-*.html            Una página por proyecto (6), armadas por js/proyecto.js
 ├── 404.html
@@ -121,7 +121,7 @@ Tema claro (`html[data-theme="light"]`): `--ground #EEF2F0` y `--ink #10201F`, m
 | **Moléculas** | `.stat` (cifra + texto) · `.opt` (opción del pedido) · campo con etiqueta del pedido · `.ficha` (dato de ficha técnica) · grupo de botones del cierre · `.prefs` (tema + idioma) |
 | **Organismos** | `.topbar` (barra lateral: marca + botón de menú + escena actual + prefs + timecode) · `.mnu` (menú a pantalla completa) · `.pslide` (escena del programa) · `.corte` (transición) · `.scard` (tarjeta de escena) · `.bhead` (encabezado de sección: rombo + título + etiqueta + número) · `.tlx` (línea de tiempo de video) · `.brief` (formulario "Arma tu pedido") · `.viewer` (visor) · `.cta` (cierre "Próxima escena") · `footer` / créditos · `.pre` (claqueta) |
 | **Plantillas** | `data-page="inicio"`, `"sobre-mi"`, `"audiovisual"`, `"grafico"`, `"editorial"`, `"web"`, `"contacto"` y `"proyecto"`. Esta última es una sola plantilla que se rellena con `data-id` + `data.js` para los 6 proyectos. |
-| **Páginas** | `index.html`, `sobre-mi.html`, `audiovisual.html`, `grafico.html`, `editorial.html`, `web.html`, `contacto.html` y las 6 páginas `proyecto-*.html` |
+| **Páginas** | `index.html`, `sobre-mi.html`, `audiovisual.html`, `diseno.html`, `web.html`, `contacto.html` y las 6 páginas `proyecto-*.html` |
 
 ### Reglas de uso
 - No hay barras, porcentajes ni puntos para medir habilidades.
