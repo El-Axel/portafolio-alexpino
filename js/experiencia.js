@@ -544,7 +544,7 @@
       }).join("") + "</div>" +
       '<div class="wx-main"><a class="wx-win" id="wx-win" target="_blank" rel="noopener"><span class="wb-bar" aria-hidden="true"><i></i><i></i><i></i><span class="wb-url" id="wx-url"></span><span class="wb-go">' + esc(T("Abrir")) + ' ↗</span></span><span class="wx-scr" id="wx-scr"></span></a>' +
       '<div class="wx-info" id="wx-info" aria-live="polite"></div></div>' +
-      '<div class="wx-strip" id="wx-strip" role="tablist" aria-label="' + esc(T("Sitios")) + '"></div>';
+      '<div class="wx-stripw"><button type="button" class="wx-arr wx-prev" aria-label="' + esc(T("Anterior")) + '">←</button><div class="wx-strip" id="wx-strip" role="tablist" aria-label="' + esc(T("Sitios")) + '"></div><button type="button" class="wx-arr wx-next" aria-label="' + esc(T("Siguiente")) + '">→</button></div>';
     var winEl = $("#wx-win"), urlEl = $("#wx-url"), scrEl = $("#wx-scr"), infoEl = $("#wx-info"), stripEl = $("#wx-strip");
     var drawWeb = function (swap) {
       var L = vis(); if (wcur >= L.length) wcur = 0; var w = L[wcur];
@@ -558,10 +558,24 @@
         winEl.classList.remove("wx-in"); infoEl.classList.remove("wx-in"); void winEl.offsetWidth; winEl.classList.add("wx-in"); infoEl.classList.add("wx-in");
       };
       if (swap && !reduce) { winEl.classList.add("wx-out"); setTimeout(function () { winEl.classList.remove("wx-out"); paint(); }, 160); } else paint();
+      var keep = stripEl.scrollLeft;
       stripEl.innerHTML = L.map(function (s, i) {
         return '<button type="button" role="tab" class="wx-t' + (i === wcur ? " on" : "") + '" data-i="' + i + '" aria-selected="' + (i === wcur) + '" aria-label="' + esc(s.titulo) + '"><span class="wx-th">' + scrOf(s) + "</span><b>" + esc(s.titulo) + "</b></button>";
       }).join("");
+      stripEl.scrollLeft = keep;
+      var on = stripEl.querySelector(".wx-t.on");
+      if (on) stripEl.scrollTo({ left: on.offsetLeft - (stripEl.clientWidth - on.offsetWidth) / 2, behavior: reduce || !swap ? "auto" : "smooth" });
     };
+    var wxMove = function (d) { stripEl.scrollBy({ left: d * stripEl.clientWidth * .8, behavior: reduce ? "auto" : "smooth" }); };
+    $(".wx-prev", websEl).addEventListener("click", function () { wxMove(-1); });
+    $(".wx-next", websEl).addEventListener("click", function () { wxMove(1); });
+    stripEl.addEventListener("wheel", function (e) { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && stripEl.scrollWidth > stripEl.clientWidth) { var m = stripEl.scrollLeft, mx = stripEl.scrollWidth - stripEl.clientWidth; if ((e.deltaY > 0 && m < mx) || (e.deltaY < 0 && m > 0)) { e.preventDefault(); stripEl.scrollLeft += e.deltaY; } } }, { passive: false });
+    (function () { var dn = false, x0 = 0, s0 = 0, moved = false;
+      stripEl.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse") { dn = true; moved = false; x0 = e.clientX; s0 = stripEl.scrollLeft; } });
+      window.addEventListener("pointermove", function (e) { if (dn) { var dx = e.clientX - x0; if (Math.abs(dx) > 5) moved = true; stripEl.scrollLeft = s0 - dx; } });
+      window.addEventListener("pointerup", function () { dn = false; });
+      stripEl.addEventListener("click", function (e) { if (moved) { e.stopImmediatePropagation(); e.preventDefault(); moved = false; } }, true);
+    })();
     stripEl.addEventListener("click", function (e) { var b = e.target.closest(".wx-t"); if (b) { wcur = +b.dataset.i; drawWeb(true); } });
     $(".wx-filt", websEl).addEventListener("click", function (e) {
       var b = e.target.closest(".wx-f"); if (!b) return; wf = b.dataset.f; wcur = 0;

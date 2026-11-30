@@ -2547,3 +2547,57 @@ a.cr-rl:hover i{transform:translateX(4px)}
   .has-brief > .contact-actions{grid-column:2;grid-row:7;margin-top:var(--space-5)}
   .has-brief > .contact-actions .mail-direct{flex-basis:100%}
 }
+
+/* Web: la tira se desliza (flechas, rueda y arrastre) */
+.wx-stripw{position:relative;margin-top:var(--space-7)}
+.wx-stripw .wx-strip{margin-top:0;cursor:grab;scroll-behavior:auto}
+.wx-arr{position:absolute;top:50%;transform:translateY(-60%);z-index:2;width:var(--space-8);height:var(--space-8);border-radius:50%;border:1px solid var(--line);background:rgba(11,19,21,.85);color:var(--ink);font-size:var(--fs-md);cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s}
+.wx-arr:hover{background:var(--sand);color:#1b1109}
+.wx-prev{left:calc(-1 * var(--space-4))}.wx-next{right:calc(-1 * var(--space-4))}
+@media(max-width:900px){.wx-arr{display:none}.wx-prev{left:0}.wx-next{right:0}}
+
+/* Cifras: el número arriba, lo que significa en medio y el proyecto abajo */
+.stat{flex-direction:column;align-items:flex-start;gap:var(--space-3);padding:var(--space-6) var(--space-6)}
+.stat .v{font-size:clamp(2rem,3.6vw,3rem)}
+.stat .t{font-size:var(--fs-lg);font-weight:600;line-height:1.25;display:block;width:100%}
+.stat small{margin-top:var(--space-3);padding-top:var(--space-3);border-top:1px solid var(--line);font-weight:400;font-size:var(--fs-sm);line-height:1.35}
+@media(max-width:700px){
+  .stat{padding:var(--space-3)}
+  .stat .v{font-size:clamp(15px,4.6vw,20px)}
+  .stat .t{font-size:var(--fs-sm)}
+  .stat small{margin-top:var(--space-2);padding-top:var(--space-2);font-size:var(--fs-2xs)}
+}
+
+/* Formatos: dos secciones, una por tipo de contenido */
+.label .rec{margin-right:var(--space-3);vertical-align:middle}
+.fmx{display:grid;gap:var(--space-7);padding-block:var(--space-8)}
+.fmx-txt{display:grid;gap:var(--space-4);align-content:start;min-width:0}
+.fmx-txt .ch-btn{justify-self:start}
+.fmx .fmt-t{margin:0;font-family:var(--display);font-weight:400;font-size:var(--fs-h2);line-height:1.1}
+.fmx .fmt-t span{display:block;margin-top:var(--space-3);font-family:var(--body);font-size:var(--fs-lead);color:rgba(244,241,234,.7)}
+.fmx-v{grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);align-items:center;gap:clamp(24px,5vw,72px)}
+.fmx-ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4);align-items:start}
+.fmx-ph .fp{display:block;aspect-ratio:9/16;border-radius:var(--space-5);overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#000;transition:transform .4s;box-shadow:0 40px 70px -40px rgba(0,0,0,.9)}
+.fmx-ph .fp:nth-child(even){margin-top:var(--space-8)}
+.fmx-ph .fp:hover{transform:translateY(calc(-1*var(--space-2)))}
+.fmx-ph video{width:100%;height:100%;object-fit:cover;display:block}
+.fmx-h{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
+.fmx-h .fmx-txt{grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:var(--space-7)}
+.fmx-h .fmx-txt .label{grid-column:1/-1}
+.fmx-h .fmx-txt .ch-btn{justify-self:end;align-self:end}
+.fmx-sc{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:var(--space-4)}
+.fmx-sc .fs{display:block;overflow:hidden;border-radius:var(--space-4);border:1px solid rgba(255,255,255,.16);background:#000;box-shadow:0 40px 70px -40px rgba(0,0,0,.9);position:relative}
+.fmx-sc .fs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.fmx-sc .fs:hover img{transform:scale(1.04)}
+.fmx-sc .fs-a{grid-row:1/3;aspect-ratio:16/9}
+@media(max-width:900px){
+  .fmx{padding-block:var(--space-7);gap:var(--space-5)}
+  .fmx-v{grid-template-columns:1fr}
+  .fmx-ph{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+  .fmx-ph .fp:nth-child(even){margin-top:var(--space-6)}
+  .fmx-h .fmx-txt{grid-template-columns:1fr}
+  .fmx-h .fmx-txt .ch-btn{justify-self:start}
+  .fmx-sc{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .fmx-sc .fs-a{grid-column:1/-1;grid-row:auto}
+  .fmx-sc .fs-b,.fmx-sc .fs-c{aspect-ratio:16/9}
+}

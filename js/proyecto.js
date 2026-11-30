@@ -10,7 +10,7 @@
 (function () {
   "use strict";
   var D = window.PORTFOLIO || {}, APP = window.APP || {}, U = APP.u;
-  var mount = document.getElementById("set");
+  var mount = document.getElementById("pset");
   if (!mount || !U) return;
   var $ = U.$, $$ = U.$$, esc = U.esc, pad = U.pad;
   var list = D.destacados || [];

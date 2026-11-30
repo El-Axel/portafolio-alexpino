@@ -5,7 +5,7 @@
    ========================================================================== */
 
 /* 01 · común ---------------------------------------------------------------- */
-.set{position:relative;z-index:2}
+.pset{position:relative;z-index:2}
 .set-head{padding-top:clamp(40px,7vw,90px);padding-bottom:clamp(22px,3vw,36px)}
 .set-back{display:inline-block;margin-bottom:26px;font-size:13px;font-weight:700;color:var(--soft);text-decoration:none}
 .set-back:hover{color:var(--sand)}
