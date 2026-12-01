@@ -15,6 +15,7 @@
 .stage{position:relative}
 .stage-note{margin-top:18px;max-width:40rem;color:var(--soft);font-size:15px}
 .set-info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;margin-top:clamp(40px,6vw,70px)}
+.set-info.solo{grid-template-columns:minmax(0,1fr);max-width:44rem}
 .si-card{padding:22px;display:flex;flex-direction:column;gap:16px}
 .si-card .label{color:var(--sand)}
 .si-card .hice{border-top:0;padding-top:0}

@@ -17,6 +17,9 @@
   var id = document.body.dataset.id, idx = -1;
   list.forEach(function (p, i) { if (p.id === id) idx = i; });
   var p = list[idx];
+  // los videoclips no son una escena numerada: tienen su interna, pero viven fuera de la lista de escenas
+  var extra = !p && (D.videoclips || []).filter(function (x) { return x.id === id; })[0];
+  if (extra) p = extra;
   if (!p) { mount.innerHTML = '<p class="wrap empty">Esta escena no existe.</p>'; return; }
   var reduce = APP.reduce, fine = APP.finePointer;
   var vids = p.videos || [];
@@ -43,9 +46,9 @@
       '<div class="en-media" aria-hidden="true">' + media + '</div><div class="en-shade" aria-hidden="true"></div>' +
       '<div class="en-in wrap">' +
       '<a class="set-back" href="audiovisual.html">← Todas las escenas</a>' +
-      '<p class="ph-kicker"><b class="rec"></b>Escena ' + n + " · " + esc(p.formato || p.cliente || "") + "</p>" +
+      '<p class="ph-kicker"><b class="rec"></b>' + (extra ? "" : "Escena " + n + " · ") + esc(p.formato || p.cliente || "") + "</p>" +
       '<h1 class="en-title"><span class="en-sr">' + t + '</span><span class="en-a" aria-hidden="true" data-no-i18n>' + t + '</span><span class="en-b" aria-hidden="true" data-no-i18n>' + t + "</span></h1>" +
-      '<p class="set-soy">Aquí soy <em>' + esc(p.soy || "") + "</em>.</p>" +
+      (p.soy ? '<p class="set-soy">Aquí soy <em>' + esc(p.soy) + "</em>.</p>" : p.descripcion ? '<p class="set-soy">' + esc(p.descripcion) + "</p>" : "") +
       '<span class="en-hint" aria-hidden="true">Baja para entrar a la escena ↓</span></div></header>';
   }
   function ficha() {
@@ -57,8 +60,9 @@
     var hice = (p.hice || []).length ? '<div class="hice"><p class="label">Lo que hice</p><ul>' + p.hice.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul></div>" : "";
     var res = "";
     var also = p.verTambien ? '<a class="see-also" href="' + esc(p.verTambien.href) + '">' + esc(p.verTambien.texto) + " →</a>" : "";
-    return '<section class="set-info wrap reveal"><div class="si-card glass"><p class="label">Ficha técnica</p>' + ficha() + "</div>" +
-      '<div class="si-card glass">' + hice + res + also + "</div></section>";
+    var second = hice + res + (extra ? "" : also);
+    return '<section class="set-info wrap reveal' + (second ? "" : " solo") + '"><div class="si-card glass"><p class="label">Ficha técnica</p>' + ficha() + "</div>" +
+      (second ? '<div class="si-card glass">' + second + "</div>" : "") + "</section>";
   }
   /* el caso en una fila quieta: problema → proceso → solución → resultado */
   function caso() {
@@ -78,7 +82,7 @@
   function compare() { var h = U.compareHTML(p.comparar); return h ? '<section class="wrap set-compare">' + h + "</section>" : ""; }
   /* siguiente escena: toda la franja es el enlace, con la escena de fondo */
   function nav() {
-    var prev = list[(idx - 1 + list.length) % list.length], next = list[(idx + 1) % list.length];
+    var prev = extra ? list[list.length - 1] : list[(idx - 1 + list.length) % list.length], next = extra ? list[0] : list[(idx + 1) % list.length];
     return '<nav class="nxt" aria-label="Otras escenas">' +
       '<a class="nxt-go" href="' + esc(next.pagina) + '"><span class="nxt-media" aria-hidden="true">' + coverImg(next) + '</span>' +
       '<span class="nxt-in"><small class="label">Siguiente escena →</small><b>' + esc(next.titulo) + '</b><span class="nxt-soy">Aquí soy <em>' + esc(next.soy || "") + "</em>.</span></span></a>" +
@@ -139,7 +143,7 @@
     }).join("");
     var carta = (D.grafico || []).filter(function (g) { return g.id === "carta-la-cepa"; })[0];
     var habl = (D.grafico || []).filter(function (g) { return g.id === "hablador"; })[0];
-    var mesa = carta || habl ? '<section class="wrap enmesa reveal"><header class="bhead"><span class="kf"></span><h2>Y en la mesa</h2><p class="label">El mismo hotel, en impreso</p><span class="tcode">' + n + "</span></header>" +
+    var mesa = carta || habl ? '<section class="wrap enmesa reveal"><header class="bhead"><span class="kf"></span><h2>Y en la mesa</h2><p class="label">El mismo hotel, en impreso</p></header>' +
       '<div class="ruler" aria-hidden="true"></div><div class="em-row">' +
       (carta ? '<a class="em-item" href="diseno.html#carta-la-cepa"><span class="em-pic menu"><img src="' + esc(carta.paginas[0]) + '" alt=""><img src="' + esc(carta.paginas[2] || carta.paginas[1]) + '" alt=""></span><b>Carta del restaurante</b><small>Hojéala →</small></a>' : "") +
       (habl ? '<a class="em-item" href="diseno.html#hablador"><span class="em-pic tent"><img src="' + esc(habl.imagenes[0]) + '" alt=""></span><b>Hablador de mesa</b><small>Gíralo →</small></a>' : "") +
@@ -165,7 +169,7 @@
     var fr = p.fotogramas || [], fotos = p.fotos || [];
     var sheet = function (arr, title, note, cls) {
       if (!arr.length) return "";
-      return '<section class="wrap contact-sheet reveal ' + (cls || "") + '"><header class="bhead"><span class="kf"></span><h2>' + title + '</h2><p class="label">' + note + '</p><span class="tcode">' + n + "</span></header>" +
+      return '<section class="wrap contact-sheet reveal ' + (cls || "") + '"><header class="bhead"><span class="kf"></span><h2>' + title + '</h2><p class="label">' + note + '</p></header>' +
         '<div class="ruler" aria-hidden="true"></div><div class="cs-strip">' + arr.map(function (src, i) {
           return '<button class="cs-frame" type="button" data-i="' + i + '"><img src="' + esc(src) + '" alt="Fotograma ' + (i + 1) + '" loading="lazy"><span>' + pad(i + 1) + "A</span></button>";
         }).join("") + "</div></section>";
@@ -195,7 +199,7 @@
   /* --- Paisajes Íntimos: cine panorámico, sin afán --- */
   SETS.cine = function () {
     return '<section class="stage cinema reveal"><div class="cine-frame"><div class="screen">' + U.screenHTML(vids[0]) + '</div><span class="bar top"></span><span class="bar bot"></span></div>' +
-      '<div class="wrap cine-under"><div class="cine-tl"></div><p class="cine-quote">' + esc((p.caso || {}).solucion || "") + "</p></div></section>";
+      '<div class="wrap cine-under"><div class="cine-tl"></div><p class="cine-quote">' + esc((p.caso || {}).solucion || (extra ? "" : p.descripcion) || "") + "</p></div></section>";
   };
   SETS.cine.wire = function () {
     var scr = $(".cine-frame .screen"), frame = $(".cine-frame");
@@ -318,7 +322,7 @@
   mount.innerHTML = head() + set() + info() + caso() + compare() + nav();
   if (set.wire) set.wire();
   // en la página de un proyecto, J y L pasan de escena
-  APP.jl = function (d) { var t = list[(idx + d + list.length) % list.length]; location.href = t.pagina; };
+  APP.jl = function (d) { var t = extra ? list[d > 0 ? 0 : list.length - 1] : list[(idx + d + list.length) % list.length]; location.href = t.pagina; };
   U.wireCompare(mount);
   wireEntry(); wireCase(); wireCrt();
   // las apariciones de esta página nacieron después de que main.js revisara la página

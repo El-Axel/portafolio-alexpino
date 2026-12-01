@@ -279,6 +279,9 @@ window.PORTFOLIO = {
   videoclips: [
     {
       id: "videoclips",
+      pagina: "proyecto-videoclips.html", // su interna: sala de cine con los cinco clips en la línea de tiempo
+      set: "cine",
+      verTambien: { href: "proyecto-videoclips.html", texto: "Ver los videoclips" },
       titulo: "Videoclips",
       cliente: "Música · artistas independientes",
       anio: "2026",

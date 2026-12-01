@@ -535,7 +535,7 @@
     var rl = $("#reels"); if (page !== "audiovisual" || !rl) return;
     var wrap = rl.parentNode, nav = document.createElement("div");
     nav.className = "reels-nav";
-    nav.innerHTML = '<button type="button" class="rn-p" aria-label="' + esc(T("Anterior")) + '">←</button><button type="button" class="rn-n" aria-label="' + esc(T("Siguiente")) + '">→</button>';
+    nav.innerHTML = '<button type="button" class="rn-p" aria-label="' + esc(T("Anterior")) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="rn-n" aria-label="' + esc(T("Siguiente")) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>';
     wrap.insertBefore(nav, rl);
     var by = function (d) { var r = $(".reel", rl); rl.scrollBy({ left: d * ((r ? r.offsetWidth : 200) + 24) * 2, behavior: reduce ? "auto" : "smooth" }); };
     $(".rn-p", nav).addEventListener("click", function () { by(-1); });

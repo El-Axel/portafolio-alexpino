@@ -407,8 +407,8 @@
       var hice = p.hice && p.hice.length ? '<div class="hice"><p class="label">Lo que hice</p><ul>' + p.hice.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul></div>"
         : '<p class="desc">' + esc(p.descripcion || "") + "</p>";
       return '<article class="project reveal' + (p.soy ? " has-scene" : "") + '" id="p-' + esc(p.id) + '" data-i="' + i + '" data-of="' + esc(oficiosOf(p, "edicion")) + '">' + scene +
-        '<div class="p-info glass"><div class="p-num"><b>' + n + '</b><span class="label">' + esc(p.anio) + "</span></div>" +
-        "<h3>" + esc(p.titulo) + "</h3>" + (p.soy ? ficha : '<p class="meta">' + esc(p.cliente) + '</p><div class="roles" aria-label="Mi rol">' + roles + "</div>") +
+        '<div class="p-info glass"><div class="p-num"><span class="label">' + esc(p.anio) + "</span></div>" +
+        "<h3>" + (p.pagina ? '<a href="' + esc(p.pagina) + '">' + esc(p.titulo) + "</a>" : esc(p.titulo)) + "</h3>" + (p.soy ? ficha : '<p class="meta">' + esc(p.cliente) + '</p><div class="roles" aria-label="Mi rol">' + roles + "</div>") +
         hice + res + caseHTML(p.caso) + also + "</div>" +
         '<div class="player"><div class="screen' + ((v[0] || {}).vertical ? " vertical" : "") + '">' + screenHTML(v[0]) + "</div>" + thumbs + compareHTML(p.comparar) + "</div></article>";
     }).join("");

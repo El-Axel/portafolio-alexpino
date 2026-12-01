@@ -258,6 +258,8 @@ main{overflow-x:clip}
 .p-info::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--petrol) 60%,var(--peach));opacity:.85}
 .p-num{display:flex;justify-content:space-between;align-items:baseline}
 .p-num b{font-family:var(--display);font-weight:400;font-size:1.6rem;color:var(--faint)}
+.p-info h3 a{color:inherit;text-decoration:none;transition:color .2s}
+.p-info h3 a:hover{color:var(--sand)}
 .p-info h3{font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.25}
 .p-info .meta{color:var(--soft);font-size:var(--fs-base)}
 .p-info .desc{font-size:var(--fs-base)}
@@ -1328,8 +1330,6 @@ html[data-theme="light"] .hero::after{background:linear-gradient(0deg,rgba(11,19
    presentación cinética · el programa (escenas en un mismo cuadro)
    ========================================================================== */
 :root{--rail:76px}
-/* el chip J K L no tapa los switches de la barra lateral */
-@media (min-width:901px){.kbd-hint{left:calc(var(--rail) + var(--space-4));bottom:var(--space-4)}}
 .rail-scene{display:none}
 
 /* ---- botón de menú ---- */
@@ -1574,6 +1574,11 @@ html.cutting body::after{content:"";position:fixed;inset:0;z-index:199;backgroun
 .hero-x .hp-fg{transform:scale(calc((1 + var(--k) * .08) * (1 + var(--k) * .05)));transform-origin:30% 100%}
 .hero-x .hp-fgs{transform:scale(calc((1 + var(--k) * .08) * (1 + var(--k) * .05)));transform-origin:30% 100%}
 .hero-pin.static .hero-x .hp-fgs,.hero-pin.static .hero-x .hp-bgb{display:none}
+/* tema claro: la portada usa la foto de luz roja y azul; el rack focus es solo del tema oscuro */
+.hp-light{display:none}
+html[data-theme="light"] .hero-ph .hp:not(.hp-light){display:none}
+html[data-theme="light"] .hero-ph .hp-light{display:block}
+html[data-theme="light"] .hero-x .hp-light{transform:scale(calc(1 + var(--k,0) * .06));transform-origin:30% 100%}
 .hero-x::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(80% 90% at 75% 50%,rgba(11,19,21,.15),rgba(11,19,21,.55));opacity:calc(.4 + var(--k) * .6);pointer-events:none}
 .kin{position:absolute;z-index:3;right:5%;top:50%;transform:translateY(-50%);width:min(58%,860px);display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:var(--space-4)}
 .kin-title{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(3rem,8.2vw,9rem);line-height:.98;letter-spacing:-.02em;color:var(--ink);text-shadow:0 6px 40px rgba(0,0,0,.45)}
@@ -1741,7 +1746,7 @@ html[data-theme="light"] .topbar{background:linear-gradient(90deg,rgba(238,242,2
 .en-in{position:relative;width:100%;padding-top:calc(var(--topbar) + var(--space-8));padding-bottom:clamp(36px,7vh,80px);color:#F4F1EA}
 .entry .set-back{color:rgba(244,241,234,.75)}
 .entry .ph-kicker{color:rgba(244,241,234,.8)}
-.en-title{position:relative;display:grid;margin:var(--space-3) 0 0;font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,7.4vw,8.4rem);line-height:.98;letter-spacing:-.02em;max-width:12em}
+.en-title{position:relative;display:grid;margin:var(--space-3) 0 0;font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,5.6vw,6rem);line-height:.98;letter-spacing:-.02em;max-width:12em}
 .en-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .en-a,.en-b{grid-area:1/1;transition:clip-path 1.1s var(--ease-io)}
 .en-a{color:#F4F1EA;clip-path:polygon(0 0,100% 0,100% 0,0 0);transform:translate(calc(var(--e) * -7vw),calc(var(--e) * -60px));opacity:calc(1 - var(--e) * 1.1)}
@@ -1771,10 +1776,10 @@ html[data-theme="light"] .topbar{background:linear-gradient(90deg,rgba(238,242,2
 }
 
 /* ---- la cifra, de remate ---- */
-.remate{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--space-3);padding:clamp(70px,14vh,160px) 16px}
+.remate{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--space-3);padding:var(--space-10) var(--space-4)}
 .remate .label{display:flex;align-items:center;gap:var(--space-2)}
-.rm-v{font-family:var(--display);font-weight:400;font-size:clamp(3.6rem,15vw,15rem);line-height:.95;letter-spacing:-.03em;color:var(--sand);font-variant-numeric:tabular-nums;transform:translateY(30px);opacity:0;transition:transform 1s var(--ease),opacity .8s}
-.rm-t{font-family:var(--display);font-size:clamp(1rem,2.4vw,2rem);color:var(--soft);opacity:0;transition:opacity .8s .4s}
+.rm-v{font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,10vw,9rem);line-height:.95;letter-spacing:-.03em;color:var(--sand);font-variant-numeric:tabular-nums;transform:translateY(30px);opacity:0;transition:transform 1s var(--ease),opacity .8s}
+.rm-t{font-family:var(--display);font-size:clamp(1rem,1.8vw,1.5rem);color:var(--soft);opacity:0;transition:opacity .8s .4s}
 .remate.in .rm-v,.remate.in .rm-t{opacity:1;transform:none}
 
 /* ---- CRT: Telecafé y Nos fui pues mijo son televisión ---- */
@@ -1791,14 +1796,14 @@ html[data-theme="light"] .topbar{background:linear-gradient(90deg,rgba(238,242,2
 /* ---- siguiente escena ---- */
 .set-nav{display:none}
 .nxt{margin-top:clamp(60px,9vw,120px)}
-.nxt-go{position:relative;display:flex;align-items:flex-end;min-height:62vh;overflow:hidden;color:#F4F1EA;text-decoration:none;isolation:isolate}
+.nxt-go{position:relative;display:flex;align-items:flex-end;min-height:48vh;overflow:hidden;color:#F4F1EA;text-decoration:none;isolation:isolate}
 .nxt-media{position:absolute;inset:0;z-index:-1;background:#05090a}
 .nxt-media img{width:100%;height:100%;object-fit:cover;opacity:.45;filter:saturate(.6);transform:scale(1.04);transition:transform 1.4s var(--ease),opacity .6s,filter .6s}
 .nxt-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,19,21,.2),rgba(11,19,21,.9)),var(--reed);opacity:.95}
 .nxt-go:hover .nxt-media img,.nxt-go:focus-visible .nxt-media img{transform:scale(1);opacity:.75;filter:none}
 .nxt-in{display:flex;flex-direction:column;gap:var(--space-3);padding:clamp(28px,5vw,72px)}
 .nxt-in .label{color:#F2C572}
-.nxt-in b{font-family:var(--display);font-weight:400;font-size:clamp(2rem,6vw,6rem);line-height:1;letter-spacing:-.02em;transition:transform .6s var(--ease)}
+.nxt-in b{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,4.4vw,4.4rem);line-height:1;letter-spacing:-.02em;transition:transform .6s var(--ease)}
 .nxt-go:hover .nxt-in b{transform:translateX(14px)}
 .nxt-soy{font-family:var(--display);font-size:clamp(1rem,1.8vw,1.5rem);color:rgba(244,241,234,.8)}
 .nxt-soy em{font-style:normal;color:#F2C572}
@@ -2087,7 +2092,20 @@ html{transition:--lc 1.6s ease,--lc2 1.6s ease,--lx 2s cubic-bezier(.4,0,.2,1),-
 .nxt-go{-webkit-mask:linear-gradient(180deg,transparent,#000 22%);mask:linear-gradient(180deg,transparent,#000 22%)}
 html[data-theme="light"]{--lc:rgba(46,166,144,.16)}
 html[data-theme="light"] .bg::after{background:none}
-html[data-theme="light"] .sala::before{background:radial-gradient(60% 55% at 50% 42%,rgba(19,39,43,.9),rgba(11,19,21,.6) 80%)}
+/* tema claro: la sala deja de ser una caja oscura; las pantallas flotan sobre el fondo claro */
+html[data-theme="light"] .sala{color:#0B1315}
+html[data-theme="light"] .sala::before{background:radial-gradient(60% 55% at 50% 42%,rgba(42,81,89,.10),transparent 75%)}
+html[data-theme="light"] .sala-scr{filter:saturate(.75) brightness(.95);opacity:.55}
+html[data-theme="light"] .sala-scr.on{filter:none;opacity:1;box-shadow:0 0 0 1px rgba(11,19,21,.12),0 30px 70px -24px rgba(15,28,31,.45)}
+html[data-theme="light"] .sala-scr.far,html[data-theme="light"] .sala-scr.off{opacity:0}
+html[data-theme="light"] :is(.sala-k){color:#A26A1C}
+html[data-theme="light"] .sala-tt p{color:#B5532F}
+html[data-theme="light"] .sala-top .label,html[data-theme="light"] .sala-meta{color:rgba(11,19,21,.7)}
+html[data-theme="light"] .sala-n{color:rgba(11,19,21,.45)}
+html[data-theme="light"] :is(.sala-n b,.sala-meta b,.sala-nav){color:#0B1315}
+html[data-theme="light"] .sala-nav small{color:rgba(11,19,21,.55)}
+html[data-theme="light"] :is(.sala-nav:hover b,.sala-nav:focus-visible b){color:#B5532F}
+html[data-theme="light"] .sala-go{color:#0B1315;background:var(--gl-hi),rgba(255,255,255,.6)}
 
 /* ==========================================================================
    35 · Recorrido lineal: la portada por capítulos + «Siguiente capítulo»
@@ -2506,7 +2524,8 @@ a.cr-rl:hover i{transform:translateX(4px)}
 #reels.reels.phones::-webkit-scrollbar{display:none}
 #reels.reels.phones .reel{flex:0 0 clamp(170px,17vw,220px);scroll-snap-align:start}
 .reels-nav{display:flex;justify-content:flex-end;gap:var(--space-3);margin:calc(-1 * var(--space-2)) 0 var(--space-3)}
-.reels-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;font-size:var(--fs-lead);cursor:pointer;transition:background .2s}
+.reels-nav button{display:grid;place-items:center;padding:0;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;cursor:pointer;transition:background .2s}
+.reels-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .reels-nav button:hover{background:rgba(255,255,255,.14)}
 @media(max-width:760px){.reels-nav{display:none}#reels.reels.phones .reel{flex-basis:46vw}}
 
