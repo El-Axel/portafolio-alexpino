@@ -1575,7 +1575,7 @@ html.cutting body::after{content:"";position:fixed;inset:0;z-index:199;backgroun
 .hero-x .hp-fgs{transform:scale(calc((1 + var(--k) * .08) * (1 + var(--k) * .05)));transform-origin:30% 100%}
 .hero-pin.static .hero-x .hp-fgs,.hero-pin.static .hero-x .hp-bgb{display:none}
 /* tema claro: la portada usa la foto de luz roja y azul; el rack focus es solo del tema oscuro */
-.hp-light{display:none}
+.hero-x picture.hp-light{display:none}
 html[data-theme="light"] .hero-ph .hp:not(.hp-light){display:none}
 html[data-theme="light"] .hero-ph .hp-light{display:block}
 html[data-theme="light"] .hero-x .hp-light{transform:scale(calc(1 + var(--k,0) * .06));transform-origin:30% 100%}
