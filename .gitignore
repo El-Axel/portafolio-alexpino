@@ -1,2 +1,5 @@
 # Material en bruto: no se publica (se sacan clips comprimidos a assets/video)
 Videos/
+
+# originales de fotos (pesados); al sitio van las versiones optimizadas en assets/img
+assets/img/nuevas/

@@ -46,8 +46,7 @@
       '<p class="ph-kicker"><b class="rec"></b>Escena ' + n + " · " + esc(p.formato || p.cliente || "") + "</p>" +
       '<h1 class="en-title"><span class="en-sr">' + t + '</span><span class="en-a" aria-hidden="true" data-no-i18n>' + t + '</span><span class="en-b" aria-hidden="true" data-no-i18n>' + t + "</span></h1>" +
       '<p class="set-soy">Aquí soy <em>' + esc(p.soy || "") + "</em>.</p>" +
-      '<span class="en-hint" aria-hidden="true">Baja para entrar a la escena ↓</span></div>' +
-      '<span class="en-tc" aria-hidden="true">' + n + "</span></header>";
+      '<span class="en-hint" aria-hidden="true">Baja para entrar a la escena ↓</span></div></header>';
   }
   function ficha() {
     return '<dl class="ficha">' + [["Cliente", p.cliente], ["Formato", p.formato], ["Mi rol", (p.roles || []).join(" · ")], ["Año", p.anio]]
@@ -61,17 +60,15 @@
     return '<section class="set-info wrap reveal"><div class="si-card glass"><p class="label">Ficha técnica</p>' + ficha() + "</div>" +
       '<div class="si-card glass">' + hice + res + also + "</div></section>";
   }
-  /* el caso, una idea por pantalla: problema → proceso → solución → resultado */
+  /* el caso en una fila quieta: problema → proceso → solución → resultado */
   function caso() {
     var c = p.caso || {};
     var steps = [["Problema", c.problema], ["Proceso", c.proceso], ["Solución", c.solucion], ["Resultado", c.resultado]].filter(function (s) { return s[1]; });
     if (!steps.length) return "";
-    return '<section class="cas wrap" aria-labelledby="h-caso"><header class="bhead reveal"><span class="kf"></span><h2 id="h-caso">El caso</h2><p class="label">Problema → proceso → solución → resultado</p><span class="tcode">' + n + "</span></header>" +
-      '<div class="cas-grid"><div class="cas-rail" aria-hidden="true"><div class="cas-stick"><span class="cas-tc" id="cas-tc">00:00:00:00</span><ol class="cas-idx">' +
-      steps.map(function (s, i) { return '<li data-i="' + i + '"' + (i ? "" : ' class="on"') + "><em>" + pad(i + 1) + "</em>" + s[0] + "</li>"; }).join("") +
-      '</ol></div></div><div class="cas-steps">' + steps.map(function (s, i) {
-        return '<article class="cas-step' + (i ? "" : " on") + '" data-i="' + i + '"><p class="label"><span class="kf"></span>' + pad(i + 1) + " · " + s[0] + '</p><p class="cas-txt">' + esc(s[1]) + "</p></article>";
-      }).join("") + "</div></div></section>" + remate();
+    return '<section class="cas wrap" aria-labelledby="h-caso"><header class="bhead reveal"><span class="kf"></span><h2 id="h-caso">El caso</h2></header>' +
+      '<ol class="cas-row reveal">' + steps.map(function (s) {
+        return '<li class="cas-step"><p class="label">' + s[0] + '</p><p class="cas-txt">' + esc(s[1]) + "</p></li>";
+      }).join("") + "</ol></section>" + remate();
   }
   /* la cifra llega al final, en grande */
   function remate() {
@@ -114,7 +111,7 @@
     return '<section class="stage wrap reveal"><div class="editor glass">' +
       '<div class="ed-bar"><span class="dots"><i></i><i></i><i></i></span><span class="ed-file">' + esc(p.titulo.toLowerCase().replace(/\s+/g, "-")) + '_final.prproj</span><span class="ed-tc">' + vids.length + " clips</span></div>" +
       '<div class="ed-main"><div class="ed-monitor"><p class="ed-label">Programa</p><div class="screen">' + U.screenHTML(vids[0]) + "</div></div>" +
-      '<aside class="ed-channel"><p class="ed-label">Canal</p><div class="yt-card"><span class="yt-av">' + esc(p.titulo.charAt(0)) + "</span><b>" + esc(p.titulo) + "</b><small>" + esc(p.cliente || "") + "</small>" +
+      '<aside class="ed-channel"><p class="ed-label">Canal</p><div class="yt-card"><span class="yt-av">' + (p.avatar ? '<img src="' + esc(p.avatar) + '" alt="" width="52" height="52">' : esc(p.titulo.charAt(0))) + "</span><b>" + esc(p.titulo) + "</b><small>" + esc(p.cliente || "") + "</small>" +
       '<p class="yt-count"><span id="yt-n">0</span><small>' + esc(p.cifraTexto || "") + "</small></p>" +
       '<p class="yt-note">Edité ' + vids.length + " videos del canal, de los que ves aquí.</p></div></aside></div>" +
       '<div class="ed-tl-mount"></div></div></section>';
@@ -294,20 +291,6 @@
     onScroll(function () { var k = Math.min(1, Math.max(0, scrollY / (innerHeight * .75))); e.style.setProperty("--e", k.toFixed(4)); });
   }
   function wireCase() {
-    var st = $$(".cas-step"), idxs = $$(".cas-idx li"), tc = $("#cas-tc");
-    if (st.length) {
-      var set = function (i) {
-        st.forEach(function (x, j) { x.classList.toggle("on", j === i); x.classList.toggle("past", j < i); });
-        idxs.forEach(function (x, j) { x.classList.toggle("on", j === i); x.classList.toggle("done", j < i); });
-        if (tc) tc.textContent = "00:0" + i + ":" + pad((i * 17) % 60) + ":" + pad((i * 9) % 25);
-      };
-      if (reduce) st.forEach(function (x) { x.classList.add("on"); });
-      else onScroll(function () {
-        var mid = innerHeight * .55, cur = 0;
-        st.forEach(function (x, j) { if (x.getBoundingClientRect().top < mid) cur = j; });
-        set(cur);
-      });
-    }
     var rm = $("#rm-v");
     if (rm) {
       var m = String(p.cifra).match(/^(\D*?)([\d.]+)(\D*)$/);

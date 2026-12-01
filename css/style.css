@@ -25,8 +25,8 @@
   --reed:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 1px,rgba(255,255,255,.035) 1px 6px,rgba(0,0,0,.14) 6px 8px,rgba(255,255,255,0) 8px 11px);
   --sheen:linear-gradient(115deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 38%,rgba(255,255,255,0) 60%,rgba(255,255,255,.07));
   --iso-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='70 50 360 370'%3E%3Cpath d='M117 384 Q106 384 111 374 L246 104 Q262 72 278 104 L331 230 C368 244 389 288 387 322 C385 362 357 389 319 389 C288 389 263 373 257 352 C254 340 262 333 271 341 C283 351 300 355 317 351 C337 345 345 323 341 300 C337 276 323 259 304 259 C279 259 259 285 247 318 C239 340 233 362 227 375 C200 383 150 384 117 384 Z'/%3E%3C/svg%3E");
-  --cursor:url("../assets/img/cursor.svg") 6 3, auto;
-  --cursor-hover:url("../assets/img/cursor-hover.svg") 6 3, pointer;
+  --cursor:url("../assets/img/cursor.svg") 1 1, auto;
+  --cursor-hover:url("../assets/img/cursor-hover.svg") 1 1, pointer;
   color-scheme:dark;
   /* --- Escala de espaciado (base 4 px). Se apoya en Open Props (--size-*). --- */
   --space-1:var(--size-1);          /*  4px */
@@ -1328,6 +1328,8 @@ html[data-theme="light"] .hero::after{background:linear-gradient(0deg,rgba(11,19
    presentación cinética · el programa (escenas en un mismo cuadro)
    ========================================================================== */
 :root{--rail:76px}
+/* el chip J K L no tapa los switches de la barra lateral */
+@media (min-width:901px){.kbd-hint{left:calc(var(--rail) + var(--space-4));bottom:var(--space-4)}}
 .rail-scene{display:none}
 
 /* ---- botón de menú ---- */
@@ -1485,6 +1487,32 @@ html[data-theme="light"] .hero::after{background:linear-gradient(0deg,rgba(11,19
 .mnu-wa{color:#F4F1EA;font-weight:700;text-decoration:none;border-bottom:1px solid #F2C572}
 .mnu .mnu-wa{font-size:calc(var(--u) * 1.05)}
 .mnu-prefs:empty{display:none}
+/* tema claro: la misma cámara con cuerpo blanco (como los cuerpos y lentes blancos de estudio).
+   La pantalla sigue oscura: es una pantalla. Se escriben a mano (gen_light.py salta .mnu) */
+html[data-theme="light"] .mnu{background:radial-gradient(70% 60% at 50% 52%,#FBF9F4,#E4E0D6 75%)}
+html[data-theme="light"] .mnu .cam{background-color:#EDEBE5;background-image:var(--cam-noise),linear-gradient(180deg,rgba(255,255,255,.7),transparent 22%,transparent 78%,rgba(0,0,0,.08));
+  box-shadow:inset 0 calc(var(--u) * .12) 0 #fff,inset 0 calc(var(--u) * -.25) calc(var(--u) * .4) rgba(0,0,0,.12),0 calc(var(--u) * 4) calc(var(--u) * 7) calc(var(--u) * -2) rgba(40,34,20,.35),0 calc(var(--u) * 1) calc(var(--u) * 2) rgba(40,34,20,.18)}
+html[data-theme="light"] .mnu .cam-handle{background-color:#E2DFD8;box-shadow:inset 0 calc(var(--u) * .12) 0 #fff}
+html[data-theme="light"] .mnu .cam-handle::after{background:#CFCAC0}
+html[data-theme="light"] .mnu .cam-grip{background-color:#2a2e2f}
+html[data-theme="light"] .mnu .cam-model{color:rgba(11,19,21,.42);text-shadow:0 1px 0 rgba(255,255,255,.9),0 -1px 0 rgba(0,0,0,.08)}
+html[data-theme="light"] .mnu .cam-screw{background:radial-gradient(circle at 40% 35%,#fff,#c9ccca 60%,#8e9290);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+html[data-theme="light"] .mnu .cam-screw::after{background:#8e9290}
+html[data-theme="light"] .mnu .cam-lcd{box-shadow:0 0 0 calc(var(--u) * .45) #1a1d1e,0 0 0 calc(var(--u) * .6) #bdb8ad,inset 0 0 calc(var(--u) * 2) rgba(0,0,0,.9)}
+html[data-theme="light"] .mnu .cam-btn{color:#2a2e2f;background:linear-gradient(180deg,#fff,#dcd8cf);box-shadow:inset 0 1px 0 #fff,0 calc(var(--u) * .3) calc(var(--u) * .5) rgba(40,34,20,.25),0 0 0 1px #bdb8ad}
+html[data-theme="light"] .mnu .cam-btn:hover{color:#B5532F}
+html[data-theme="light"] .mnu .cam-recb{box-shadow:0 0 0 calc(var(--u) * .35) #dcd8cf,0 0 0 calc(var(--u) * .45) #a9a499,0 calc(var(--u) * .5) calc(var(--u) * .8) rgba(40,34,20,.3)}
+html[data-theme="light"] .mnu .cam-wheel{background:repeating-conic-gradient(from 0deg,#fff 0 1.4deg,#cfcac0 1.4deg 4deg);box-shadow:0 calc(var(--u) * .6) calc(var(--u) * 1.2) rgba(40,34,20,.3),inset 0 0 0 1px rgba(0,0,0,.12)}
+html[data-theme="light"] .mnu .cam-ring::before{background:radial-gradient(circle at 50% 30%,#fff,#e2ded5 70%);box-shadow:inset 0 1px 2px #fff,inset 0 calc(var(--u) * -.3) calc(var(--u) * .6) rgba(0,0,0,.12)}
+html[data-theme="light"] .mnu .cam-ring::after{background:#D9674E;box-shadow:none}
+html[data-theme="light"] .mnu .cam-k{color:rgba(11,19,21,.5)}
+html[data-theme="light"] .mnu .cam-k:hover,html[data-theme="light"] .mnu .cam-set{color:#B5532F}
+html[data-theme="light"] .mnu .cam-set{background:radial-gradient(circle at 45% 35%,#fff,#dcd8cf 70%);box-shadow:0 calc(var(--u) * .3) calc(var(--u) * .6) rgba(40,34,20,.3),inset 0 1px 0 #fff}
+html[data-theme="light"] .mnu .cam-set:hover{color:#0B1315}
+html[data-theme="light"] .mnu .cam-hint,html[data-theme="light"] .mnu .cam-foot .label{color:rgba(11,19,21,.5)}
+html[data-theme="light"] .mnu .cam-hint b{color:#B5532F}
+html[data-theme="light"] .mnu .mnu-wa{color:#0B1315;border-bottom-color:#D9674E}
+html[data-theme="light"] .mnu :is(.cam-btn,.cam-recb,.cam-k,.cam-set):focus-visible{outline-color:#B5532F}
 /* celular: la cámara se para; pantalla arriba, controles abajo */
 @media (max-width:900px){
   .mnu{--u:calc((100vw - 32px) / 100);place-items:start center;padding:var(--space-4)}
@@ -1643,9 +1671,8 @@ html.cutting body::after{content:"";position:fixed;inset:0;z-index:199;backgroun
 @media (max-height:700px) and (min-width:901px){.ln-chips{display:none}.pnum{font-size:2.4rem}}
 
 /* tema claro: la presentación y el programa son islas oscuras (como la portada) */
-html[data-theme="light"] :is(.prog-stage,.mnu){--ground:#0B1315;--ink:#F4F1EA;--soft:rgba(244,241,234,.74);--faint:rgba(244,241,234,.52);--line:rgba(255,255,255,.15);--line-2:rgba(255,255,255,.22);--sand:#F2C572;--teal:#2EA690;color:var(--ink)}
+html[data-theme="light"] :is(.prog-stage,.mnu .cam-lcd){--ground:#0B1315;--ink:#F4F1EA;--soft:rgba(244,241,234,.74);--faint:rgba(244,241,234,.52);--line:rgba(255,255,255,.15);--line-2:rgba(255,255,255,.22);--sand:#F2C572;--teal:#2EA690;color:var(--ink)}
 html[data-theme="light"] .prog-stage{background:#0B1315}
-html[data-theme="light"] .mnu{background:#0B1315}
 html[data-theme="light"] .topbar{background:linear-gradient(90deg,rgba(238,242,240,.95),rgba(238,242,240,.85))}
 
 @media (prefers-reduced-motion:reduce){
@@ -1724,31 +1751,23 @@ html[data-theme="light"] .topbar{background:linear-gradient(90deg,rgba(238,242,2
 .entry .set-soy{color:rgba(244,241,234,.85);opacity:calc(1 - var(--e) * 1.4)}
 .entry .set-soy em{color:#F2C572}
 .en-hint{display:inline-block;margin-top:var(--space-6);font-size:var(--fs-xs);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,241,234,.6);opacity:calc(1 - var(--e) * 3)}
-.en-tc{position:absolute;right:clamp(16px,4vw,56px);top:calc(var(--topbar) + var(--space-6));font-family:var(--display);font-size:clamp(4rem,12vw,11rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.28);pointer-events:none}
 .entry + .stage,.entry + section{margin-top:0}
 
-/* ---- el caso: una idea por pantalla ---- */
-.cas{padding-top:clamp(50px,7vw,90px)}
-.cas-grid{display:grid;grid-template-columns:minmax(200px,.7fr) minmax(0,2fr);gap:clamp(24px,5vw,80px);margin-top:var(--space-8)}
-.cas-stick{position:sticky;top:calc(var(--topbar) + 30vh);display:flex;flex-direction:column;gap:var(--space-5)}
-.cas-tc{font-family:var(--display);font-size:var(--fs-md);color:var(--terra);font-variant-numeric:tabular-nums;letter-spacing:.06em}
-.cas-idx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-3);border-left:2px solid var(--line)}
-.cas-idx li{position:relative;padding-left:var(--space-5);font-family:var(--display);font-size:var(--fs-body);color:var(--faint);transition:color .4s}
-.cas-idx li em{font-style:normal;font-size:var(--fs-2xs);margin-right:var(--space-3);color:var(--faint)}
-.cas-idx li::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:var(--sand);transform:scaleY(0);transform-origin:top;transition:transform .5s var(--ease)}
-.cas-idx li.done{color:var(--soft)}
-.cas-idx li.on{color:var(--ink)}
-.cas-idx li.on::before{transform:none}
-.cas-steps{display:flex;flex-direction:column}
-.cas-step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;gap:var(--space-4);opacity:.22;transition:opacity .6s var(--ease)}
-.cas-step.on{opacity:1}
-.cas-step.past{opacity:.4}
-.cas-step .label{display:flex;align-items:center;gap:var(--space-3);color:var(--sand)}
-.cas-txt{margin:0;max-width:30em;font-size:clamp(1.25rem,2.2vw,2.05rem);line-height:1.4;color:var(--ink)}
+/* ---- el caso: una fila quieta, de izquierda a derecha, unida por una línea ---- */
+.cas{padding-top:var(--space-10)}
+.cas-row{position:relative;list-style:none;margin:var(--space-8) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-8)}
+.cas-row::before{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:linear-gradient(90deg,var(--sand),var(--line) 70%,var(--terra))}
+.cas-step{position:relative;display:flex;flex-direction:column;gap:var(--space-3);padding-top:var(--space-6)}
+.cas-step::before{content:"";position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;background:var(--sand)}
+.cas-step:last-child::before{background:var(--terra)}
+.cas-step .label{margin:0;color:var(--sand)}
+.cas-step:last-child .label{color:var(--terra)}
+.cas-txt{margin:0;font-size:var(--fs-lg);line-height:1.5;color:var(--ink)}
 @media (max-width:900px){
-  .cas-grid{grid-template-columns:1fr}
-  .cas-rail{display:none}
-  .cas-step{min-height:0;padding:var(--space-8) 0;opacity:1;border-bottom:1px solid var(--line)}
+  .cas-row{grid-template-columns:1fr;gap:var(--space-6);padding-left:var(--space-6)}
+  .cas-row::before{left:4px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(180deg,var(--sand),var(--line) 70%,var(--terra))}
+  .cas-step{padding-top:0}
+  .cas-step::before{left:calc(-1 * var(--space-6));top:var(--space-1)}
 }
 
 /* ---- la cifra, de remate ---- */
@@ -1790,7 +1809,6 @@ html[data-theme="light"] .topbar{background:linear-gradient(90deg,rgba(238,242,2
 @media (prefers-reduced-motion:reduce){
   .en-a,.en-b,.entry .set-soy,.en-hint{transform:none!important;opacity:1!important;transition:none}
   .en-media{transform:none}
-  .cas-step{opacity:1}
   .rm-v,.rm-t{opacity:1;transform:none;transition:none}
   .crt > .screen,.crt > .pgm-scr{transform:none;filter:none;transition:none}
   .reel-col .scard{transition:none}

@@ -51,7 +51,8 @@
 .ed-label{margin-bottom:var(--space-2);font-size:var(--fs-2xs);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
 .ed-channel{padding:var(--space-4)}
 .yt-card{display:grid;justify-items:start;gap:var(--space-2);padding:var(--space-4);border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.yt-av{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--terra),var(--peach));font-family:var(--display);font-size:1.3rem;color:#0B1315}
+.yt-av{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--terra),var(--peach));font-family:var(--display);font-size:1.3rem;color:#0B1315;overflow:hidden}
+.yt-av img{width:100%;height:100%;object-fit:cover}
 .yt-card b{font-size:1.05rem}
 .yt-card small{color:var(--faint);font-size:var(--fs-sm)}
 .yt-count{display:grid;margin-top:var(--space-3)}

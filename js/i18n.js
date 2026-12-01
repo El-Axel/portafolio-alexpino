@@ -401,6 +401,7 @@
     "Hablemos": "Let's talk",
     "Soy Alexander Pino Caro: grabo, edito y cuento. Diseñador Crossmedia en Pereira.": "I'm Alexander Pino Caro: I shoot, edit and tell stories. Crossmedia Designer in Pereira, Colombia.",
     "Retrato de Alexander Pino Caro de perfil, con luz teal": "Portrait of Alexander Pino Caro in profile, with teal light",
+    "Retrato de Alexander Pino Caro bajo un foco de luz cálida": "Portrait of Alexander Pino Caro under a warm spotlight",
     "Encuadre listo": "Framing set",
 
     /* ---------- audiovisual ---------- */

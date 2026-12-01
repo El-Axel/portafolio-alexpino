@@ -164,6 +164,7 @@ window.PORTFOLIO = {
       sala: "assets/poster/sala-austin.jpg",
       pagina: "proyecto-austin.html",
       set: "editor",        // diseño especial de su página (ver js/proyecto.js)
+      avatar: "assets/img/austin-canal.jpg", // foto de perfil del canal (tarjeta «Canal» del editor)
       titulo: "Austin Marchese",
       cliente: "YouTube · Cliente internacional",
       anio: "2026",
