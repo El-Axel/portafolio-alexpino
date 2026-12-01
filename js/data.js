@@ -58,6 +58,12 @@ window.PORTFOLIO = {
       { k: "web", nombre: "Web", texto: "Sitios hechos en código y páginas en WordPress que se ven bien y cargan rápido.", verbos: "Cuento", ejemplos: ["Pregón de la plaza", "Gladys del Campo", "Audigesco"], resultado: "", href: "web.html", fmt: "h", imgs: ["assets/web/pregon-web.jpg", "assets/web/gladys.jpg", "assets/web/audigesco.jpg", "assets/web/claqueta.jpg"] }
     ],
     herramientas: ["Premiere Pro", "DaVinci Resolve", "After Effects", "Photoshop", "Illustrator", "Figma"],
+    // cuánto las uso, según Alex (dic. 2026: Premiere 5, After 5, Photoshop 4, Figma 4, DaVinci 3, Illustrator 3), dicho en palabras
+    uso: [
+      { cuanto: "Todos los días", items: ["Premiere Pro", "After Effects"] },
+      { cuanto: "Seguido", items: ["Photoshop", "Figma"] },
+      { cuanto: "Cuando el proyecto lo pide", items: ["DaVinci Resolve", "Illustrator"] }
+    ],
 
     /* Fuera de cámara: lo que te gusta cuando no estás grabando (música, fútbol, cine…).
        Mientras esté vacío, no aparece. Ej: ["Cine de autor", "Fútbol", "Música urbana"] */
@@ -127,7 +133,7 @@ window.PORTFOLIO = {
         resultado: "El tráiler de las cápsulas está publicado y el sitio está en línea con 14 plazas mapeadas."
       },
       videos: [
-        { tipo: "youtube", id: "9jISh5-TYGk", titulo: "Tráiler de las cápsulas" }
+        { tipo: "local", src: "assets/video/cortes/pregon-trailer.mp4", poster: "assets/poster/sala-pregon.jpg", titulo: "Tráiler de las cápsulas", yt: "9jISh5-TYGk" }
       ],
       verTambien: { href: "web.html", texto: "Ver el sitio web del proyecto" }
     },
@@ -182,11 +188,11 @@ window.PORTFOLIO = {
         resultado: "El canal llegó a 80.000 seguidores en cuatro meses. Arranqué con miedo por el idioma; el ritmo terminó hablando por mí."
       },
       videos: [
-        { tipo: "youtube", id: "BZluE67z1MA", titulo: "Video 01" },
-        { tipo: "youtube", id: "DMlBzXvG22g", titulo: "Video 02" },
-        { tipo: "youtube", id: "CNsP0mi1DLw", titulo: "Video 03" },
-        { tipo: "youtube", id: "QsU0f-547rQ", titulo: "Video 04" },
-        { tipo: "youtube", id: "g6tmqwTULk8", titulo: "Video 05" }
+        { tipo: "local", src: "assets/video/cortes/austin-01.mp4", poster: "assets/poster/cortes/austin-01.jpg", titulo: "Master Claude Models & Effort Level in 19 Minutes", yt: "BZluE67z1MA" },
+        { tipo: "local", src: "assets/video/cortes/austin-02.mp4", poster: "assets/poster/cortes/austin-02.jpg", titulo: "8 Free AI Tools Every Claude User Must Use", yt: "DMlBzXvG22g" },
+        { tipo: "local", src: "assets/video/cortes/austin-03.mp4", poster: "assets/poster/cortes/austin-03.jpg", titulo: "Anthropic Just Released 13 New Skills", yt: "CNsP0mi1DLw" },
+        { tipo: "local", src: "assets/video/cortes/austin-04.mp4", poster: "assets/poster/cortes/austin-04.jpg", titulo: "Matt Pocock's EXACT System To 10x Your Claude Skills", yt: "QsU0f-547rQ" },
+        { tipo: "local", src: "assets/video/cortes/austin-05.mp4", poster: "assets/poster/cortes/austin-05.jpg", titulo: "How to Rebuild Your Claude Setup From Scratch", yt: "g6tmqwTULk8" }
       ]
     },
     {
@@ -240,8 +246,8 @@ window.PORTFOLIO = {
         resultado: "Una serie de cápsulas con una misma voz visual."
       },
       videos: [
-        { tipo: "youtube", id: "VzGc5tcptno", titulo: "Cápsula 01" },
-        { tipo: "youtube", id: "udC6kL8bDzU", titulo: "Cápsula 02" }
+        { tipo: "local", src: "assets/video/cortes/paisajes-01.mp4", poster: "assets/poster/cortes/paisajes-01.jpg", titulo: "Cuenca media del Río Otún", yt: "VzGc5tcptno" },
+        { tipo: "local", src: "assets/video/cortes/paisajes-02.mp4", poster: "assets/poster/cortes/paisajes-02.jpg", titulo: "Santa Rosa de Cabal", yt: "udC6kL8bDzU" }
       ]
     },
     {
@@ -275,7 +281,7 @@ window.PORTFOLIO = {
 
   ],
 
-  /* Videoclips: cambia "cliente", "roles" y los títulos por los reales (artista / canción). */
+  /* Videoclips: títulos reales (canción · artista, según YouTube). Falta confirmar el rol. */
   videoclips: [
     {
       id: "videoclips",
@@ -288,11 +294,11 @@ window.PORTFOLIO = {
       roles: ["Videoclip"],
       descripcion: "Cinco videoclips: la música manda el ritmo del corte.",
       videos: [
-        { tipo: "youtube", id: "4RtfGuRQXYw", titulo: "Videoclip 01" },
-        { tipo: "youtube", id: "Yv687H7gZnk", titulo: "Videoclip 02" },
-        { tipo: "youtube", id: "zzhdbEWIKj8", titulo: "Videoclip 03" },
-        { tipo: "youtube", id: "e9Jl1wr8j24", titulo: "Videoclip 04" },
-        { tipo: "youtube", id: "2KBNRGW3v3w", titulo: "Videoclip 05" }
+        { tipo: "local", src: "assets/video/cortes/clip-amor-de-calle.mp4", poster: "assets/poster/cortes/clip-amor-de-calle.jpg", titulo: "Amor de calle · Apóstol", yt: "4RtfGuRQXYw" },
+        { tipo: "local", src: "assets/video/cortes/clip-otro-amanecer.mp4", poster: "assets/poster/cortes/clip-otro-amanecer.jpg", titulo: "Otro amanecer · Apóstol", yt: "Yv687H7gZnk" },
+        { tipo: "local", src: "assets/video/cortes/clip-casualidad.mp4", poster: "assets/poster/cortes/clip-casualidad.jpg", titulo: "Casualidad · Leo Méndez", yt: "zzhdbEWIKj8" },
+        { tipo: "local", src: "assets/video/cortes/clip-distante-amor.mp4", poster: "assets/poster/cortes/clip-distante-amor.jpg", titulo: "Distante amor · Leo Méndez", yt: "e9Jl1wr8j24" },
+        { tipo: "local", src: "assets/video/cortes/clip-noche-de-sabado.mp4", poster: "assets/poster/cortes/clip-noche-de-sabado.jpg", titulo: "Noche de sábado · Danny Road", yt: "2KBNRGW3v3w" }
       ]
     }
   ],
@@ -540,10 +546,11 @@ window.PORTFOLIO = {
     },
     {
       "id": "bai-rural",
-      "vitrina": "feed",
-      "texto": "Portadas y publicaciones para el feed de Bai Rural.",
+      "vitrina": "podcast",
+      "texto": "Portadas para el podcast de Bai Rural: la del programa y una por episodio.",
       "titulo": "Bai Rural",
-      "tipo": "Piezas para redes",
+      "tipo": "Portadas de podcast",
+      "episodios": ["En voces", "Memorias", "Luz de la colina"],
       "ancho": "w6",
       "modo": "galeria",
       "portada": "assets/grafico/bai-rural/portada.jpg",

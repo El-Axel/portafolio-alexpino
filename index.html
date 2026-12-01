@@ -62,9 +62,9 @@
   <!-- ========== INICIO · EL SET (v2): llegada → encender el PC → Play → dolly → edición en vivo → portada (js/set.js) ========== -->
   <div class="set" id="set" role="dialog" aria-modal="true" aria-labelledby="set-t">
     <canvas id="set-cv" class="set-cv" role="img" aria-label="El escritorio de Alex de noche: dos monitores, PC, audífonos, lámpara y una cámara grabando en su trípode"></canvas>
-    <video id="set-amb" src="assets/set/ambiente.mp4" poster="assets/set/ambiente.jpg" muted loop playsinline preload="auto" aria-hidden="true" class="set-src"></video>
-    <video id="set-dol" src="assets/set/dolly.mp4" muted playsinline preload="auto" aria-hidden="true" class="set-src"></video>
-    <video id="set-scr" src="assets/set/pantalla.mp4" muted loop playsinline preload="auto" aria-hidden="true" class="set-src"></video>
+    <video id="set-amb" src="assets/set/ambiente.mp4" poster="assets/set/ambiente.jpg" muted loop playsinline preload="none" aria-hidden="true" class="set-src"></video>
+    <video id="set-dol" src="assets/set/dolly.mp4" muted playsinline preload="none" aria-hidden="true" class="set-src"></video>
+    <video id="set-scr" src="assets/set/pantalla.mp4" muted loop playsinline preload="none" aria-hidden="true" class="set-src"></video>
     <div class="set-ui">
       <div class="set-bar"><b>Alex Pino</b><span class="set-r"><button class="set-chip" id="set-snd" type="button" aria-pressed="false"><i class="set-snd-i" aria-hidden="true"></i>Sonido</button><button class="set-chip" id="set-skip" type="button"><span class="lg">Saltar al portafolio</span><span class="sm">Saltar</span></button></span></div>
       <div class="set-hello" id="set-hello"><h2 id="set-t">Bienvenido al set.</h2><p>Diseñador Crossmedia</p><button class="set-chip set-power" id="set-power" type="button"><i aria-hidden="true">⏻</i> Encender el PC</button></div>
@@ -80,7 +80,7 @@
     <div class="nle" id="nle" aria-hidden="true">
       <div class="nle-top"><b>¿Quién soy?</b><span>Secuencia 01 · Alex Pino · Reel 2026</span><span class="nle-tc" id="nle-tc">00:00:00:00</span></div>
       <div class="nle-pgm"><div class="nle-scr">
-        <video id="set-mont" src="assets/set/montaje.mp4" muted playsinline preload="auto"></video>
+        <video id="set-mont" src="assets/set/montaje.mp4" muted playsinline preload="none"></video>
         <div class="nle-ttl" id="nle-ttl"></div>
         <div class="nle-lead" id="nle-lead"><svg viewBox="0 0 200 200"><path class="sw" d="M100 100 L100 4 A96 96 0 0 1 196 100 Z"/><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="80"/><line x1="-400" y1="100" x2="600" y2="100"/><line x1="100" y1="-400" x2="100" y2="600"/></svg><b id="nle-n">3</b></div>
         <span class="nle-badge"><i></i>PGM</span>
@@ -232,7 +232,7 @@
         <a class="gbc gb-arb" href="diseno.html#grafico"><span class="gb-in"><span class="gb-tab"><img src="assets/grafico/arborea/p01.jpg" alt="Arbórea · manual de marca" loading="lazy"></span></span><span class="gb-lab">Manual de marca<b>Arbórea</b></span></a>
         <a class="gbc gb-hab" href="diseno.html#grafico"><span class="gb-in"><span class="gb-tents"><img src="assets/grafico/hablador/p01.jpg" alt="Hablador La Cepa" loading="lazy"><img src="assets/grafico/hablador/p02.jpg" alt="Hablador Hotel Pinares Plaza" loading="lazy"></span></span><span class="gb-lab">Impresos de mesa<b>Habladores</b></span></a>
         <a class="gbc gb-mak" href="diseno.html#grafico"><span class="gb-in"><span class="gb-mk"><img src="assets/grafico/importadora-maka/p01.jpg" alt="Importadora Maka · logo" loading="lazy"><img src="assets/grafico/importadora-maka/p02.jpg" alt="" loading="lazy"></span></span><span class="gb-lab">Identidad de marca<b>Importadora Maka</b></span></a>
-        <a class="gbc gb-ph" href="diseno.html#grafico"><span class="gb-in"><span class="gb-phone" aria-hidden="true"><span class="gb-st"><img src="assets/grafico/bai-rural/p01.jpg" alt="" loading="lazy"><img src="assets/grafico/bai-rural/p02.jpg" alt="" loading="lazy"><img src="assets/grafico/bai-rural/p03.jpg" alt="" loading="lazy"><img src="assets/grafico/bai-rural/p04.jpg" alt="" loading="lazy"></span><img class="gb-post" src="assets/grafico/bai-rural/p01.jpg" alt="" loading="lazy"><span class="gb-bars"><i></i><i></i></span><span class="gb-g3"><img src="assets/grafico/bai-rural/p02.jpg" alt="" loading="lazy"><img src="assets/grafico/bai-rural/p03.jpg" alt="" loading="lazy"><img src="assets/grafico/bai-rural/p04.jpg" alt="" loading="lazy"></span></span></span><span class="gb-lab">Piezas para redes<b>Bai Rural</b></span></a>
+        <a class="gbc gb-ph" href="diseno.html#grafico"><span class="gb-in"><span class="gb-phone" aria-hidden="true"><img class="gb-post" src="assets/grafico/bai-rural/p01.jpg" alt="" loading="lazy"><span class="gb-bars"><i></i><i></i></span><span class="gb-g3"><img src="assets/grafico/bai-rural/p02.jpg" alt="" loading="lazy"><img src="assets/grafico/bai-rural/p03.jpg" alt="" loading="lazy"><img src="assets/grafico/bai-rural/p04.jpg" alt="" loading="lazy"></span></span></span><span class="gb-lab">Portadas de podcast<b>Bai Rural</b></span></a>
       </div></div></div>
       <div class="ch-go wrap"><a class="ch-btn" href="diseno.html#grafico">Ver marca e impresos <i aria-hidden="true">→</i></a></div>
       <h3 class="ch-sub wrap">Y para hojear: revistas, catálogos y libros.</h3>

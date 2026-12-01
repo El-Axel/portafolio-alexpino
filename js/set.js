@@ -28,6 +28,8 @@
     var $ = function (id) { return document.getElementById(id); };
     var cv = $("set-cv"), ctx = cv.getContext("2d"), amb = $("set-amb"), dol = $("set-dol"), scr = $("set-scr"), mont = $("set-mont");
     var hitPc = $("set-hit-pc"), hitPlay = $("set-hit-play"), ring = $("set-ring"), hintPc = $("set-hint-pc"), hintPlay = $("set-hint-play"), tag = $("set-tag"), hello = $("set-hello"), load = $("set-load"), flash = $("set-flash");
+    // los videos del set solo se bajan cuando la intro de verdad va a salir (antes se bajaban ~5 MB siempre)
+    [amb, dol, scr, mont].forEach(function (v) { if (v) { v.preload = "auto"; v.load(); } });
     var isoPath = new Path2D(ISO);
     var poster = new Image(); poster.src = "assets/set/ambiente.jpg";
     function play(v) { var r = v.play(); if (r && r.catch) r.catch(function () {}); }

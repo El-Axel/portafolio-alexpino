@@ -257,6 +257,30 @@
     });
   };
 
+  /* podcast: la app de podcast en un celular; portada del programa arriba y los episodios con su portada */
+  V.podcast = function (g, i) {
+    var im = g.imagenes || [], eps = g.episodios || [];
+    var show = im[0], epi = im.slice(1);
+    var list = epi.map(function (src, k) {
+      return '<button type="button" class="pc-ep" data-k="' + (k + 1) + '"><img src="' + esc(src) + '" alt="" loading="lazy"><span><small>Episodio ' + (k + 1) + "</small><b>" + esc(eps[k] || "") + '</b></span><i aria-hidden="true">▶</i></button>';
+    }).join("");
+    return '<section class="vitrina vt-feed vt-podcast wrap" id="' + esc(g.id) + '">' + intro(g, i, '<p class="vt-how">Así se ven en la app de podcast. Toca un episodio para ver su portada.</p>') +
+      '<div class="vt-stage reveal"><div class="phone big"><span class="ph-screen feed-scr pc-scr">' +
+      '<button type="button" class="pc-show" data-k="0"><img src="' + esc(show) + '" alt="Portada del podcast ' + esc(g.titulo) + '"></button>' +
+      '<span class="pc-name"><b>' + esc(g.titulo) + "</b><small>Podcast · " + epi.length + " episodios</small></span>" +
+      '<span class="pc-list">' + list + "</span>" +
+      '<span class="fd-open" hidden><button type="button" class="fd-back">← Volver</button><img alt=""></span>' +
+      '</span><span class="notch"></span></div></div></section>';
+  };
+  V.podcast.wire = function (sec, g) {
+    var open = $(".fd-open", sec), im = g.imagenes || [];
+    sec.addEventListener("click", function (e) {
+      var p = e.target.closest(".pc-ep, .pc-show");
+      if (p) { $("img", open).src = im[+p.dataset.k]; open.hidden = false; open.classList.remove("in"); void open.offsetWidth; open.classList.add("in"); return; }
+      if (e.target.closest(".fd-back")) open.hidden = true;
+    });
+  };
+
   /* ---------- montar Gráfico ---------- */
   var vit = $("#vitrinas");
   if (vit) {

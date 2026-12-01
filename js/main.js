@@ -65,7 +65,11 @@
       : '<img src="' + esc(img) + '" alt="" loading="lazy">';
     return media + '<span class="scr-tc"><b class="rec"></b>' + esc(v.titulo) + "</span>" +
       '<span class="pv-tag" aria-hidden="true">Vista previa<em></em></span><span class="pv-bar" aria-hidden="true"><i></i><b></b></span>' +
-      '<button class="playbtn" type="button" aria-label="Reproducir ' + esc(v.titulo) + ' con sonido"><span class="pb"></span></button>';
+      '<button class="playbtn" type="button" aria-label="Reproducir ' + esc(v.titulo) + ' con sonido"><span class="pb"></span></button>' + ytFull(v);
+  }
+  // los cortes locales llevan al video completo en YouTube
+  function ytFull(v) {
+    return v.yt ? '<a class="scr-yt" href="https://www.youtube.com/watch?v=' + esc(v.yt) + '" target="_blank" rel="noopener">Ver completo en YouTube ↗</a>' : "";
   }
 
   function setScreen(scr, v) {
@@ -217,7 +221,7 @@
       scr.innerHTML = '<iframe src="' + ytEmbed(v.id, start) + '" title="' + esc(v.titulo) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
     } else {
       scr.innerHTML = (v.vertical ? '<img class="bgblur" src="' + esc(v.poster || "") + '" alt="">' : "") +
-        '<video src="' + esc(v.src) + '" poster="' + esc(v.poster || "") + '" controls autoplay playsinline></video>';
+        '<video src="' + esc(v.src) + '" poster="' + esc(v.poster || "") + '" controls autoplay playsinline></video>' + ytFull(v);
       if (at) { var ve = $("video", scr); ve.addEventListener("loadedmetadata", function () { ve.currentTime = at; }, { once: true }); }
     }
     if (scr._onplay) scr._onplay(v);
@@ -394,7 +398,7 @@
       var res = (p.cifra || p.cifraTexto)
         ? '<div class="p-res" data-cur="res">' + (p.cifra ? '<span class="v">' + esc(p.cifra) + "</span>" : "") + '<span class="t">' + esc(p.cifraTexto) + "</span></div>"
         : "";
-      var also = p.verTambien ? '<a class="see-also" href="' + esc(p.verTambien.href) + '">' + esc(p.verTambien.texto) + " →</a>" : "";
+      var also = p.verTambien ? '<a class="see-also' + (p.pagina ? " see-go" : "") + '" href="' + esc(p.verTambien.href) + '">' + esc(p.verTambien.texto) + " →</a>" : "";
       var n = pad(startIndex + i + 1);
       // la línea que cuenta quién soy en este proyecto
       var scene = p.soy ? '<p class="scene reveal"><span class="scene-tag"><b class="rec"></b>Escena ' + n + " · " + esc(p.titulo.split(" · ")[0]) + "</span>" +

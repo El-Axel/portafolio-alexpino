@@ -1,0 +1,80 @@
+[
+ {
+  "id": "austin-01",
+  "inicio": 0,
+  "dur": 45,
+  "mb": 5.2
+ },
+ {
+  "id": "austin-02",
+  "inicio": 0,
+  "dur": 45,
+  "mb": 5.5
+ },
+ {
+  "id": "austin-03",
+  "inicio": 0,
+  "dur": 45,
+  "mb": 6.2
+ },
+ {
+  "id": "austin-04",
+  "inicio": 0,
+  "dur": 45,
+  "mb": 7.7
+ },
+ {
+  "id": "austin-05",
+  "inicio": 0,
+  "dur": 45,
+  "mb": 7.5
+ },
+ {
+  "id": "clip-amor-de-calle",
+  "inicio": 192,
+  "dur": 45,
+  "mb": 10.1
+ },
+ {
+  "id": "clip-otro-amanecer",
+  "inicio": 101,
+  "dur": 45,
+  "mb": 7.9
+ },
+ {
+  "id": "clip-casualidad",
+  "inicio": 44,
+  "dur": 45,
+  "mb": 8.5
+ },
+ {
+  "id": "clip-distante-amor",
+  "inicio": 147,
+  "dur": 45,
+  "mb": 6.0
+ },
+ {
+  "id": "clip-noche-de-sabado",
+  "inicio": 92,
+  "dur": 45,
+  "mb": 11.1
+ },
+ {
+  "id": "paisajes-01",
+  "inicio": 60,
+  "dur": 60,
+  "mb": 8.5
+ },
+ {
+  "id": "paisajes-02",
+  "inicio": 60,
+  "dur": 60,
+  "mb": 17.2
+ },
+ {
+  "id": "pregon-trailer",
+  "inicio": 0,
+  "dur": 54.0,
+  "mb": 14.3
+ }
+]

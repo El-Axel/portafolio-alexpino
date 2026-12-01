@@ -28,7 +28,7 @@
     var ss = S.bio.split(/(?<=\.)\s+/), lab = ["Qué traduzco", "Qué soluciono", "Qué me interesa"];
     if (ss.length === 4) {
       bx.innerHTML = '<p class="bx-lead">' + esc(ss[0]) + '</p><div class="bx-grid">' + ss.slice(1).map(function (t, i) {
-        return '<div class="bx-card reveal" style="--i:' + i + '"><b>' + lab[i] + "</b><p>" + esc(t) + "</p></div>";
+        return '<div class="bx-card" style="--i:' + i + '"><b>' + lab[i] + "</b><p>" + esc(t) + "</p></div>";
       }).join("") + "</div>";
     } else { var q = $(".cr-quote"); if (q) q.hidden = false; bx.remove(); }
   }
@@ -48,7 +48,14 @@
     hc.addEventListener("click", function (e) { var b = e.target.closest(".hg-c"); if (b) showHago(+b.dataset.i); });
     showHago(0);
   }
-  var ht = $("#hg-tools"); if (ht && S.herramientas) ht.innerHTML = S.herramientas.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
+  // Con qué trabajo: agrupadas por cuánto las uso, en palabras (regla del curso: nada de barras ni puntitos)
+  var ht = $("#hg-tools");
+  if (ht && S.uso && S.uso.length) {
+    ht.classList.add("by-use");
+    ht.innerHTML = S.uso.map(function (g) {
+      return '<div class="tu-row"><p class="tu-k">' + esc(g.cuanto) + '</p><p class="tu-t">' + g.items.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</p></div>";
+    }).join("");
+  } else if (ht && S.herramientas) ht.innerHTML = S.herramientas.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
 
   // Nota del director: una regla a la vez
   var mf = $("#manifest");
