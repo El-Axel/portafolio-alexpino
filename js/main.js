@@ -732,12 +732,11 @@
     var max = root.scrollHeight - root.clientHeight;
     var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     var f = Math.round(p * TOTAL), s = Math.floor(f / 25);
+    // primero se leen todas las posiciones y después se escribe (leer después de escribir obliga a recalcular la página en cada cuadro)
+    var tops = reduce ? [] : decos.map(function (d) { return d.parentNode.getBoundingClientRect().top; });
     tcEl.textContent = "00:" + pad(Math.floor(s / 60)) + ":" + pad(s % 60) + ":" + pad(f % 25);
-    ph.style.setProperty("--p", p.toFixed(4)); document.documentElement.style.setProperty("--scroll-p", p.toFixed(4));
-    if (!reduce) decos.forEach(function (d) {
-      var r = d.parentNode.getBoundingClientRect();
-      d.style.setProperty("--sy", (-r.top * (parseFloat(d.style.getPropertyValue("--d")) || .1)).toFixed(1));
-    });
+    ph.style.setProperty("--p", p.toFixed(4));
+    decos.forEach(function (d, i) { if (tops.length) d.style.setProperty("--sy", (-tops[i] * (parseFloat(d.style.getPropertyValue("--d")) || .1)).toFixed(1)); });
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();

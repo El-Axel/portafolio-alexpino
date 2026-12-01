@@ -2078,7 +2078,8 @@ html[data-theme="light"] .wb-url{background:rgba(15,28,31,.06)}
 @property --lc2{syntax:"<color>";inherits:true;initial-value:rgba(217,103,78,.1)}
 @property --lx{syntax:"<percentage>";inherits:true;initial-value:80%}
 @property --ly{syntax:"<percentage>";inherits:true;initial-value:20%}
-html{transition:--lc 1.6s ease,--lc2 1.6s ease,--lx 2s cubic-bezier(.4,0,.2,1),--ly 2s cubic-bezier(.4,0,.2,1)}
+/* la luz vive solo en .bg: si se anima en <html>, toda la página se recalcula en cada cuadro */
+.bg{transition:--lc 1.6s ease,--lc2 1.6s ease,--lx 2s cubic-bezier(.4,0,.2,1),--ly 2s cubic-bezier(.4,0,.2,1)}
 .bg{background:var(--ground)}
 .bg svg{display:none}
 .bg::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 60% at var(--lx) var(--ly),var(--lc),transparent 72%),radial-gradient(45% 50% at calc(100% - var(--lx)) calc(100% - var(--ly) * .6),var(--lc2),transparent 70%)}
@@ -2095,7 +2096,7 @@ html{transition:--lc 1.6s ease,--lc2 1.6s ease,--lx 2s cubic-bezier(.4,0,.2,1),-
 .hero-x::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent,var(--ground))}
 .entry::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent,var(--ground))}
 .nxt-go{-webkit-mask:linear-gradient(180deg,transparent,#000 22%);mask:linear-gradient(180deg,transparent,#000 22%)}
-html[data-theme="light"]{--lc:rgba(46,166,144,.16)}
+html[data-theme="light"] .bg{--lc:rgba(46,166,144,.16)}
 html[data-theme="light"] .bg::after{background:none}
 /* tema claro: la sala deja de ser una caja oscura; las pantallas flotan sobre el fondo claro */
 html[data-theme="light"] .sala{color:#0B1315}
@@ -2534,6 +2535,10 @@ a.cr-rl:hover i{transform:translateX(4px)}
   .sala-scr{top:calc(50% - var(--sw) * .36 - var(--lift))}
   .sala-tt{top:calc(50% + var(--sw) * .2025 + var(--space-5) - var(--lift))}
   .sala-bot{left:50%;right:auto;bottom:auto;top:calc(50% + var(--sw) * .2025 - var(--lift) + 8.25rem);width:min(calc(100% - 2 * var(--space-8)),calc(var(--sw) + 26vw));transform:translateX(-50%);align-items:center}
+  /* sin el hueco de abajo: la sala termina poco después de los controles y Reels entra enseguida */
+  .sala{height:calc(100svh - var(--topbar) - var(--lift));margin-bottom:0}
+  .sala + #audiovisual{padding-top:var(--space-4)}
+  #audiovisual > div:not([hidden]):not(#escenas) > :first-child{margin-top:0}
 }
 /* anterior / siguiente: más presentes */
 .sala-nav{padding:var(--space-3) var(--space-4);border-radius:var(--space-4);transition:background .25s}
@@ -2698,3 +2703,16 @@ a.cr-rl:hover i{transform:translateX(4px)}
   .stat .v{font-size:clamp(15px,4.6vw,20px)}
   .stat .t{font-size:var(--fs-sm)}
 }
+
+/* ==========================================================================
+   Rendimiento (dic. 2026): el scroll se sentía pesado, sobre todo en Audiovisual.
+   - El grano de película era una capa fija a pantalla completa con mezcla «overlay»:
+     obligaba a recomponer toda la pantalla en cada cuadro. Al 5 % casi no se veía.
+   - El vidrio de los paneles que van sobre el fondo liso no necesita desenfocar nada
+     (detrás no hay nada que desenfocar) y era lo más caro: se queda el color y el brillo.
+   - Lo fijo (barra lateral) conserva el vidrio, pero más liviano.
+   ========================================================================== */
+.grain{display:none}
+:is(.glass,.stat,.bhead,.subhead,.player,.piece,.shelf,.scard,.sn,.wb-win,.btn:not(.primary),.fchip,.vt-index a,.sala-go,.si-card,.p-info){-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (min-width:901px){.topbar{-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}}
+@media (max-width:900px){.topbar{-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%)}}
