@@ -54,7 +54,7 @@ window.PORTFOLIO = {
       { k: "vertical", nombre: "Contenido vertical", texto: "Reels y videos cortos para Meta y TikTok, pensados para que el primer segundo enganche.", verbos: "Grabo · Edito", ejemplos: ["La Cepa · Hotel Pinares Plaza", "San Isidro · Puerto Caldas"], resultado: "+40 % en reservas · La Cepa", href: "audiovisual.html#reels-wrap", fmt: "v", imgs: ["assets/poster/la-cepa-vacaciones.jpg", "assets/poster/san-isidro.jpg", "assets/poster/video-corto-web.jpg", "assets/poster/corto-03.jpg"] },
       { k: "horizontal", nombre: "Contenido horizontal", texto: "Documental, magazine, YouTube y televisión: historias largas que se sostienen con ritmo.", verbos: "Grabo · Edito · Cuento", ejemplos: ["Por encima de la mesa · Telecafé", "Nos fui pues mijo", "Pregón de la plaza", "Austin Marchese"], resultado: "Al aire en Telecafé · +80.000 seguidores en 4 meses (Austin)", href: "audiovisual.html", fmt: "h", imgs: ["assets/poster/por-encima-de-la-mesa.jpg", "assets/poster/sala-nosfui.jpg", "assets/poster/sala-pregon.jpg", "assets/poster/sala-austin.jpg"] },
       { k: "diseno", nombre: "Diseño", texto: "Marca, impresos y editorial con la misma línea que el video: carta, hablador, manual de marca y piezas para redes.", verbos: "Cuento", ejemplos: ["Carta y hablador de La Cepa", "Bai Rural", "Arbórea"], resultado: "", href: "diseno.html", fmt: "s", imgs: ["assets/grafico/carta-la-cepa/p01.jpg", "assets/grafico/bai-rural/portada.jpg", "assets/grafico/arborea/p01.jpg", "assets/grafico/importadora-maka/p01.jpg"] },
-      { k: "fotografia", nombre: "Fotografía", texto: "Dirección de fotografía en rodaje y foto fija en set.", verbos: "Grabo", ejemplos: ["Dirección de fotografía en Nos fui pues mijo y Pregón de la plaza", "Foto fija en Por encima de la mesa"], resultado: "", href: "audiovisual.html", fmt: "h", imgs: ["assets/poster/sala-paisajes.jpg", "assets/poster/sala-pregon.jpg"] },
+      { k: "fotografia", nombre: "Fotografía", texto: "Dirección de fotografía en rodaje, foto fija en set y fotografía propia: calle, oficios y eventos.", verbos: "Grabo", ejemplos: ["Dirección de fotografía en Nos fui pues mijo y Pregón de la plaza", "Foto fija en Por encima de la mesa", "Eventos de la Areandina"], resultado: "", href: "audiovisual.html#fotografia", fmt: "h", imgs: ["assets/foto/artistica/arti-04-m.jpg", "assets/foto/artistica/arti-12-m.jpg", "assets/foto/institucional/inst-01-m.jpg", "assets/foto/artistica/arti-08-m.jpg"] },
       { k: "web", nombre: "Web", texto: "Sitios hechos en código y páginas en WordPress que se ven bien y cargan rápido.", verbos: "Cuento", ejemplos: ["Pregón de la plaza", "Gladys del Campo", "Audigesco"], resultado: "", href: "web.html", fmt: "h", imgs: ["assets/web/pregon-web.jpg", "assets/web/gladys.jpg", "assets/web/audigesco.jpg", "assets/web/claqueta.jpg"] }
     ],
     herramientas: ["Premiere Pro", "DaVinci Resolve", "After Effects", "Photoshop", "Illustrator", "Figma"],
@@ -280,6 +280,39 @@ window.PORTFOLIO = {
     }
 
   ],
+
+  /* Fotografía (dic. 2026): fotos tomadas por Alex. Artística = calle, música, oficios, plaza de mercado;
+     Institucional = eventos de la Areandina. Se rehacen con tools/fotos.py (ahí está la selección). */
+  fotografia: {
+    artistica: [
+      { src: "assets/foto/artistica/arti-01.jpg", m: "assets/foto/artistica/arti-01-m.jpg", w: 640, h: 480 },
+      { src: "assets/foto/artistica/arti-02.jpg", m: "assets/foto/artistica/arti-02-m.jpg", w: 480, h: 640 },
+      { src: "assets/foto/artistica/arti-03.jpg", m: "assets/foto/artistica/arti-03-m.jpg", w: 480, h: 640 },
+      { src: "assets/foto/artistica/arti-04.jpg", m: "assets/foto/artistica/arti-04-m.jpg", w: 640, h: 480 },
+      { src: "assets/foto/artistica/arti-05.jpg", m: "assets/foto/artistica/arti-05-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/artistica/arti-06.jpg", m: "assets/foto/artistica/arti-06-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/artistica/arti-07.jpg", m: "assets/foto/artistica/arti-07-m.jpg", w: 360, h: 640 },
+      { src: "assets/foto/artistica/arti-08.jpg", m: "assets/foto/artistica/arti-08-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/artistica/arti-09.jpg", m: "assets/foto/artistica/arti-09-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/artistica/arti-10.jpg", m: "assets/foto/artistica/arti-10-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/artistica/arti-11.jpg", m: "assets/foto/artistica/arti-11-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/artistica/arti-12.jpg", m: "assets/foto/artistica/arti-12-m.jpg", w: 640, h: 427 }
+    ],
+    institucional: [
+      { src: "assets/foto/institucional/inst-01.jpg", m: "assets/foto/institucional/inst-01-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/inst-02.jpg", m: "assets/foto/institucional/inst-02-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/inst-03.jpg", m: "assets/foto/institucional/inst-03-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/inst-04.jpg", m: "assets/foto/institucional/inst-04-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/inst-05.jpg", m: "assets/foto/institucional/inst-05-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/inst-06.jpg", m: "assets/foto/institucional/inst-06-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/inst-07.jpg", m: "assets/foto/institucional/inst-07-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/inst-08.jpg", m: "assets/foto/institucional/inst-08-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/inst-09.jpg", m: "assets/foto/institucional/inst-09-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/inst-10.jpg", m: "assets/foto/institucional/inst-10-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/inst-11.jpg", m: "assets/foto/institucional/inst-11-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/inst-12.jpg", m: "assets/foto/institucional/inst-12-m.jpg", w: 640, h: 454 }
+    ]
+  },
 
   /* Videoclips: títulos reales (canción · artista, según YouTube). Falta confirmar el rol. */
   videoclips: [

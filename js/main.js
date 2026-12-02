@@ -880,6 +880,61 @@
     $("#videoclips-wrap").hidden = false;
     renderProjects(D.videoclips, $("#videoclips"), (D.destacados || []).length);
   }
+  /* ---------- fotografía: dos grupos (Artística / Institucional), cada foto abre en el visor ---------- */
+  (function fotos() {
+    var wrap = $("#fotografia"), F = D.fotografia, T = window.T || function (x) { return x; };
+    if (!wrap || !F) return;
+    var grid = $("#ft-grid", wrap), say = $("#ft-say", wrap);
+    var SAY = { artistica: "Calle, música y oficios: lo que veo cuando nadie me lo pide.", institucional: "Eventos de la Areandina: la gente, no el escenario." };
+    wrap.hidden = false;
+    function show(g) {
+      var list = F[g] || [];
+      say.textContent = T(SAY[g] || "");
+      grid.innerHTML = list.map(function (f, i) {
+        return '<button type="button" class="ft-item" data-i="' + i + '" style="--ar:' + f.w + "/" + f.h + '" aria-label="' + esc(T("Ver foto")) + " " + (i + 1) + '"><img src="' + esc(f.m) + '" alt="" width="' + f.w + '" height="' + f.h + '" loading="lazy" decoding="async"></button>';
+      }).join("");
+      $$(".ft-tab", wrap).forEach(function (b) { var on = b.dataset.g === g; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+      cur = list; layout();
+      grid.onclick = function (e) {
+        var b = e.target.closest(".ft-item"); if (!b) return;
+        openViewer(list.map(function (f, k) { return { kind: "image", src: f.src, title: T(g === "artistica" ? "Fotografía artística" : "Fotografía institucional") + " · " + (k + 1) + "/" + list.length }; }), +b.dataset.i);
+      };
+    }
+    /* filas justificadas: cada fila llena el ancho y todas sus fotos miden lo mismo de alto,
+       así la grilla queda pareja por los cuatro lados (sin huecos). Las fotos se reparten
+       entre las filas para que las alturas se parezcan (partición lineal, en orden). */
+    var cur = [], lastW = 0;
+    function layout() {
+      var W = grid.clientWidth - 1; if (W < 1 || !cur.length) return;
+      lastW = W;
+      var gap = parseFloat(getComputedStyle(grid).columnGap) || 12;
+      var target = W > 900 ? 280 : W > 600 ? 220 : 150;
+      var ar = cur.map(function (f) { return f.w / f.h; }), n = ar.length;
+      var total = ar.reduce(function (a, b) { return a + b; }, 0);
+      var k = Math.max(1, Math.min(n, Math.round(total * target / W)));
+      // partición lineal: k grupos seguidos con la suma de proporciones más pareja
+      var pre = [0]; ar.forEach(function (a, i) { pre.push(pre[i] + a); });
+      var best = [], cut = [];
+      for (var i = 0; i <= n; i++) { best[i] = []; cut[i] = []; best[i][1] = pre[i]; }
+      for (var j = 2; j <= k; j++) for (i = j; i <= n; i++) {
+        best[i][j] = Infinity;
+        for (var x = j - 1; x < i; x++) { var c = Math.max(best[x][j - 1], pre[i] - pre[x]); if (c < best[i][j]) { best[i][j] = c; cut[i][j] = x; } }
+      }
+      var ends = [], e = n;
+      for (j = k; j > 1; j--) { ends.unshift(e); e = cut[e][j]; }
+      ends.unshift(e);
+      var items = $$(".ft-item", grid), s = 0;
+      ends.forEach(function (end) {
+        var sum = pre[end] - pre[s], h = (W - gap * (end - s - 1)) / sum;
+        for (var q = s; q < end; q++) { items[q].style.width = (ar[q] * h).toFixed(2) + "px"; items[q].style.height = h.toFixed(2) + "px"; }
+        s = end;
+      });
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(function () { if (Math.abs(grid.clientWidth - lastW) > 1) layout(); }).observe(grid);
+    else window.addEventListener("resize", layout);
+    $(".ft-tabs", wrap).addEventListener("click", function (e) { var b = e.target.closest(".ft-tab"); if (b) show(b.dataset.g); });
+    show("artistica");
+  })();
   renderReels(D.reels, $("#reels"), $("#reels-wrap"));
   renderPieces(D.grafico, $("#grafico-grid"));
   renderBooks(D.editorial, $("#editorial-grid"));

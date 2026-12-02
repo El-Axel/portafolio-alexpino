@@ -2716,3 +2716,18 @@ a.cr-rl:hover i{transform:translateX(4px)}
 :is(.glass,.stat,.bhead,.subhead,.player,.piece,.shelf,.scard,.sn,.wb-win,.btn:not(.primary),.fchip,.vt-index a,.sala-go,.si-card,.p-info){-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (min-width:901px){.topbar{-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}}
 @media (max-width:900px){.topbar{-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%)}}
+
+/* ---- Audiovisual · Fotografía (dic. 2026): dos grupos, grilla tipo hoja de contactos, cada foto abre en el visor ---- */
+.ft-wrap{margin-top:var(--space-10)}
+.ft-tabs{display:flex;gap:var(--space-2);margin:var(--space-5) 0 var(--space-3)}
+.ft-tab{padding:var(--space-2) var(--space-5);border-radius:999px;border:1px solid var(--line);background:none;color:var(--soft);font:inherit;font-weight:700;font-size:var(--fs-md);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ft-tab:hover{color:var(--ink);border-color:var(--soft)}
+.ft-tab.on{background:var(--sand);border-color:var(--sand);color:#0B1315}
+.ft-say{margin:0 0 var(--space-5);max-width:40em;color:var(--soft);font-size:var(--fs-body)}
+.ft-grid{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.ft-item{display:block;flex:none;width:calc(25% - var(--space-3));margin:0;padding:0;border:0;border-radius:var(--space-2);overflow:hidden;background:#05090a;aspect-ratio:var(--ar);cursor:zoom-in}
+.ft-item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease),filter .3s}
+.ft-item:hover img{transform:scale(1.03)}
+.ft-item:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+@media (max-width:600px){.ft-grid{gap:var(--space-2)}}
+@media (prefers-reduced-motion:reduce){.ft-item img{transition:none}}
