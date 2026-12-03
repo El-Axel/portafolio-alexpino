@@ -162,6 +162,7 @@
     }
     hitPc.addEventListener("click", powerOn); $("set-power").addEventListener("click", powerOn);
     hitPlay.addEventListener("click", goPlay);
+    hintPlay.addEventListener("click", function () { if (set.classList.contains("port") && !hitPlay.hidden) goPlay(); }); // celular: el botón grande de abajo
     dol.addEventListener("ended", function () { if (state === "dolly") startEdit(); });
 
     /* ---------- Edición en vivo ---------- */
@@ -251,7 +252,7 @@
     function frame(now) {
       if (done && !document.body.contains(set)) return;
       var V = view(), sinceS = (now - tState) / 1000;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = "#030405"; ctx.fillRect(0, 0, W, H);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); var port = V.oy > 0; set.classList.toggle("port", port); if (port) ctx.clearRect(0, 0, W, H); else { ctx.fillStyle = "#030405"; ctx.fillRect(0, 0, W, H); }
       var z = 1, cx = W / 2, cy = H / 2, src = amb, fi = 0;
       if (state === "dolly" || state === "edit" || state === "logo") { src = dol; fi = Math.min(TRK.length - 1, (dol.currentTime || 0) * 84); }
       // un solo movimiento directo a la pantalla izquierda
@@ -267,7 +268,7 @@
         ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * (W / 2 - cx * z), dpr * (H / 2 - cy * z));
         ctx.translate(V.ox, V.oy); ctx.scale(V.s, V.s);
         if (src.readyState >= 2) ctx.drawImage(src, 0, 0, IW, IH); else if (poster.complete && poster.naturalWidth) ctx.drawImage(poster, 0, 0, IW, IH);
-        if (V.oy > 0) { var fg = ctx.createLinearGradient(0, 0, 0, IH); fg.addColorStop(0, "rgba(3,4,5,1)"); fg.addColorStop(.06, "rgba(3,4,5,0)"); fg.addColorStop(.94, "rgba(3,4,5,0)"); fg.addColorStop(1, "rgba(3,4,5,1)"); ctx.fillStyle = fg; ctx.fillRect(0, 0, IW, IH); }
+        if (V.oy > 0) { var fg = ctx.createLinearGradient(0, 0, 0, IH); fg.addColorStop(0, "rgba(0,0,0,1)"); fg.addColorStop(.12, "rgba(0,0,0,0)"); fg.addColorStop(.88, "rgba(0,0,0,0)"); fg.addColorStop(1, "rgba(0,0,0,1)"); ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = fg; ctx.fillRect(-2, -2, IW + 4, IH + 4); ctx.globalCompositeOperation = "source-over"; }
         var j0 = Math.floor(fi), t2 = fi - j0, A = TRK[j0], B = TRK[Math.min(TRK.length - 1, j0 + 1)];
         var rr = function (q) { return [A[q][0] + (B[q][0] - A[q][0]) * t2, A[q][1] + (B[q][1] - A[q][1]) * t2, A[q][2] + (B[q][2] - A[q][2]) * t2, A[q][3] + (B[q][3] - A[q][3]) * t2]; };
         var still = state === "idle" || state === "booting" || state === "ready";
@@ -300,7 +301,8 @@
         if (state === "ready") {
           place(hitPlay, V, Lr, 0);
           var hq = toScreen(V, (Lr[0] + Lr[2]) / 2, Lr[1]); hintPlay.style.left = clamp(hq[0] - hintPlay.offsetWidth / 2, 12, W - hintPlay.offsetWidth - 12) + "px"; hintPlay.style.top = (hq[1] - 26) + "px";
-          hintPlay.style.opacity = sinceS > 3.5 ? 1 : 0;
+          hintPlay.style.opacity = sinceS > (port ? 1.2 : 3.5) ? 1 : 0;
+          if (port) { hintPlay.style.left = ""; hintPlay.style.top = ""; }
         }
         hoverTag(V);
       }
