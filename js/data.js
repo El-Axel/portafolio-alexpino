@@ -113,6 +113,8 @@ window.PORTFOLIO = {
   destacados: [
     {
       id: "pregon",
+      // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
+      tt: ["Pregón", "de la plaza"], pantalla: "cine",
       sala: "assets/poster/sala-pregon.jpg",
       pagina: "proyecto-pregon-de-la-plaza.html",
       set: "cine",
@@ -139,6 +141,8 @@ window.PORTFOLIO = {
     },
     {
       id: "nosfui",
+      // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
+      tt: ["Nos fui", "pues mijo"], pantalla: "multicam", cams: [{ img: "assets/poster/nosfui-cam1.jpg", rol: "Dirección de fotografía" }, { img: "assets/poster/nosfui-cam2.jpg", rol: "Cámara" }, { img: "assets/poster/nosfui-cam3.jpg", rol: "Edición" }],
       sala: "assets/poster/sala-nosfui.jpg",
       pagina: "proyecto-nos-fui-pues-mijo.html",
       set: "control",
@@ -167,6 +171,8 @@ window.PORTFOLIO = {
     },
     {
       id: "austin",
+      // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
+      tt: ["Austin", "Marchese"], pantalla: "yt",
       sala: "assets/poster/sala-austin.jpg",
       pagina: "proyecto-austin.html",
       set: "editor",        // diseño especial de su página (ver js/proyecto.js)
@@ -197,6 +203,8 @@ window.PORTFOLIO = {
     },
     {
       id: "lacepa",
+      // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
+      tt: ["La Cepa", "Hotel Pinares Plaza"], pantalla: "vertical",
       sala: "assets/poster/sala-lacepa.jpg",
       pagina: "proyecto-la-cepa.html",
       set: "celulares",
@@ -226,6 +234,8 @@ window.PORTFOLIO = {
     },
     {
       id: "ckabai",
+      // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
+      tt: ["Paisajes", "Íntimos"], pantalla: "cine",
       sala: "assets/poster/sala-paisajes.jpg",
       pagina: "proyecto-paisajes-intimos.html",
       set: "cine",
@@ -252,6 +262,8 @@ window.PORTFOLIO = {
     },
     {
       id: "telecafe",
+      // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
+      tt: ["Por encima", "de la mesa"], pantalla: "tv",
       sala: "assets/poster/por-encima-de-la-mesa.jpg",
       pagina: "proyecto-telecafe.html",
       set: "television",
@@ -318,6 +330,8 @@ window.PORTFOLIO = {
   videoclips: [
     {
       id: "videoclips",
+      // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
+      tt: ["Videoclips", ""], pantalla: "cine",
       pagina: "proyecto-videoclips.html", // su interna: sala de cine con los cinco clips en la línea de tiempo
       set: "cine",
       verTambien: { href: "proyecto-videoclips.html", texto: "Ver los videoclips" },

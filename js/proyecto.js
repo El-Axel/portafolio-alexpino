@@ -36,20 +36,51 @@
     var fb = v.tipo === "youtube" ? ' onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg\'"' : "";
     return '<img class="' + (cls || "") + '" src="' + esc(src) + '" alt=""' + fb + ">";
   }
-  /* entrada: el título partido en diagonal sobre la escena; al bajar se abre */
+  /* entrada = LA PANTALLA de la escena (dic. 2026, variante B elegida por Alex).
+     El mismo sistema en todas (bandas negras con REC, formato y código de tiempo; título lleno + contorno;
+     destello; «Aquí soy», sonido y «Dale play»), pero la toma cambia según el formato del proyecto:
+     cine 2.39 · yt 16:9 · vertical 9:16 × 3 · tv 4:3 · multicam (programa + cámaras). */
+  var FMT = p.pantalla || "cine";
+  var CAN_VID = !reduce && !U.saveData;
+  var CIFRA_EN_PANTALLA = !!p.cifra && /^(yt|vertical|tv)$/.test(FMT);
+  function clip(x, cls) {
+    if (!x || x.tipo !== "local" || x.vertical) return '<img class="' + cls + '" src="' + esc((x && x.poster) || cover(p)) + '" alt="">';
+    return '<video class="' + cls + '" muted loop playsinline preload="' + (CAN_VID ? "auto" : "none") + '"' + (CAN_VID ? " autoplay" : "") + ' poster="' + esc(x.poster || "") + '" src="' + esc(x.src) + '"></video>';
+  }
   function head() {
-    var v = vids[0] || {};
-    var media = coverImg(p, "en-img" + (v.vertical ? " vert" : ""));
-    if (v.tipo === "local" && !v.vertical && !reduce && !U.saveData) media += '<video class="en-vid" muted playsinline preload="metadata" src="' + esc(v.src) + '" poster="' + esc(v.poster || "") + '"></video>';
-    var t = esc(p.titulo);
-    return '<header class="entry" id="entry">' +
-      '<div class="en-media" aria-hidden="true">' + media + '</div><div class="en-shade" aria-hidden="true"></div>' +
-      '<div class="en-in wrap">' +
-      '<a class="set-back" href="audiovisual.html">← Todas las escenas</a>' +
-      '<p class="ph-kicker"><b class="rec"></b>' + (extra ? "" : "Escena " + n + " · ") + esc(p.formato || p.cliente || "") + "</p>" +
-      '<h1 class="en-title"><span class="en-sr">' + t + '</span><span class="en-a" aria-hidden="true" data-no-i18n>' + t + '</span><span class="en-b" aria-hidden="true" data-no-i18n>' + t + "</span></h1>" +
-      (p.soy ? '<p class="set-soy">Aquí soy <em>' + esc(p.soy) + "</em>.</p>" : p.descripcion ? '<p class="set-soy">' + esc(p.descripcion) + "</p>" : "") +
-      '<span class="en-hint" aria-hidden="true">Baja para entrar a la escena ↓</span></div></header>';
+    var v = vids[0] || {}, tt = p.tt || [p.titulo, ""];
+    var RAT = { cine: "2.39 : 1", yt: "16 : 9", vertical: "9 : 16 × 3", tv: "4 : 3", multicam: "Multicámara" }[FMT];
+    var onAir = FMT === "tv" || FMT === "multicam";
+    var shot;
+    if (FMT === "vertical") {
+      shot = '<div class="pnt-shot pnt-v3">' + vids.slice(0, 3).map(function (x) {
+        return '<figure><img src="' + esc(x.poster || "") + '" alt="" loading="lazy"><figcaption>' + esc(x.titulo) + "</figcaption></figure>";
+      }).join("") + "</div>";
+    } else if (FMT === "multicam") {
+      shot = '<div class="pnt-shot pnt-mc"><div class="pnt-pgm">' + clip(v, "pnt-media") + '<span class="pnt-tag">Programa</span></div><div class="pnt-cams">' +
+        (p.cams || []).map(function (c, i) { return '<figure><img src="' + esc(c.img) + '" alt="" loading="lazy"><figcaption><b>● CAM ' + (i + 1) + "</b> " + esc(c.rol) + "</figcaption></figure>"; }).join("") + "</div></div>";
+    } else if (FMT === "tv") {
+      shot = '<div class="pnt-shot pnt-tv">' + clip(v, "pnt-media") + '<span class="pnt-tag air">Al aire</span><span class="pnt-ch">' + esc((p.cliente || "").split(" · ")[0]) + "</span></div>";
+    } else {
+      shot = '<div class="pnt-shot">' + clip(v, "pnt-media") + "</div>";
+    }
+    var mg = FMT === "yt" && p.cifra ? '<div class="pnt-mg" aria-hidden="true"><small>' + esc(p.cifraTexto || "") + "</small><b>" + esc(p.cifra) + "</b><i></i></div>" : "";
+    var cifra = CIFRA_EN_PANTALLA && FMT !== "yt" ? '<p class="pnt-cifra"><b>' + esc(p.cifra) + "</b><span>" + esc(p.cifraTexto || "") + "</span></p>" : "";
+    var hasClip = v.tipo === "local" && !v.vertical;
+    var kicker = (extra ? "" : "Escena " + n + " · ") + esc(p.formato || p.cliente || "");
+    return '<header class="pnt pf-' + FMT + '" id="entry">' +
+      '<div class="pnt-bar"><span><b class="rec"></b>' + (onAir ? "Al aire" : "REC") + " · " + (extra ? "" : "Escena " + n + " / ") + '<span data-no-i18n>' + esc(p.titulo) + '</span></span><span class="pnt-tc">' + RAT + " · " + U.tcode(90 + idx * 67.4).slice(0, 11) + "</span></div>" +
+      '<div class="pnt-main">' + shot + mg +
+      '<div class="pnt-copy"><p class="pnt-k">' + kicker + "</p>" +
+      '<h1 class="pnt-title" data-no-i18n><span class="pnt-t1">' + esc(tt[0]) + "</span>" + (tt[1] ? ' <span class="pnt-t2' + (tt[1].length > 14 ? " sm" : "") + '">' + esc(tt[1]) + "</span>" : "") + "</h1></div></div>" +
+      '<span class="pnt-flare" aria-hidden="true"></span>' +
+      '<div class="pnt-bot">' +
+      '<div class="pnt-soy">' + (p.soy ? "<p>Aquí soy <em>" + esc(p.soy) + "</em>.</p>" : p.descripcion ? "<p>" + esc(p.descripcion) + "</p>" : "") +
+      ((p.roles || []).length ? '<small>' + esc(p.roles.join(" · ")) + "</small>" : "") + "</div>" + cifra +
+      '<div class="pnt-act">' + (hasClip && CAN_VID ? '<button type="button" class="pnt-snd" aria-pressed="false" aria-label="Activar el sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="m22 9-6 6M16 9l6 6"/></svg></button>' : "") +
+      (vids.length ? '<button type="button" class="pnt-play"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></i>Dale play</button>' : "") + "</div></div>" +
+      '<div class="pnt-foot"><a class="pnt-back" href="audiovisual.html">← Todas las escenas</a><span>Baja para ver el caso ↓</span></div>' +
+      "</header>";
   }
   function ficha() {
     return '<dl class="ficha">' + [["Cliente", p.cliente], ["Formato", p.formato], ["Mi rol", (p.roles || []).join(" · ")], ["Año", p.anio]]
@@ -76,7 +107,7 @@
   }
   /* la cifra llega al final, en grande */
   function remate() {
-    if (!p.cifra) return "";
+    if (!p.cifra || CIFRA_EN_PANTALLA) return "";   // si la cifra ya está en la pantalla de entrada, no se repite
     return '<section class="remate" aria-label="Resultado"><p class="label"><b class="rec"></b>Resultado</p><b class="rm-v" id="rm-v">' + esc(p.cifra) + '</b><span class="rm-t">' + esc(p.cifraTexto || "") + "</span></section>";
   }
   function compare() { var h = U.compareHTML(p.comparar); return h ? '<section class="wrap set-compare">' + h + "</section>" : ""; }
@@ -288,12 +319,27 @@
   function onScroll(fn) { var t = false; window.addEventListener("scroll", function () { if (!t) { t = true; requestAnimationFrame(function () { t = false; fn(); }); } }, { passive: true }); window.addEventListener("resize", fn); fn(); }
   function wireEntry() {
     var e = $("#entry"); if (!e) return;
-    var v = $(".en-vid", e);
-    if (v) { v.addEventListener("playing", function () { e.classList.add("rolling"); }); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-    if (reduce) { e.classList.add("static"); return; }
-    requestAnimationFrame(function () { e.classList.add("in"); });
-    onScroll(function () { var k = Math.min(1, Math.max(0, scrollY / (innerHeight * .75))); e.style.setProperty("--e", k.toFixed(4)); });
+    var v = $("video.pnt-media", e), snd = $(".pnt-snd", e), play = $(".pnt-play", e);
+    var tryPlay = function () { if (!v) return; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
+    if (v && CAN_VID) {
+      tryPlay();
+      // solo corre mientras se ve (no gasta batería ni datos más abajo)
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) tryPlay(); else v.pause(); }, { threshold: .15 }).observe(e);
+    }
+    // sonido: apagado hasta que el visitante lo pida; el botón cambia de ícono
+    if (snd && v) snd.addEventListener("click", function () {
+      var on = v.muted; v.muted = !on; if (on) { v.volume = .8; tryPlay(); }
+      snd.setAttribute("aria-pressed", on); snd.setAttribute("aria-label", on ? T("Silenciar") : T("Activar el sonido"));
+    });
+    // Dale play: baja al reproductor de la escena y lo arranca con sonido
+    if (play) play.addEventListener("click", function () {
+      if (v) { v.muted = true; if (snd) snd.setAttribute("aria-pressed", "false"); }
+      var st = $(".stage", mount) || $("section", mount);
+      if (st) st.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      setTimeout(function () { if (APP.k) APP.k(); }, reduce ? 0 : 650);
+    });
   }
+  var T = window.T || function (x) { return x; };
   function wireCase() {
     var rm = $("#rm-v");
     if (rm) {

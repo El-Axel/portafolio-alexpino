@@ -682,7 +682,31 @@
     "Sala de control": "Control room",
     "Carta La Cepa": "La Cepa menu",
     "Hablador La Cepa": "La Cepa table tent",
-    "animación": "animation"
+    "animación": "animation",
+
+    /* ---------- la pantalla de cada escena y las aperturas de capítulo (dic. 2026) ---------- */
+    "Programa": "Program",
+    "Dale play": "Hit play",
+    "Activar el sonido": "Turn sound on",
+    "Silenciar": "Mute",
+    "Baja para ver el caso ↓": "Scroll down for the case ↓",
+    "REC · Escena 00 / El origen": "REC · Scene 00 / The origin",
+    "Sobre": "About",
+    "mí": "me",
+    "Baja: la bio, los departamentos y la nota del director ↓": "Scroll: bio, departments and director's note ↓",
+    "6 escenas · 00:01:12:00": "6 scenes · 00:01:12:00",
+    "Baja: la sala de proyección ↓": "Scroll: the screening room ↓",
+    "que se toca": "you can touch",
+    "Plano de producto · 00:02:40:11": "Product shot · 00:02:40:11",
+    "Carta y hablador · La Cepa": "Menu and table tent · La Cepa",
+    "Baja: cada pieza en su soporte ↓": "Scroll: each piece in its real format ↓",
+    "Captura de pantalla · 00:03:12:20": "Screen capture · 00:03:12:20",
+    "Sitios que": "Sites you",
+    "se navegan.": "can browse.",
+    "Baja: todos los sitios ↓": "Scroll: all the sites ↓",
+    "Fin de la grabación · Capítulo 5": "End of recording · Chapter 5",
+    "Dirección, cámara, edición, color, motion y diseño · Alexander Pino Caro": "Direction, camera, editing, color, motion and design · Alexander Pino Caro",
+    "Créditos finales ↓": "End credits ↓"
   };
 
   /* Textos que llevan un número o un nombre adentro. $1, $2… se traducen también. */
@@ -690,6 +714,9 @@
     [/^(.+) · Escena · Alex Pino$/, "$1 · Scene · Alex Pino"],
     [/^Escena (\d+) · (.+)$/, "Scene $1 · $2"],
     [/^Escena (\d+)$/, "Scene $1"],
+    [/^(REC|Al aire) · Escena (\d+) \/\s*$/, "$1 · Scene $2 / "],
+    [/^REC · Capítulo (\d+)$/, "REC · Chapter $1"],
+    [/^Multicámara · (.+)$/, "Multi-camera · $1"],
     [/^Episodio (\d+)$/, "Episode $1"],
     [/^Podcast · (\d+) episodios$/, "Podcast · $1 episodes"],
     [/^Capítulo (\d+) · (.+)$/, "Chapter $1 · $2"],
