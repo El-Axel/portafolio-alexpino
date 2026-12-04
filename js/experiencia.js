@@ -19,6 +19,9 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var T = window.T || function (x) { return x; };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // equipo modesto o ahorro de datos: sin videos de adorno y sin vidrio esmerilado (html.lite)
+  var NC = navigator.connection || {}, LITE = !!(NC.saveData || /(^|-)2g$/.test(NC.effectiveType || "") || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4));
+  if (LITE) document.documentElement.classList.add("lite");
   var esc = function (x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
@@ -440,7 +443,7 @@
       '<div class="sala-floor" aria-hidden="true"></div>' +
       LIST.map(function (d, i) {
         var v = (d.videos || [])[0] || {};
-        var vid = v.tipo === "local" && !v.vertical ? '<video muted loop playsinline preload="none" src="' + esc(v.src) + '"></video>' : "";
+        var vid = d.salaVid && !LITE ? '<video muted loop playsinline preload="none" src="' + esc(d.salaVid) + '"></video>' : ""; // avance de 10 s (no el video completo)
         return '<a class="sala-scr" href="' + esc(d.pagina) + '" data-i="' + i + '" tabindex="-1" draggable="false"><img draggable="false" src="' + esc(d.sala || v.poster || "") + '" alt="" loading="' + (i < 3 ? "eager" : "lazy") + '">' + vid + '<span class="sala-shade" aria-hidden="true"></span></a>';
       }).join("") +
       LIST.map(function (d, i) {
@@ -460,7 +463,9 @@
     var scrs = $$(".sala-scr", sala), tts = $$(".sala-tt", sala), stageEl = $(".sala-stage", sala);
     var cur = 0, visible = LIST.map(function (_, i) { return i; });
     var nEl = $("#sala-n"), tEl = $("#sala-t"), pv = $("#sala-pv"), nx = $("#sala-nx"), meta = $("#sala-meta"), goEl = $("#sala-go"), live = $("#sala-live");
-    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    var saveData = !!(navigator.connection && navigator.connection.saveData), salaVis = !("IntersectionObserver" in window); // el observador lo enciende cuando la sala entra en pantalla
+    // la sala fuera de pantalla no reproduce nada
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { salaVis = es[0].isIntersecting; var v = $(".sala-scr.on video", sala); if (v) { if (salaVis && !reduce && !saveData) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } else v.pause(); } }, { threshold: .15 }).observe(sala);
     var layout = function () {
       var w = scrs[0] ? scrs[0].offsetWidth : 800, n = visible.length, pos = visible.indexOf(cur);
       var step = w * (innerWidth <= 760 ? .9 : .78), depth = w * .42, turn = innerWidth <= 760 ? 18 : 34;
@@ -476,7 +481,7 @@
         el.setAttribute("aria-hidden", a === 0 ? "false" : "true");
         el.tabIndex = a === 0 ? 0 : -1;
         var v = $("video", el);
-        if (v) { if (a === 0 && !reduce && !saveData) { v.preload = "auto"; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); el.classList.add("playing"); } else { v.pause(); el.classList.remove("playing"); } }
+        if (v) { if (a === 0 && !reduce && !saveData && salaVis) { v.preload = "auto"; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); el.classList.add("playing"); } else { v.pause(); el.classList.remove("playing"); } }
       });
       tts.forEach(function (t, i) { t.classList.toggle("on", i === cur); });
     };

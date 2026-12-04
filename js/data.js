@@ -6,6 +6,9 @@ window.PORTFOLIO = {
   contacto: {
     correo: "alexpinocaro@gmail.com",
     ciudad: "Pereira, Risaralda",
+    telefono: "+57 304 296 9936",
+    instagram: "https://www.instagram.com/alexander._715/",
+    behance: "https://www.behance.net/alexandpinoca1",
     whatsapp: "573042969936", // mensaje inicial abajo
     mensajeWhatsapp: "👋 ¡Hola Alex! Vi tu portafolio y quiero hablar de un proyecto contigo 🎬", // mensaje si no eligen nada (WhatsApp y correo)
     /* "Arma tu pedido": tres preguntas rápidas que llenan el mensaje de WhatsApp.
@@ -51,8 +54,8 @@ window.PORTFOLIO = {
     /* el CV en PDF (lo genera tools/cv.html; ver CLAUDE.md) */
     cv: "assets/cv/CV-Alex-Pino.pdf",
     hago: [
-      { k: "vertical", nombre: "Contenido vertical", texto: "Reels y videos cortos para Meta y TikTok, pensados para que el primer segundo enganche.", verbos: "Grabo · Edito", ejemplos: ["La Cepa · Hotel Pinares Plaza", "San Isidro · Puerto Caldas"], resultado: "+40 % en reservas · La Cepa", href: "audiovisual.html#reels-wrap", fmt: "v", imgs: ["assets/poster/la-cepa-vacaciones.jpg", "assets/poster/san-isidro.jpg", "assets/poster/video-corto-web.jpg", "assets/poster/corto-03.jpg"] },
-      { k: "horizontal", nombre: "Contenido horizontal", texto: "Documental, magazine, YouTube y televisión: historias largas que se sostienen con ritmo.", verbos: "Grabo · Edito · Cuento", ejemplos: ["Por encima de la mesa · Telecafé", "Nos fui pues mijo", "Pregón de la plaza", "Austin Marchese"], resultado: "Al aire en Telecafé · +80.000 seguidores en 4 meses (Austin)", href: "audiovisual.html", fmt: "h", imgs: ["assets/poster/por-encima-de-la-mesa.jpg", "assets/poster/sala-nosfui.jpg", "assets/poster/sala-pregon.jpg", "assets/poster/sala-austin.jpg"] },
+      { k: "vertical", nombre: "Contenido vertical", texto: "Reels y videos cortos para Meta y TikTok, pensados para que el primer segundo enganche.", verbos: "Grabo · Edito", ejemplos: ["La Cepa · Hotel Pinares Plaza", "San Isidro · Puerto Caldas"], resultado: "+40 % en reservas · La Cepa", href: "audiovisual.html#reels-wrap", fmt: "v", imgs: ["assets/poster/la-cepa-vacaciones.webp", "assets/poster/san-isidro.webp", "assets/poster/video-corto-web.webp", "assets/poster/corto-03.webp"] },
+      { k: "horizontal", nombre: "Contenido horizontal", texto: "Documental, magazine, YouTube y televisión: historias largas que se sostienen con ritmo.", verbos: "Grabo · Edito · Cuento", ejemplos: ["Por encima de la mesa · Telecafé", "Nos fui pues mijo", "Pregón de la plaza", "Austin Marchese"], resultado: "Al aire en Telecafé · +80.000 seguidores en 4 meses (Austin)", href: "audiovisual.html", fmt: "h", imgs: ["assets/poster/por-encima-de-la-mesa.webp", "assets/poster/sala-nosfui.jpg", "assets/poster/sala-pregon.webp", "assets/poster/sala-austin.jpg"] },
       { k: "diseno", nombre: "Diseño", texto: "Marca, impresos y editorial con la misma línea que el video: carta, hablador, manual de marca y piezas para redes.", verbos: "Cuento", ejemplos: ["Carta y hablador de La Cepa", "Bai Rural", "Arbórea"], resultado: "", href: "diseno.html", fmt: "s", imgs: ["assets/grafico/carta-la-cepa/p01.jpg", "assets/grafico/bai-rural/portada.jpg", "assets/grafico/arborea/p01.jpg", "assets/grafico/importadora-maka/p01.jpg"] },
       { k: "fotografia", nombre: "Fotografía", texto: "Dirección de fotografía en rodaje, foto fija en set y fotografía propia: calle, oficios y eventos.", verbos: "Grabo", ejemplos: ["Dirección de fotografía en Nos fui pues mijo y Pregón de la plaza", "Foto fija en Por encima de la mesa", "Eventos de la Areandina"], resultado: "", href: "audiovisual.html#fotografia", fmt: "h", imgs: ["assets/foto/artistica/arti-04-m.jpg", "assets/foto/artistica/arti-12-m.jpg", "assets/foto/institucional/inst-01-m.jpg", "assets/foto/artistica/arti-08-m.jpg"] },
       { k: "web", nombre: "Web", texto: "Sitios hechos en código y páginas en WordPress que se ven bien y cargan rápido.", verbos: "Cuento", ejemplos: ["Pregón de la plaza", "Gladys del Campo", "Audigesco"], resultado: "", href: "web.html", fmt: "h", imgs: ["assets/web/pregon-web.jpg", "assets/web/gladys.jpg", "assets/web/audigesco.jpg", "assets/web/claqueta.jpg"] }
@@ -108,14 +111,14 @@ window.PORTFOLIO = {
        comparar: { tipo: "corte",            // botón bruto / final
                    antes: "assets/compare/cepa-bruto.mp4",
                    despues: "assets/video/la-cepa-vacaciones.mp4",
-                   poster: "assets/poster/la-cepa-vacaciones.jpg" }
+                   poster: "assets/poster/la-cepa-vacaciones.webp" }
      Para tener los dos en un caso, usa una lista: comparar: [ {...}, {...} ] */
   destacados: [
     {
       id: "pregon",
       // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
       tt: ["Pregón", "de la plaza"], pantalla: "cine",
-      sala: "assets/poster/sala-pregon.jpg",
+      sala: "assets/poster/sala-pregon.webp", salaVid: "assets/video/sala/pregon.mp4", // avance liviano de 10 s para la sala
       pagina: "proyecto-pregon-de-la-plaza.html",
       set: "cine",
       titulo: "Pregón de la plaza",
@@ -135,7 +138,7 @@ window.PORTFOLIO = {
         resultado: "El tráiler de las cápsulas está publicado y el sitio está en línea con 14 plazas mapeadas."
       },
       videos: [
-        { tipo: "local", src: "assets/video/cortes/pregon-trailer.mp4", poster: "assets/poster/sala-pregon.jpg", titulo: "Tráiler de las cápsulas", yt: "9jISh5-TYGk" }
+        { tipo: "local", src: "assets/video/cortes/pregon-trailer.mp4", poster: "assets/poster/sala-pregon.webp", titulo: "Tráiler de las cápsulas", yt: "9jISh5-TYGk" }
       ],
       verTambien: { href: "web.html", texto: "Ver el sitio web del proyecto" }
     },
@@ -143,7 +146,7 @@ window.PORTFOLIO = {
       id: "nosfui",
       // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
       tt: ["Nos fui", "pues mijo"], pantalla: "multicam", cams: [{ img: "assets/poster/nosfui-cam1.jpg", rol: "Dirección de fotografía" }, { img: "assets/poster/nosfui-cam2.jpg", rol: "Cámara" }, { img: "assets/poster/nosfui-cam3.jpg", rol: "Edición" }],
-      sala: "assets/poster/sala-nosfui.jpg",
+      sala: "assets/poster/sala-nosfui.webp", salaVid: "assets/video/sala/nosfui.mp4", // avance liviano de 10 s para la sala
       pagina: "proyecto-nos-fui-pues-mijo.html",
       set: "control",
       titulo: "Nos fui pues mijo",
@@ -173,7 +176,7 @@ window.PORTFOLIO = {
       id: "austin",
       // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
       tt: ["Austin", "Marchese"], pantalla: "yt",
-      sala: "assets/poster/sala-austin.jpg",
+      sala: "assets/poster/sala-austin.webp", salaVid: "assets/video/sala/austin.mp4", // avance liviano de 10 s para la sala
       pagina: "proyecto-austin.html",
       set: "editor",        // diseño especial de su página (ver js/proyecto.js)
       avatar: "assets/img/austin-canal.jpg", // foto de perfil del canal (tarjeta «Canal» del editor)
@@ -205,7 +208,7 @@ window.PORTFOLIO = {
       id: "lacepa",
       // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
       tt: ["La Cepa", "Hotel Pinares Plaza"], pantalla: "vertical",
-      sala: "assets/poster/sala-lacepa.jpg",
+      sala: "assets/poster/sala-lacepa.webp",
       pagina: "proyecto-la-cepa.html",
       set: "celulares",
       titulo: "La Cepa · Hotel Pinares Plaza",
@@ -225,10 +228,10 @@ window.PORTFOLIO = {
         resultado: "Las reservas subieron un 40 %. El contenido dejó de ser solo bonito y empezó a vender."
       },
       videos: [
-        { tipo: "local", vertical: true, src: "assets/video/la-cepa-vacaciones.mp4", poster: "assets/poster/la-cepa-vacaciones.jpg", titulo: "Vacaciones en La Cepa" },
-        { tipo: "local", vertical: true, src: "assets/video/corto-01.mp4", poster: "assets/poster/corto-01.jpg", titulo: "Volver a La Cepa" },
-        { tipo: "local", vertical: true, src: "assets/video/corto-03.mp4", poster: "assets/poster/corto-03.jpg", titulo: "Cocina y barra" },
-        { tipo: "local", vertical: true, src: "assets/video/corto-05.mp4", poster: "assets/poster/corto-05.jpg", titulo: "Sabores que cuentan historias" }
+        { tipo: "local", vertical: true, src: "assets/video/la-cepa-vacaciones.mp4", poster: "assets/poster/la-cepa-vacaciones.webp", titulo: "Vacaciones en La Cepa" },
+        { tipo: "local", vertical: true, src: "assets/video/corto-01.mp4", poster: "assets/poster/corto-01.webp", titulo: "Volver a La Cepa" },
+        { tipo: "local", vertical: true, src: "assets/video/corto-03.mp4", poster: "assets/poster/corto-03.webp", titulo: "Cocina y barra" },
+        { tipo: "local", vertical: true, src: "assets/video/corto-05.mp4", poster: "assets/poster/corto-05.webp", titulo: "Sabores que cuentan historias" }
       ],
       verTambien: { texto: "Ver la carta y el hablador", href: "diseno.html#carta-la-cepa" }
     },
@@ -236,7 +239,7 @@ window.PORTFOLIO = {
       id: "ckabai",
       // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
       tt: ["Paisajes", "Íntimos"], pantalla: "cine",
-      sala: "assets/poster/sala-paisajes.jpg",
+      sala: "assets/poster/sala-paisajes.webp", salaVid: "assets/video/sala/ckabai.mp4", // avance liviano de 10 s para la sala
       pagina: "proyecto-paisajes-intimos.html",
       set: "cine",
       titulo: "Paisajes Íntimos",
@@ -264,7 +267,7 @@ window.PORTFOLIO = {
       id: "telecafe",
       // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
       tt: ["Por encima", "de la mesa"], pantalla: "tv",
-      sala: "assets/poster/por-encima-de-la-mesa.jpg",
+      sala: "assets/poster/por-encima-de-la-mesa.webp", salaVid: "assets/video/sala/telecafe.mp4", // avance liviano de 10 s para la sala
       pagina: "proyecto-telecafe.html",
       set: "television",
       // fotogramas sacados del tráiler (no son la foto fija; si tienes la foto fija, ponla en "fotos")
@@ -287,7 +290,7 @@ window.PORTFOLIO = {
         resultado: "La serie salió al aire en Telecafé. Cumplir el estándar de la televisión abierta fue la prueba."
       },
       videos: [
-        { tipo: "local", src: "assets/video/por-encima-de-la-mesa.mp4", poster: "assets/poster/por-encima-de-la-mesa.jpg", titulo: "Tráiler" }
+        { tipo: "local", src: "assets/video/por-encima-de-la-mesa.mp4", poster: "assets/poster/por-encima-de-la-mesa.webp", titulo: "Tráiler" }
       ]
     }
 
@@ -354,98 +357,98 @@ window.PORTFOLIO = {
   reels: [
     {
       "src": "assets/video/la-cepa-vacaciones.mp4",
-      "poster": "assets/poster/la-cepa-vacaciones.jpg",
+      "poster": "assets/poster/la-cepa-vacaciones.webp",
       "titulo": "Vacaciones en La Cepa",
       "cliente": "La Cepa · Hotel Pinares Plaza",
       "dur": "0:20"
     },
     {
       "src": "assets/video/san-isidro.mp4",
-      "poster": "assets/poster/san-isidro.jpg",
+      "poster": "assets/poster/san-isidro.webp",
       "titulo": "San Isidro",
       "cliente": "Puerto Caldas",
       "dur": "0:45"
     },
     {
       "src": "assets/video/video-corto-web.mp4",
-      "poster": "assets/poster/video-corto-web.jpg",
+      "poster": "assets/poster/video-corto-web.webp",
       "titulo": "Video corto para web",
       "cliente": "Taller",
       "dur": "1:36"
     },
     {
       "src": "assets/video/corto-01.mp4",
-      "poster": "assets/poster/corto-01.jpg",
+      "poster": "assets/poster/corto-01.webp",
       "titulo": "Volver a La Cepa",
       "cliente": "La Cepa · Hotel Pinares Plaza",
       "dur": "1:28"
     },
     {
       "src": "assets/video/corto-03.mp4",
-      "poster": "assets/poster/corto-03.jpg",
+      "poster": "assets/poster/corto-03.webp",
       "titulo": "Cocina y barra",
       "cliente": "La Cepa",
       "dur": "0:25"
     },
     {
       "src": "assets/video/corto-05.mp4",
-      "poster": "assets/poster/corto-05.jpg",
+      "poster": "assets/poster/corto-05.webp",
       "titulo": "Sabores que cuentan historias",
       "cliente": "La Cepa",
       "dur": "0:38"
     },
     {
       "src": "assets/video/corto-02.mp4",
-      "poster": "assets/poster/corto-02.jpg",
+      "poster": "assets/poster/corto-02.webp",
       "titulo": "Reto ArisFitness",
       "cliente": "Aristena",
       "dur": "2:17"
     },
     {
       "src": "assets/video/corto-08.mp4",
-      "poster": "assets/poster/corto-08.jpg",
+      "poster": "assets/poster/corto-08.webp",
       "titulo": "Hábitos y entrenamiento",
       "cliente": "Aristena",
       "dur": "1:03"
     },
     {
       "src": "assets/video/corto-11.mp4",
-      "poster": "assets/poster/corto-11.jpg",
+      "poster": "assets/poster/corto-11.webp",
       "titulo": "Reacción",
       "cliente": "Aristena",
       "dur": "2:50"
     },
     {
       "src": "assets/video/corto-06.mp4",
-      "poster": "assets/poster/corto-06.jpg",
+      "poster": "assets/poster/corto-06.webp",
       "titulo": "Escribe la palabra proceso",
       "cliente": "Santiffit",
       "dur": "0:27"
     },
     {
       "src": "assets/video/corto-07.mp4",
-      "poster": "assets/poster/corto-07.jpg",
+      "poster": "assets/poster/corto-07.webp",
       "titulo": "8 semanas",
       "cliente": "Santiffit",
       "dur": "0:25"
     },
     {
       "src": "assets/video/corto-10.mp4",
-      "poster": "assets/poster/corto-10.jpg",
+      "poster": "assets/poster/corto-10.webp",
       "titulo": "Hidratación estratégica",
       "cliente": "Santiffit",
       "dur": "0:37"
     },
     {
       "src": "assets/video/corto-09.mp4",
-      "poster": "assets/poster/corto-09.jpg",
+      "poster": "assets/poster/corto-09.webp",
       "titulo": "No es casualidad",
       "cliente": "Testimonio",
       "dur": "0:32"
     },
     {
       "src": "assets/video/corto-04.mp4",
-      "poster": "assets/poster/corto-04.jpg",
+      "poster": "assets/poster/corto-04.webp",
       "titulo": "Historia de grado",
       "cliente": "Testimonio",
       "dur": "0:52"

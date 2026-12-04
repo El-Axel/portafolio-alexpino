@@ -203,8 +203,23 @@
   2. «Departamentos»: Grabo / Edito / Cuento (`#verbs`, paginas.js) con «En escena» = enlaces de texto a sus proyectos.
   3. «Filmografía»: `D.trayectoria` en filas año · proyecto · rol · resultado (`renderTray` en main.js). `resultado` = cifra o logro REAL.
   4. «Nota del director»: el manifiesto (`D.sobre.manifiesto`, arreglo de líneas; `negativa` = índice de la línea que dice lo que NO haría, va en arena). Versión 1 «La historia manda», elegida por Alex.
-  5. «Hoja de llamado»: botón que descarga `assets/cv/CV-Alex-Pino.pdf` (ruta en `D.sobre.cv`).
+  5. CV: enlace discreto «Descargar CV (PDF)» (`.cr-cvl`, ruta en `D.sobre.cv`). Antes era el bloque «Hoja de llamado».
 - Se quitaron de esta página: las chips de «Oficios», la línea de tiempo en cuadrícula y la barra de vidrio «Grabo. Edito. Cuento.».
 - Título de Alex en todo el sitio: «Diseñador Crossmedia» (ya no «y Creador Audiovisual» ni «Director Audiovisual»). La bio aprobada quedó en 56 palabras.
 - Años confirmados por Alex: técnico 2022; Paisajes Íntimos y Nos fui 2025; Austin, La Cepa, Por encima de la mesa y Pregón 2026.
 - CV: lo arma `tools/cv.html` con data.js (perfil, formación, oficios, herramientas `D.sobre.herramientas`, resultados, filmografía). Para regenerarlo: abrirlo con Live Server → Ctrl+P → Guardar como PDF, tamaño Carta, márgenes «Ninguno», «Gráficos de fondo» activado.
+
+## Rendimiento de Audiovisual (dic. 2026, «está muy pesada»)
+- La sala usa AVANCES de 10 s (`salaVid` en `D.destacados`, `assets/video/sala/*.mp4`, 250–880 KB), no los cortes completos. El video solo se baja y corre cuando la sala está en pantalla (IntersectionObserver en experiencia.js §7).
+- Imágenes de sala, pósteres de reels y el póster del menú «la cámara» en WebP. Los pósteres de los reels se ponen al acercarse (`data-poster` + IntersectionObserver en `renderReels`, main.js).
+- Modo liviano `html.lite` (experiencia.js, arriba): ahorro de datos, 2G, ≤4 GB de RAM o ≤4 núcleos. Sin desenfoque de vidrio en todo el sitio, sin video en la sala y sin filtros en sus pantallas.
+- Reels, sus chips y los botones de play van sin `backdrop-filter` (fondo sólido): era lo que más costaba pintar. Bloque «Rendimiento» al final de style.css.
+
+## Intro en celular = toma vertical (dic. 2026, elegida por Alex: «que solo afecte el responsive a móvil, no a pc»)
+- `MOB` en set.js (vertical y ≤900 px, se decide al arrancar): usa `assets/set/ambiente-v.mp4` / `.jpg` (720×1280, 6 s, ~200 KB). Se hizo en Magnific: el cuadro del loop recortado a los dos monitores, extendido a 9:16 (expand) y animado con Seedance 2.5 (cámara fija, humo, mismo cuadro al inicio y al final).
+- Pantallas medidas sobre ese cuadro: `STILL_V`. Sin `dolly.mp4` en celular: la cámara virtual se acerca 1 s a la pantalla del Play (llena el ancho). El PC no sale en la toma: se enciende solo o tocando las pantallas.
+- En escritorio todo sigue igual (ambiente.mp4 + dolly rastreado).
+
+## Contacto: canales directos (dic. 2026)
+- `.chan` en contacto.html (columna izquierda, bajo la frase): WhatsApp +57 304 296 9936, correo, Instagram @alexander._715, Behance alexandpinoca1 y el CV. Datos también en `D.contacto` (telefono, instagram, behance).
+- CV: ya no es el bloque «Hoja de llamado»; es un enlace discreto (`.cr-cvl` en Sobre mí y la fila CV en Contacto). `tools/cv.html` sigue igual.

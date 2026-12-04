@@ -558,6 +558,7 @@
     "Escríbeme un correo": "Email me",
     "Enviar mi pedido por correo": "Send my brief by email",
     "Correo": "Email",
+    "Dónde encontrarme": "Where to find me",
     "o escríbeme directo a": "or write to me directly at",
     "Escríbeme por WhatsApp": "Message me on WhatsApp",
     "Enviar mi pedido por WhatsApp": "Send my brief on WhatsApp",

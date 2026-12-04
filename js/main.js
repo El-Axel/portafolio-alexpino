@@ -452,14 +452,20 @@
     $("#reels-n").textContent = "";
     mount.innerHTML = list.map(function (r, i) {
       return '<button class="reel reveal" type="button" data-i="' + i + '" data-of="' + esc(oficiosOf(r, "edicion")) + '" aria-label="Ver ' + esc(r.titulo) + '">' +
-        '<video muted loop playsinline preload="none" poster="' + esc(r.poster) + '" data-src="' + esc(r.src) + '"></video>' +
+        '<video muted loop playsinline preload="none" data-poster="' + esc(r.poster) + '" data-src="' + esc(r.src) + '"></video>' +
         (r.dur ? '<span class="dur">' + esc(r.dur) + "</span>" : "") +
         '<span class="cap"><small>' + esc(r.cliente || "") + "</small><b>" + esc(r.titulo) + "</b></span></button>";
     }).join("");
 
-    function start(b) { var v = $("video", b); if (!v.src) v.src = v.dataset.src; v.play().catch(function () {}); b.classList.add("is-playing"); }
+    function start(b) { var v = $("video", b); if (!v.poster && v.dataset.poster) v.poster = v.dataset.poster; if (!v.src) v.src = v.dataset.src; v.play().catch(function () {}); b.classList.add("is-playing"); }
     function stop(b) { $("video", b).pause(); b.classList.remove("is-playing"); }
     var reels = $$(".reel", mount);
+    // el póster de cada reel se pide solo cuando el reel se acerca a la pantalla
+    var setPoster = function (b) { var v = $("video", b); if (v && !v.poster && v.dataset.poster) v.poster = v.dataset.poster; };
+    if ("IntersectionObserver" in window) {
+      var pio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { setPoster(e.target); pio.unobserve(e.target); } }); }, { rootMargin: "400px 0px" });
+      reels.forEach(function (b) { pio.observe(b); });
+    } else reels.forEach(setPoster);
     if (finePointer && !reduce) {
       reels.forEach(function (b) {
         b.addEventListener("mouseenter", function () { start(b); });
