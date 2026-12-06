@@ -143,6 +143,8 @@
     if (!menu) return;
     clearTimeout(hideT); clearTimeout(recT); menu.classList.remove("is-rec");
     lastFocus = document.activeElement;
+    // las vistas previas del menú se bajan solo cuando se abre (antes pesaban en cada página)
+    $$("[data-src],[data-poster]", menu).forEach(function (m) { if (m.dataset.src) { m.src = m.dataset.src; delete m.dataset.src; } if (m.dataset.poster) { m.poster = m.dataset.poster; delete m.dataset.poster; } });
     menu.hidden = false; requestAnimationFrame(function () { menu.classList.add("open"); });
     html.classList.add("menu-open"); btn.setAttribute("aria-expanded", "true");
     var cur = links.indexOf($(".mnu-list a.on", menu));

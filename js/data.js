@@ -208,7 +208,7 @@ window.PORTFOLIO = {
       id: "lacepa",
       // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
       tt: ["La Cepa", "Hotel Pinares Plaza"], pantalla: "vertical",
-      sala: "assets/poster/sala-lacepa.webp",
+      sala: "assets/poster/sala-lacepa.webp", salaVid: "assets/video/sala/lacepa.mp4", // avance: tres reels lado a lado
       pagina: "proyecto-la-cepa.html",
       set: "celulares",
       titulo: "La Cepa · Hotel Pinares Plaza",

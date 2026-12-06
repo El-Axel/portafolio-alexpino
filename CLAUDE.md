@@ -213,6 +213,8 @@
 - La sala usa AVANCES de 10 s (`salaVid` en `D.destacados`, `assets/video/sala/*.mp4`, 250–880 KB), no los cortes completos. El video solo se baja y corre cuando la sala está en pantalla (IntersectionObserver en experiencia.js §7).
 - Imágenes de sala, pósteres de reels y el póster del menú «la cámara» en WebP. Los pósteres de los reels se ponen al acercarse (`data-poster` + IntersectionObserver en `renderReels`, main.js).
 - Modo liviano `html.lite` (experiencia.js, arriba): ahorro de datos, 2G, ≤4 GB de RAM o ≤4 núcleos. Sin desenfoque de vidrio en todo el sitio, sin video en la sala y sin filtros en sus pantallas.
+- La Cepa tiene avance propio en la sala: `assets/video/sala/lacepa.mp4` (tres reels verticales lado a lado sobre fondo desenfocado; su póster `sala-lacepa.webp` es el primer cuadro).
+- Pantallas de la sala sin `-webkit-box-reflect` ni `filter`: las laterales se oscurecen con `.sala-scr::after` (opacity). Las vistas previas del menú «la cámara» van con `data-src`/`data-poster` y se cargan al abrirlo (experiencia.js `openMenu`).
 - Reels, sus chips y los botones de play van sin `backdrop-filter` (fondo sólido): era lo que más costaba pintar. Bloque «Rendimiento» al final de style.css.
 
 ## Intro en celular = toma vertical (dic. 2026, elegida por Alex: «que solo afecte el responsive a móvil, no a pc»)
