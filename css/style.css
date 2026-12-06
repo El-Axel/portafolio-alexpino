@@ -2160,7 +2160,9 @@ html[data-theme="light"] .sala-go{color:#0B1315;background:var(--gl-hi),rgba(255
 .pill{display:inline-block;vertical-align:-.12em;width:2.1em;height:.95em;margin:0 .08em;border-radius:999px;overflow:hidden;transform:scale(.4);opacity:0;transition:transform .8s var(--ease),opacity .6s,width .6s var(--ease);box-shadow:0 0 0 1px rgba(255,255,255,.2)}
 .pill.on{transform:none;opacity:1}
 .pill img{width:100%;height:100%;object-fit:cover}
-.pill:hover{width:3.4em}
+/* hover sin cambiar el ancho: si crecía, el texto saltaba de línea y el hover parpadeaba (bug dic. 2026) */
+.pill{position:relative}
+.pill.on:hover{transform:scale(1.45);z-index:2;transition:transform .4s var(--ease)}
 /* reducir movimiento: sin fijar; las miniaturas cambian de pieza */
 /* capítulo 04: editorial «la mesa de revisión». Tabla de corte vista desde arriba; el scroll la recorre y el cursor es un cuentahílos (JS: experiencia.js). Isla oscura */
 .mr{position:relative;height:240vh;margin-top:var(--space-6)}
