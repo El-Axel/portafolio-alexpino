@@ -2983,3 +2983,30 @@ html.lite .sala-scr:not(.on){opacity:.55}
 .cr-cvl{margin:var(--space-7) 0 0;font-size:var(--fs-sm)}
 .cr-cvl a{color:var(--soft);text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--line)}
 .cr-cvl a:hover{color:var(--sand)}
+
+/* Web · La app: Claqueta (opción A «Ficha de la app», dic. 2026) */
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(60px,10vh,120px);scroll-margin-top:var(--space-8)}
+.app-copy{display:flex;flex-direction:column;gap:var(--space-5)}
+.app-copy .cr-k{margin:0}
+.app-t{margin:0;font-family:var(--display);font-weight:400;font-size:var(--fs-h1);line-height:1}
+.app-lead{margin:0;font-size:var(--fs-lead);line-height:1.45;color:var(--soft);max-width:34em}
+.app-fx{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.app-fx li{display:flex;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--line);font-size:var(--fs-base)}
+.app-fx b{min-width:6.5em;color:var(--sand)}
+.app-fx span{color:var(--soft)}
+.app-acts{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.app-meta{margin:0;font-size:var(--fs-sm);color:var(--faint)}
+.app-phones{position:relative;aspect-ratio:1/1;max-height:42rem;width:100%}
+.app-ph{position:absolute;display:block;height:auto;border-radius:28px;border:7px solid #050809;background:#000;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.app-ph-c{width:42%;left:29%;top:0;z-index:2}
+.app-ph-l,.app-ph-r{width:36%;top:9%;opacity:.82}
+.app-ph-l{left:0;transform:rotate(-6deg)}
+.app-ph-r{right:0;transform:rotate(6deg)}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .app-phones{aspect-ratio:1/1.05}
+  .app-ph{border-width:5px;border-radius:20px}
+  .app-acts .btn{width:100%;justify-content:center}
+}
+.wt-chip.wt-app{border-color:var(--sand);color:var(--sand);text-decoration:none}
+.wc-leg a{color:inherit}

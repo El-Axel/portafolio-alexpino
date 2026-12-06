@@ -223,3 +223,9 @@
 ## Contacto: canales directos (dic. 2026)
 - `.chan` en contacto.html (columna izquierda, bajo la frase): WhatsApp +57 304 296 9936, correo, Instagram @alexander._715, Behance alexandpinoca1 y el CV. Datos también en `D.contacto` (telefono, instagram, behance).
 - CV: ya no es el bloque «Hoja de llamado»; es un enlace discreto (`.cr-cvl` en Sobre mí y la fila CV en Contacto). `tools/cv.html` sigue igual.
+
+## La app: Claqueta (Momento 3 de Aplicaciones móviles y web, dic. 2026)
+- Sección `#claqueta` (`.app`) en web.html, debajo de la tira de sitios. Opción A «Ficha de la app», elegida por Alex en el lienzo https://claude.ai/artifact/Lj7yrFYEhhd2ZpVGRwc9AE: texto + 4 funciones en filas (Cotizar, Agendar, Cobrar, Cliente), botón «Descargar APK · 64 MB» (sin «Ver el código»: Alex lo quitó); a la derecha tres celulares (Inicio al frente, Agenda y Finanzas detrás). CSS al final de style.css.
+- La APK NO va en el repo (64 MB): el botón baja del Release de GitHub `El-Axel/claqueta_app`, `releases/download/v1.1.0/Claqueta-1.1.0.apk`. Si sale otra versión, cambiar ese enlace y el texto «v1.1.0 · 64 MB».
+- Capturas en `assets/app/` (540 px, WebP), sacadas de `C:\PERSONAL\UNIVERSIDAD\PROYECTO\claqueta_app\docs\capturas`.
+- Acceso desde el Inicio: chip «La app» en la leyenda del adelanto Web (`.wt-app`, enlaza a `web.html#claqueta`).
