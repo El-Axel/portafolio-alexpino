@@ -289,7 +289,7 @@
       head.setAttribute("aria-valuenow", Math.round(g * 100));
       var L = lengthOf(cur);
       tcEl.textContent = L ? tcode(frac * L) + (opts.abs && startOf(cur) ? "" : "") : "--:--:--:--";
-      nameEl.textContent = pad(cur + 1) + " · " + (vids[cur].titulo || "");
+      nameEl.textContent = vids[cur].titulo || "";
     }
     function playing() { return $("video[controls]", scr) || $("iframe", scr); }
     function select(i) {
@@ -858,7 +858,7 @@
       var v = (p.videos || [])[0] || {};
       var vid = v.tipo === "local" ? '<video muted loop playsinline preload="none" src="' + esc(v.src) + '"></video>' : "";
       return '<a class="scard reveal set-' + esc(p.set || "") + '" href="' + esc(p.pagina) + '" data-of="' + esc(oficiosOf(p, "edicion")) + '" style="--i:' + i + '">' +
-        '<span class="sc-media">' + sceneCover(p) + vid + '<span class="sc-tag"><b class="rec"></b>Escena ' + pad(i + 1) + "</span></span>" +
+        '<span class="sc-media">' + sceneCover(p) + vid + '<span class="sc-tag"><b class="rec"></b>' + esc(p.anio || "Escena") + "</span></span>" +
         '<span class="sc-body"><b class="sc-title">' + esc(p.titulo) + '</b><span class="sc-soy">Aquí soy <em>' + esc(p.soy || "") + "</em>.</span>" +
         '<span class="sc-foot"><span>' + esc((p.roles || []).join(" · ")) + "</span>" + (p.cifra ? "<strong>" + esc(p.cifra) + " <small>" + esc(p.cifraTexto) + "</small></strong>" : "") + "</span>" +
         '<span class="sc-go">Entrar a la escena →</span></span></a>';

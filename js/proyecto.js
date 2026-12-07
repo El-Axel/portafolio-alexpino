@@ -67,9 +67,9 @@
     var mg = FMT === "yt" && p.cifra ? '<div class="pnt-mg" aria-hidden="true"><small>' + esc(p.cifraTexto || "") + "</small><b>" + esc(p.cifra) + "</b><i></i></div>" : "";
     var cifra = CIFRA_EN_PANTALLA && FMT !== "yt" ? '<p class="pnt-cifra"><b>' + esc(p.cifra) + "</b><span>" + esc(p.cifraTexto || "") + "</span></p>" : "";
     var hasClip = v.tipo === "local" && !v.vertical;
-    var kicker = (extra ? "" : "Escena " + n + " · ") + esc(p.formato || p.cliente || "");
+    var kicker = esc(p.formato || p.cliente || "");
     return '<header class="pnt pf-' + FMT + '" id="entry">' +
-      '<div class="pnt-bar"><span><b class="rec"></b>' + (onAir ? "Al aire" : "REC") + " · " + (extra ? "" : "Escena " + n + " / ") + '<span data-no-i18n>' + esc(p.titulo) + '</span></span><span class="pnt-tc">' + RAT + " · " + U.tcode(90 + idx * 67.4).slice(0, 11) + "</span></div>" +
+      '<div class="pnt-bar"><span><b class="rec"></b>' + (onAir ? "Al aire" : "REC") + " · " + '<span data-no-i18n>' + esc(p.titulo) + '</span></span><span class="pnt-tc">' + RAT + " · " + U.tcode(90 + idx * 67.4).slice(0, 11) + "</span></div>" +
       '<div class="pnt-main">' + shot + mg +
       '<div class="pnt-copy"><p class="pnt-k">' + kicker + "</p>" +
       '<h1 class="pnt-title" data-no-i18n><span class="pnt-t1">' + esc(tt[0]) + "</span>" + (tt[1] ? ' <span class="pnt-t2' + (tt[1].length > 14 ? " sm" : "") + '">' + esc(tt[1]) + "</span>" : "") + "</h1></div></div>" +

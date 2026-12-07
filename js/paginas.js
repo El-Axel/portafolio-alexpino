@@ -76,7 +76,7 @@
   var cast = $("#casting");
   if (cast && P.length) {
     cast.innerHTML = '<div class="cast-tabs" role="tablist" aria-label="Proyectos">' + P.map(function (p, i) {
-      return '<button type="button" role="tab" class="ct' + (i === 0 ? " on" : "") + '" aria-selected="' + (i === 0) + '" data-i="' + i + '"><small>Escena ' + pad(i + 1) + "</small>" + esc(p.titulo.split(" · ")[0]) + "</button>";
+      return '<button type="button" role="tab" class="ct' + (i === 0 ? " on" : "") + '" aria-selected="' + (i === 0) + '" data-i="' + i + '"><small>' + esc(p.anio || "") + "</small>" + esc(p.titulo.split(" · ")[0]) + "</button>";
     }).join("") + '</div><div class="cast-panel" role="tabpanel" aria-live="polite"></div>';
     var panel = $(".cast-panel", cast), cur = 0, timer = 0;
     function show(i) {

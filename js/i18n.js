@@ -43,6 +43,8 @@
     "Diseño.": "Design.",
     "Marca, impresos y publicaciones, con la misma línea del video.": "Brand, print and publications, with the same line as the video.",
     "Ver marca e impresos": "See brand and print",
+    "Ver diseño": "See design",
+    "Piezas de diseño": "Design pieces",
     "Y para hojear: revistas, catálogos y libros.": "And to flip through: magazines, catalogs and books.",
     "Ir a Sobre mí, Audiovisual, Diseño, Web, Contacto": "Go to About, Film & video, Design, Web, Contact",
     "Entra a la escena que te llame, o filtra por oficio.": "Step into the scene that calls you, or filter by craft.",
@@ -705,6 +707,7 @@
     "Silenciar": "Mute",
     "Baja para ver el caso ↓": "Scroll down for the case ↓",
     "REC · Escena 00 / El origen": "REC · Scene 00 / The origin",
+    "REC · El origen": "REC · The origin",
     "Sobre": "About",
     "mí": "me",
     "Baja: la bio, los departamentos y la nota del director ↓": "Scroll: bio, departments and director's note ↓",
@@ -719,6 +722,11 @@
     "se navegan.": "can browse.",
     "Baja: todos los sitios ↓": "Scroll: all the sites ↓",
     "Fin de la grabación · Capítulo 5": "End of recording · Chapter 5",
+    "Fin de la grabación": "End of recording",
+    "REC · Audiovisual": "REC · Film & video",
+    "REC · Diseño": "REC · Design",
+    "REC · Web": "REC · Web",
+    "REC · Alex Pino": "REC · Alex Pino",
     "Dirección, cámara, edición, color, motion y diseño · Alexander Pino Caro": "Direction, camera, editing, color, motion and design · Alexander Pino Caro",
     "Créditos finales ↓": "End credits ↓"
   };

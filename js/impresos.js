@@ -126,7 +126,7 @@
      ====================================================================== */
   var V = {};
   function intro(g, i, extra) {
-    return '<div class="vt-text reveal"><p class="ph-kicker"><b class="rec"></b>Pieza ' + pad(i + 1) + " · " + esc(g.tipo || "") + "</p><h2>" + esc(g.titulo) + "</h2>" +
+    return '<div class="vt-text reveal"><p class="ph-kicker"><b class="rec"></b>' + esc(g.tipo || "") + "</p><h2>" + esc(g.titulo) + "</h2>" +
       (g.texto ? "<p>" + esc(g.texto) + "</p>" : "") + (extra || "") + "</div>";
   }
 
@@ -286,7 +286,7 @@
   if (vit) {
     var items = (D.grafico || []).filter(function (g) { return V[g.vitrina]; });
     vit.innerHTML = '<nav class="vt-index wrap" aria-label="Piezas" role="tablist">' + items.map(function (g, i) {
-      return '<a href="#' + esc(g.id) + '" role="tab" data-id="' + esc(g.id) + '"><img src="' + esc(g.portada || "") + '" alt="" loading="lazy"><span>' + pad(i + 1) + "</span><b>" + esc(g.titulo.split(" · ")[0]) + "</b></a>";
+      return '<a href="#' + esc(g.id) + '" role="tab" data-id="' + esc(g.id) + '"><img src="' + esc(g.portada || "") + '" alt="" loading="lazy"><b>' + esc(g.titulo.split(" · ")[0]) + '</b></a>';
     }).join("") + "</nav>" + items.map(function (g, i) {
       // cada pieza cambia de material: papel, oscuro, semitono…
       var tone = ["tone-mist", "", "tone-petrol", "tone-film", "tone-sand"][i % 5];
