@@ -24,19 +24,24 @@ def xf(out,a,b,t=.3):
 def dip(out,a,i=.4,o=.4):
     d=dur(a)
     sh(f'ffmpeg -v error -y -i {a} -vf "fade=t=in:st=0:d={i},fade=t=out:st={d-o:.3f}:d={o}" -c:v libx264 -preset veryfast -crf 14 -pix_fmt yuv420p {out}.mp4')
-# beat 1 Telecafe: silueta + domo (en camara lenta suave)
-clip("c1a",M,0,1.28,1.25); clip("c1b",M,2.72,1.28,1.25)
+# Reparto (dic. 2026, pedido de Alex): Telecafé tenía demasiado protagonismo (abría y cerraba).
+# Ahora abren Nos fui, el Pregón y los videoclips de Apóstol; Telecafé queda como un plano corto en el beat 4.
+# Las duraciones de cada beat son las mismas de antes, así BEATS/TITLES de js/set.js no cambian.
+NF=R+"nosfui-avance.mp4"; PG=R+"cortes/pregon-trailer.mp4"; AC=R+"cortes/clip-amor-de-calle.mp4"; OA=R+"cortes/clip-otro-amanecer.mp4"
+# beat 1 (2.76 s) Nos fui: el set del magazine + el jeep
+clip("c1a",NF,.4,1.53); clip("c1b",NF,22.0,1.53)
 xf("b1x","c1a.mp4","c1b.mp4"); dip("b1","b1x.mp4")
-# beat 2 Paisajes: molino + regadera
-clip("c2a",V,1.6,1.44); clip("c2b",M,4.3,2.2)
+# beat 2 (3.36 s) Pregón: pasillo de la plaza + el vendedor de bananos
+clip("c2a",PG,14.22,1.6); clip("c2b",PG,38.2,2.02)
 xf("b2x","c2a.mp4","c2b.mp4"); dip("b2","b2x.mp4")
-# beat 3 Austin
-clip("c3",M,8.0,3.2); dip("b3","c3.mp4")
-# beat 4 La Cepa + Pregon
-clip("c4a",M,12.0,2.4); clip("c4b",M,16.0,2.4)
-xf("b4x","c4a.mp4","c4b.mp4"); dip("b4","b4x.mp4")
-# beat 5 campo (el titulo ¿Quien soy? va encima), cierra a negro lento
-clip("c5",V,7.6,4.2); dip("b5","c5.mp4",.5,.9)
+# beat 3 (3.2 s) Apóstol: Amor de calle (algodón frente al mural) + Otro amanecer
+clip("c3a",AC,11.35,1.6); clip("c3b",OA,4.8,1.86)
+xf("b3x","c3a.mp4","c3b.mp4"); dip("b3","b3x.mp4")
+# beat 4 (4.52 s) Austin + La Cepa + Telecafé (silueta), corto
+clip("c4a",M,8.0,1.6); clip("c4b",M,12.0,1.6); clip("c4c",M,0,1.28,1.565)
+xf("b4y","c4a.mp4","c4b.mp4"); xf("b4x","b4y.mp4","c4c.mp4"); dip("b4","b4x.mp4")
+# beat 5 (4.2 s) Amor de calle: la pareja camina, destello y abrazo (el título ¿Quién soy? va encima), cierra a negro lento
+clip("c5",AC,13.9,4.16); dip("b5","c5.mp4",.5,.9)
 # negros
 sh(f'ffmpeg -v error -y -f lavfi -i color=c=black:s=1280x720:r={FPS}:d=1.8 -c:v libx264 -preset veryfast -pix_fmt yuv420p k18.mp4')
 sh(f'ffmpeg -v error -y -f lavfi -i color=c=black:s=1280x720:r={FPS}:d=1.6 -c:v libx264 -preset veryfast -pix_fmt yuv420p k16.mp4')

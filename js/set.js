@@ -181,7 +181,7 @@
     var LEAD = 1.8, PER = .6, VID = 24.64, END = LEAD + VID; // el montaje empieza en LEAD
     var BEATS = [[1.8, 4.56], [6.16, 9.52], [11.12, 14.32], [15.92, 20.44], [20.44, 24.64]]; // planos (empuje lento de cámara por plano)
     // segmentos del montaje (segundos del video): planos y títulos (pista V2)
-    var SHOTS = [[1.8, 4.56, "telecafe", "Por encima de la mesa"], [6.16, 9.52, "paisajes", "Paisajes Íntimos"], [11.12, 14.32, "austin", "Austin Marchese"], [15.92, 18.2, "lacepa", "La Cepa"], [18.2, 20.44, "pregon", "Pregón de la plaza"], [20.44, 24.64, "campo", "Por encima de la mesa"]];
+    var SHOTS = [[1.8, 4.56, "nosfui", "Nos fui pues mijo"], [6.16, 9.52, "pregon", "Pregón de la plaza"], [11.12, 14.32, "apostol", "Apóstol"], [15.92, 17.37, "austin", "Austin Marchese"], [17.37, 18.67, "lacepa", "La Cepa"], [18.67, 20.44, "telecafe", "Por encima de la mesa"], [20.44, 24.64, "amor", "Amor de calle · Apóstol"]]; // reparto dic. 2026: más Nos fui, Pregón y Apóstol
     var TITLES = [[.25, 1.65, "Alex Pino presenta", "s"], [4.7, 6.1, "Grabo."], [9.66, 11.06, "Edito."], [14.46, 15.86, "Cuento historias."], [21.3, 24.1, "¿Quién soy?", "b"]];
     var logoEl = $("set-logo"), logoSub = $("set-logo-sub"), logoT = 0, nle = $("nle"), v1 = $("nle-v1"), v2 = $("nle-v2"), ruler = $("nle-ruler"), head = $("nle-head"), lead = $("nle-lead"), leadN = $("nle-n"), ttl = $("nle-ttl"), nTc = $("nle-tc");
     function pct(t) { return (t / END * 100).toFixed(3) + "%"; }
