@@ -183,13 +183,18 @@ window.PORTFOLIO = {
       cliente: "Cortometraje · Dirigido por Wilmer Buriticá",
       anio: "2024",
       roles: ["Dirección de fotografía", "Cámara principal"],
+      soy: "el que decide dónde cae la luz",
       formato: "Cortometraje",
       hice: ["Dirigí la fotografía.", "Fui el cámara principal."],
       cifra: "",
       descripcion: "Cortometraje: dirección de fotografía y cámara principal.",
-      /* PENDIENTE (Alex): «Aquí soy…», problema, proceso, solución y resultado. Mientras estén vacíos, no se muestran. */
-      caso: {},
-      videos: [{ tipo: "local", src: "assets/video/donde-la-musica-muere.mp4", poster: "assets/poster/donde-la-musica-muere.jpg", titulo: "Donde la música muere · corto completo" }]
+      caso: {
+        problema: "Un cortometraje de ficción que necesitaba una imagen con carácter propio, al servicio de la historia de su director.",
+        proceso: "Diseñé la fotografía junto a Wilmer Buriticá, el director, y llevé la cámara principal en el rodaje.",
+        solucion: "Una luz y unos encuadres pensados para cada escena, con la cámara al servicio de los personajes.",
+        resultado: "El corto está terminado y se puede ver completo aquí."
+      },
+      videos: [{ tipo: "local", src: "assets/video/donde-la-musica-muere.mp4", poster: "assets/poster/donde-la-musica-muere.jpg", titulo: "Donde la música muere · corto completo", yt: "dAaUGrENSRQ" }]
     },
     {
       id: "conaltura",
@@ -201,11 +206,16 @@ window.PORTFOLIO = {
       cliente: "Consorcio Fachadas con Altura · Video corporativo",
       anio: "2025",
       roles: ["Cámara", "Edición"],
-      // PENDIENTE (Alex): «Aquí soy…» y el caso
+      soy: "el que pone la obra a la altura",
       formato: "Video corporativo",
       cifra: "",
       descripcion: "Video corporativo: el consorcio cuenta sus obras, del conjunto Teka al Mirador de Altagracia.",
-      caso: {},
+      caso: {
+        problema: "El consorcio tenía obras terminadas, del conjunto Teka al Mirador de Altagracia, pero ninguna pieza que las contara juntas.",
+        proceso: "Grabé las obras y edité el video recorriendo cada proyecto.",
+        solucion: "Un video corporativo que recorre las obras una por una, con la escala de las fachadas como protagonista.",
+        resultado: "El consorcio tiene un video para presentar sus obras."
+      },
       videos: [{ tipo: "local", src: "assets/video/con-altura.mp4", poster: "assets/poster/con-altura.jpg", titulo: "Fachadas con Altura · video corporativo" }]
     },
     {
