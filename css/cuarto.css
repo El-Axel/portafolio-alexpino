@@ -213,6 +213,15 @@ button{font:inherit;color:inherit}
 .enciende .it-tira i.on{opacity:1;transform:translateY(calc(-6*var(--u)));box-shadow:0 calc(9*var(--u)) 0 calc(-6*var(--u)) var(--sand)}
 .it-pie{display:flex;align-items:center;gap:calc(16*var(--u));padding:calc(8*var(--u)) calc(14*var(--u));border-top:max(1px,var(--u)) solid rgba(255,255,255,.1);font-size:calc(12*var(--u));color:#dcdcdc;white-space:nowrap;opacity:0;transition:opacity .3s .25s}
 .it-pie>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;letter-spacing:.06em}
+/* igual que la página de Fotografía (tipo Lightroom): la foto entera arriba y una banda propia abajo con el nombre y la tira */
+.it-heroe{--banda:calc(clamp(112, var(--vh,900) * .16, 140) * var(--u));background:#101213}
+.it-heroe::after{display:none}
+.it-foto{inset:0 0 var(--banda) 0;background-size:contain;background-repeat:no-repeat;background-origin:content-box;padding:calc(clamp(10, var(--vw,1440) * .016, 22) * var(--u)) calc(clamp(56, var(--vw,1440) * .06, 84) * var(--u))}
+.it-cap{left:0;right:0;bottom:0;height:var(--banda);justify-content:flex-end;gap:calc(2*var(--u));padding:calc(10*var(--u)) calc(clamp(16, var(--vw,1440) * .03, 40) * var(--u)) 0;box-sizing:border-box;background:#0a0c0c;border-top:max(1px,var(--u)) solid rgba(244,241,234,.08)}
+.it-tt{margin:0;max-width:none;font:400 calc(14*var(--u))/1.3 Figtree,sans-serif;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-tira{padding-top:calc(10*var(--u));padding-bottom:calc(12*var(--u))}
+.it-tira i{height:calc(clamp(48, var(--vh,900) * .07, 68) * var(--u))}
+.enciende .it-tira i.on{transform:none;box-shadow:inset 0 0 0 calc(2*var(--u)) var(--sand)}
 .it-menu{display:flex;gap:calc(16*var(--u));text-transform:uppercase;letter-spacing:.1em;color:var(--texto)}
 .it-menu span{padding:calc(4*var(--u)) 0;text-decoration:underline;text-decoration-color:rgba(242,197,114,.45);text-underline-offset:calc(5*var(--u))}
 .it-menu .on{color:var(--sand);text-decoration-color:var(--sand)}

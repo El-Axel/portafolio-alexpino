@@ -254,6 +254,8 @@
     pantalla.style.setProperty("--fw", Math.round(destino(o).width));
     pantalla.style.setProperty("--pl", Math.round(Math.max(16, Math.min(64, W * 0.05))));
     pantalla.style.setProperty("--fs", Math.round(Math.max(38.4, Math.min(80, W * 0.06))));
+    // las medidas de la ventana, para que la vista previa de la cámara calce con la página de Fotografía
+    pantalla.style.setProperty("--vw", W); pantalla.style.setProperty("--vh", window.innerHeight);
   }
   /* lo que se ve en la pantalla del objeto antes de crecer: la app que se abre, la cámara que se enciende */
   function intro(tipo, o) {
