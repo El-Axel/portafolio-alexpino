@@ -350,8 +350,9 @@
       var p = piezas.filter(function (x) { return x.id === id; })[0] || piezas[0];
       visto = p;
       [].forEach.call(el.querySelectorAll(".cu-mini"), function (b) { b.setAttribute("aria-pressed", b.dataset.id === p.id ? "true" : "false"); });
-      der.innerHTML = '<p class="cu-tipo">' + esc(p.tipo) + "</p><h2>" + esc(p.titulo) + "</h2>" +
-        '<div class="cu-mesa" id="cuMesa"></div>' + (p.texto ? '<p class="cu-texto">' + esc(p.texto) + "</p>" : "");
+      // .cu-der-in acompaña el scroll: al elegir una pieza más abajo, se ve sin tener que subir
+      der.innerHTML = '<div class="cu-der-in"><p class="cu-tipo">' + esc(p.tipo) + "</p><h2>" + esc(p.titulo) + "</h2>" +
+        '<div class="cu-mesa" id="cuMesa"></div>' + (p.texto ? '<p class="cu-texto">' + esc(p.texto) + "</p>" : "") + "</div>";
       var mesa = der.querySelector("#cuMesa");
       // ¿es un impreso que se hojea (portada vertical) o un juego de láminas?
       var tapa = new Image();
@@ -503,6 +504,18 @@
     P.web.forEach(function (s) { poner("Diseño web", /La Astilla/.test(s.tipo) ? "La Astilla en el Ojo" : s.titulo, "#/web/" + s.id); });
     return orden.filter(function (k) { return r[k]; }).map(function (k) { return [k, r[k]]; });
   }
+  /* «De dónde sale esto»: a la izquierda la escena (la pregunta del cliente como cita), a la derecha lo que pasó después;
+     la última frase queda destacada */
+  function origen(lineas) {
+    var l = lineas.filter(function (x) { return x !== "corte"; });
+    var esc1 = l[0].split(/:\s*/), contexto = esc1.length > 1 ? esc1[0] + ":" : "", cita = esc1.length > 1 ? esc1.slice(1).join(": ") : l[0];
+    var resto = l.slice(1), ult = resto.length ? resto[resto.length - 1] : "", corte = ult.lastIndexOf(". ");
+    var fin = corte > 0 ? esc(ult.slice(0, corte + 1)) + ' <strong>' + esc(ult.slice(corte + 2)) + "</strong>" : esc(ult);
+    return '<section class="cr-origen"><p class="pg-k">De dónde sale esto</p><div class="cr-escena">' +
+      '<figure class="cr-cita">' + (contexto ? "<figcaption>" + esc(contexto) + "</figcaption>" : "") + "<blockquote>" + esc(cita).replace(/«/g, "“").replace(/»/g, "”") + "</blockquote></figure>" +
+      '<div class="cr-despues">' + resto.slice(0, -1).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + (ult ? "<p>" + fin + "</p>" : "") + "</div></div></section>";
+  }
+
   function sobre(sub, el) {
     var s = P.sobre, c = P.contacto;
     var mani = s.manifiesto, cierre = mani[mani.length - 1].split(": ");
@@ -524,7 +537,7 @@
       "<p>" + esc(s.intro.replace(/^Soy [^.]+\.\s*/, "")) + "</p>" +
       '<p class="cr-bio">' + esc(s.bio.replace(/^Soy Diseñador Crossmedia\.\s*/, "")) + "</p>" +
       '<p class="cr-baja" aria-hidden="true">Sigue bajando ↓</p></div></div>' +
-      '<section class="cr-origen"><p class="pg-k">De dónde sale esto</p>' + s.origen.filter(function (l) { return l !== "corte"; }).map(function (l) { return "<p>" + esc(l) + "</p>"; }).join("") + "</section>" +
+      origen(s.origen) +
       '<section class="cr-reparto" aria-label="Reparto"><p class="pg-k">Reparto, según el proyecto</p><dl>' + reparto().map(function (x) {
         return '<div class="cr-fila"><dt>' + esc(x[0]) + "</dt><dd>" + x[1].map(function (p) { return '<a href="' + p.href + '">' + esc(p.t) + "</a>"; }).join(", ") + "</dd></div>";
       }).join("") + "</dl></section>" +

@@ -7,8 +7,14 @@
 .entrada.suelta{background:transparent;pointer-events:none}
 .entrada.fuera{opacity:0;transition:opacity .6s}
 .en-cam{position:absolute;display:block;opacity:0;max-width:none}
-.en-slot{position:absolute;overflow:hidden;background:#000;container-type:size}
-.en-slot video,.en-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.en-slot{position:absolute;overflow:hidden;background:rgb(0 0 0 / calc(1 - var(--k,0)));container-type:size;
+  /* --k va de 0 (el plano llena la pantalla) a 1 (la cámara se aleja): entonces el plano se mete en la zona activa
+     del visor, dentro de su borde negro, con esquinas y el reflejo del vidrio, para que se vea parte de la cámara */
+  --ins:calc(var(--k,0) * 6.3cqh) calc(var(--k,0) * 4.8cqw) calc(var(--k,0) * 7.2cqh) calc(var(--k,0) * 10.9cqw)}
+.en-slot video,.en-slot img{position:absolute;inset:var(--ins);width:auto;height:auto;object-fit:cover;opacity:0;border-radius:calc(var(--k,0) * 1.2cqh)}
+.en-slot::after{content:"";position:absolute;inset:var(--ins);border-radius:calc(var(--k,0) * 1.2cqh);pointer-events:none;opacity:var(--k,0);
+  background:linear-gradient(118deg,rgb(255 255 255 / .07) 0%,rgb(255 255 255 / .02) 34%,transparent 35%,transparent 100%),radial-gradient(120% 90% at 50% 45%,transparent 60%,rgb(0 0 0 / .35));
+  box-shadow:inset 0 0 0 1px rgb(0 0 0 / .5),inset 0 0 1.2cqh rgb(0 0 0 / .45)}
 .en-slot .on{opacity:1}
 .en-luz{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:0;
   background:radial-gradient(closest-side,rgba(255,226,180,.95),rgba(255,196,120,.45) 45%,rgba(255,170,90,0) 100%)}
@@ -16,7 +22,7 @@
 .en-sombra{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.72))}
 
 /* la pantalla de la cámara mientras graba */
-.en-osd{position:absolute;inset:0;pointer-events:none;opacity:0;color:#fff;font:600 max(5px,3.4cqh)/1 Figtree,system-ui,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.en-osd{position:absolute;inset:var(--ins);pointer-events:none;opacity:0;color:#fff;font:600 max(5px,3.4cqh)/1 Figtree,system-ui,sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .en-osd .rec{position:absolute;left:4cqw;top:5cqh;display:flex;align-items:center;gap:.5em}
 .en-osd .rec i{width:.8em;height:.8em;border-radius:50%;background:#e0413a;box-shadow:0 0 .6em #e0413a}
 .en-osd .tc{position:absolute;right:4cqw;top:5cqh;font-variant-numeric:tabular-nums}

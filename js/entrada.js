@@ -153,6 +153,7 @@
       R = pantalla(vt); pan = ease(vt / dur);
     } else if (b.cuarto) { k = 1; vt = dur; pan = 1; }
     camara(k, pan, R);
+    slot.style.setProperty("--k", b.zoom ? k.toFixed(3) : 0); // el plano se mete en el visor al alejarse
     cam.style.opacity = b.zoom ? 1 : 0;
     osd.style.opacity = b.zoom ? Math.min(1, local / .3) * (1 - Math.min(1, Math.max(0, (vt - 1.6) / .8))) : 0;
     tc.textContent = "00:00:" + String(Math.floor(t)).padStart(2, "0") + ":" + String(Math.floor((t % 1) * 24)).padStart(2, "0");

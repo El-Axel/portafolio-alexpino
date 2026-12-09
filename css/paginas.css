@@ -420,7 +420,7 @@ h2.sub,.pg-cuerpo section>h2{font-size:var(--fs-xl);margin-bottom:var(--s6)}
 .cu-b:hover{border-color:#2f2b26;background:rgba(47,43,38,.05)}
 .cu-b:focus-visible{outline:2px solid #2f2b26;outline-offset:2px}
 .cu-b:disabled{opacity:.35;cursor:default}
-.pg-cuerpo .cu-der>h2{font-family:'Krona One',sans-serif;font-weight:400;font-size:clamp(1.2rem,1.9vw,1.6rem);margin:0;color:#2f2b26}
+.pg-cuerpo .cu-der>h2,.pg-cuerpo .cu-der-in>h2{font-family:'Krona One',sans-serif;font-weight:400;font-size:clamp(1.2rem,1.9vw,1.6rem);margin:0;color:#2f2b26}
 .cu-texto{color:#4a443c;line-height:1.6;max-width:36em}
 
 /* ---- Sobre mí: el cuadro ---- */
@@ -524,7 +524,7 @@ h2.sub,.pg-cuerpo section>h2{font-size:var(--fs-xl);margin-bottom:var(--s6)}
 /* ajustes: las reglas generales de .pg-cuerpo no aplican dentro de los aparatos */
 .pg-cuerpo .cu-hoja{margin-top:0}
 .pg-cuerpo .cu-izq>h2{font:700 11px Figtree,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7a7064;margin:var(--s8) 0 var(--s4)}
-.pg-cuerpo .cu-der>h2{font-family:'Krona One',sans-serif;font-size:clamp(1.2rem,1.9vw,1.6rem);margin:0}
+.pg-cuerpo .cu-der>h2,.pg-cuerpo .cu-der-in>h2{font-family:'Krona One',sans-serif;font-size:clamp(1.2rem,1.9vw,1.6rem);margin:0}
 [data-skin="celular"] .disp-scroll{scrollbar-width:none}
 [data-skin="celular"] .disp-scroll::-webkit-scrollbar{display:none}
 @media (max-width:640px){
@@ -610,11 +610,25 @@ h2.sub,.pg-cuerpo section>h2{font-size:var(--fs-xl);margin-bottom:var(--s6)}
 .cm-mini:hover,.cm-mini:focus-visible{opacity:.9;outline:none}
 .cm-mini.on{opacity:1;transform:translateY(-6px)}
 .cm-mini.on::after,.cm-mini:focus-visible::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:3px;background:var(--sand)}
+/* como Lightroom: la foto entera arriba, sin nada encima; abajo, una banda propia con el nombre de la carpeta y la tira */
+.cm-pantalla{--banda:clamp(112px,16vh,140px);background:#101213}
+.cm-velo,.cm-sombra{display:none}
+.cm-foto{inset:0 0 var(--banda) 0;padding:clamp(10px,1.6vw,22px) clamp(56px,6vw,84px)}
+.cm-foto img{object-fit:contain}
+.cm-flecha{top:calc((100% - var(--banda)) / 2 - 22px)}
+.cm-abajo{left:0;right:0;bottom:0;height:var(--banda);display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:10px clamp(16px,3vw,40px) 0;background:#0a0c0c;border-top:1px solid rgba(244,241,234,.08);box-sizing:border-box}
+.cm-abajo .pg-k{display:inline}
+.pg-cuerpo .cm-titulo{margin:0;max-width:none;font:400 var(--fs-sm)/1.3 Figtree,sans-serif;color:var(--gris);text-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-tira{padding-top:10px;padding-bottom:12px}
+.cm-mini.on{transform:none;box-shadow:inset 0 0 0 2px var(--sand)}
+.cm-mini.on::after{display:none}
 
 /* ---- Sobre mí: los créditos finales ---- */
 [data-skin="cuadro"] .pg-cuerpo{max-width:none;padding:0 0 var(--s16)}
 .cr-hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(28px,4vw,56px) clamp(20px,6vw,88px) clamp(36px,4vw,64px)}
 .cr-foto{margin:0;aspect-ratio:3/4;max-height:72vh;overflow:hidden;justify-self:end;width:100%;max-width:440px}
+/* la foto va alineada con el texto: arriba con «Un portafolio de» y abajo con «Sigue bajando» */
+@media (min-width:761px){.cr-hero{align-items:stretch}.cr-hero .cr-foto{aspect-ratio:auto;height:100%;max-height:none;min-height:320px}}
 .cr-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.05)}
 .cr-quien{display:flex;flex-direction:column;gap:var(--s4)}
 .cr-quien .pg-k{margin:0}
@@ -632,9 +646,19 @@ h2.sub,.pg-cuerpo section>h2{font-size:var(--fs-xl);margin-bottom:var(--s6)}
 .cr-fila dd{margin:0;font-size:var(--fs-base)}
 .cr-fila a{text-decoration:none}
 .cr-fila a:hover{color:var(--sand);text-decoration:underline;text-underline-offset:4px}
-.cr-origen{text-align:center}
-.cr-origen p:not(.pg-k){margin:0 0 var(--s4);font-size:clamp(1.1rem,1.7vw,1.4rem);line-height:1.45}
-.cr-origen p:nth-of-type(3){color:var(--gris)}
+.pg-cuerpo .cr-origen{max-width:1040px}
+.cr-escena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;text-align:left}
+.cr-cita{margin:0;padding:clamp(24px,3.4vw,44px);background:rgba(42,81,89,.32);border-left:3px solid var(--teal,#2EA690);border-radius:4px}
+.cr-cita figcaption{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal,#2EA690);margin-bottom:var(--s4)}
+.cr-cita blockquote{margin:0;font:400 clamp(1.15rem,1.9vw,1.6rem)/1.4 'Krona One',sans-serif;color:var(--texto)}
+.cr-despues p{margin:0 0 var(--s4);font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.55;color:rgba(244,241,234,.8)}
+.cr-despues p:last-child{margin:0}
+.cr-despues strong{display:block;margin-top:var(--s3);font-weight:600;color:var(--sand)}
+@media (max-width:760px){.cr-escena{grid-template-columns:1fr}}
+/* el petróleo y el teal de la paleta también viven en esta página, no solo arena, negro y blanco */
+.cr-fila dt{color:var(--teal,#2EA690)}
+.cr-cuando{color:var(--teal,#2EA690) !important}
+.cr-paso{border-top-color:rgba(46,166,144,.55) !important}
 .cr-fin{display:flex;flex-direction:column;align-items:center;gap:var(--s6);text-align:center}
 .pg-cuerpo .cr-nota{margin:0;font:400 clamp(1.3rem,2.4vw,1.9rem)/1.35 'Krona One',sans-serif}
 .cr-nota span{color:var(--sand)}
@@ -652,7 +676,8 @@ h2.sub,.pg-cuerpo section>h2{font-size:var(--fs-xl);margin-bottom:var(--s6)}
   .cr-foto{justify-self:start;max-width:320px;max-height:none}
   .cr-fila{grid-template-columns:1fr;gap:2px}
   .cr-fila dt{text-align:left}
-  .cm-flecha{top:30%}
+  .cm-flecha{top:calc((100% - var(--banda)) / 2 - 22px)}
+  .cm-foto{padding:8px 8px}
 }
 @media (max-width:640px){
   .nv-pestanas{padding-left:4px}
@@ -702,3 +727,6 @@ h2.sub,.pg-cuerpo section>h2{font-size:var(--fs-xl);margin-bottom:var(--s6)}
 .cu-izq{position:relative}
 .cu-sello{position:absolute;top:clamp(10px,2vw,22px);right:clamp(10px,2vw,22px);width:clamp(44px,5vw,64px);height:clamp(44px,5vw,64px);display:grid;place-items:center;border:2px solid rgba(42,81,89,.55);border-radius:50%;transform:rotate(-9deg);opacity:.75;pointer-events:none}
 .cu-sello svg{width:56%;height:56%;fill:rgba(42,81,89,.7)}
+
+/* Diseño: la página derecha baja con el scroll (en el celular ya va debajo y se llega sola) */
+@media (min-width:761px){.cu-der-in{position:sticky;top:clamp(16px,2.4vw,32px)}}

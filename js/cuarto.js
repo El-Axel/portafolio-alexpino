@@ -10,12 +10,12 @@
   var D = "assets/cuarto/";
   var MV = "?v=20261215"; // súbelo cuando cambie un video o una toma final del cuarto
   var OBJ = [
-    { id: "edicion", sec: "audiovisual", nombre: "Audiovisual", sub: "la pantalla de edición",
+    { id: "edicion", sec: "audiovisual", nombre: "Audiovisual", sub: "la pantalla de edición", izq: true,
       hot: [56.4, 29, 9.9, 17.5], p: [50, 58], zs: 3, ida: "edicion", fin: "edicion-fin",
       // quad: las cuatro esquinas de la pantalla en la toma final (px de 1920×1072: arriba-izq, arriba-der, abajo-der, abajo-izq)
       quad: [566, 132, 1535, 85, 1523, 745, 565, 715], tipo: "pantalla", vista: null, intro: "editor" },
     { id: "web", sec: "web", nombre: "Web", sub: "la otra pantalla",
-      hot: [66.4, 29, 9.2, 16.5], p: [50, 24], zs: 3, ida: "web", fin: "web-fin",
+      hot: [66.4, 29, 9.2, 16.5], p: [50, 6], zs: 3, ida: "web", fin: "web-fin",
       quad: [566, 165, 1379, 192, 1379, 749, 566, 771], tipo: "pantalla", vista: null, intro: "web" },
     { id: "camara", sec: "fotografia", nombre: "Fotografía", sub: "la cámara",
       hot: [25.2, 35, 9.6, 58], p: [52, 9], zs: 2.2, ida: "camara", fin: "camara-fin",
@@ -26,7 +26,7 @@
     { id: "retrato", sec: "sobre-mi", nombre: "Sobre mí", sub: "mi retrato", izq: true,
       hot: [35.4, 9.4, 7, 21.8], p: [50, 45], zs: 3, ida: "retrato", fin: "retrato-fin",
       pant: [35.25, 10.6, 29.95, 77.8], tipo: "foto", vista: "assets/img/retrato-cuadro.webp" },
-    { id: "celular", sec: "contacto", nombre: "Contacto", sub: "el celular", izq: true,
+    { id: "celular", sec: "contacto", nombre: "Contacto", sub: "el celular",
       hot: [72, 50.6, 4.8, 4], p: [50, 50], zs: 5, ida: "celular", fin: "celular-fin",
       pant: [40.89, 13.62, 18.33, 73.13], tipo: "cel", vista: null },
     // tocarlo a él también lleva a «Sobre mí», con la misma toma del retrato
