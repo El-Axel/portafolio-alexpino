@@ -64,8 +64,3 @@
   to = "/#/audiovisual/videoclips"
   status = 301
 
-# Cualquier otra dirección que no exista lleva al cuarto (va al final: las de arriba y los archivos reales tienen prioridad)
-[[redirects]]
-  from = "/*"
-  to = "/"
-  status = 301
