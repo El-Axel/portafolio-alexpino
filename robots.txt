@@ -1,3 +1,2 @@
 User-agent: *
 Allow: /
-Sitemap: https://alexpino.netlify.app/sitemap.xml

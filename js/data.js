@@ -173,6 +173,42 @@ window.PORTFOLIO = {
       videos: [{ tipo: "local", src: "assets/video/nosfui-avance.mp4", poster: "assets/poster/nosfui-avance.jpg", titulo: "Avance del magazine" }, { tipo: "youtube", id: "pH4I3-CPcwU", inicio: 2365, embed: false, titulo: "Nos fui pues mijo" }]
     },
     {
+      id: "donde",
+      // los créditos del corto: «Director de fotografía» y «Cámara principal: Alexander Pino»; dirigido por Wilmer Buriticá
+      tt: ["Donde la música", "muere"], pantalla: "cine",
+      sala: "assets/poster/sala-donde.webp", salaVid: "assets/video/sala/donde.mp4",
+      pagina: "",
+      set: "cine",
+      titulo: "Donde la música muere",
+      cliente: "Cortometraje · Dirigido por Wilmer Buriticá",
+      anio: "2024",
+      roles: ["Dirección de fotografía", "Cámara principal"],
+      formato: "Cortometraje",
+      hice: ["Dirigí la fotografía.", "Fui el cámara principal."],
+      cifra: "",
+      descripcion: "Cortometraje: dirección de fotografía y cámara principal.",
+      /* PENDIENTE (Alex): «Aquí soy…», problema, proceso, solución y resultado. Mientras estén vacíos, no se muestran. */
+      caso: {},
+      videos: [{ tipo: "local", src: "assets/video/donde-la-musica-muere.mp4", poster: "assets/poster/donde-la-musica-muere.jpg", titulo: "Donde la música muere · corto completo" }]
+    },
+    {
+      id: "conaltura",
+      tt: ["Fachadas", "con Altura"], pantalla: "cine",
+      sala: "assets/poster/sala-conaltura.webp", salaVid: "assets/video/sala/conaltura.mp4",
+      pagina: "",
+      set: "cine",
+      titulo: "Fachadas con Altura",
+      cliente: "Consorcio Fachadas con Altura · Video corporativo",
+      anio: "2025",
+      roles: ["Cámara", "Edición"],
+      // PENDIENTE (Alex): «Aquí soy…» y el caso
+      formato: "Video corporativo",
+      cifra: "",
+      descripcion: "Video corporativo: el consorcio cuenta sus obras, del conjunto Teka al Mirador de Altagracia.",
+      caso: {},
+      videos: [{ tipo: "local", src: "assets/video/con-altura.mp4", poster: "assets/poster/con-altura.jpg", titulo: "Fachadas con Altura · video corporativo" }]
+    },
+    {
       id: "austin",
       // entrada de su página: título lleno + contorno y el formato de su pantalla (cine 2.39 · yt 16:9 · vertical 9:16 · tv 4:3 · multicam)
       tt: ["Austin", "Marchese"], pantalla: "yt",
@@ -228,10 +264,22 @@ window.PORTFOLIO = {
         resultado: "Las reservas subieron un 40 %. El contenido dejó de ser solo bonito y empezó a vender."
       },
       videos: [
-        { tipo: "local", vertical: true, src: "assets/video/la-cepa-vacaciones.mp4", poster: "assets/poster/la-cepa-vacaciones.webp", titulo: "Vacaciones en La Cepa" },
+        { tipo: "local", vertical: true, src: "assets/video/lacepa/vacaciones.mp4", poster: "assets/poster/lacepa/vacaciones.jpg", titulo: "Vacaciones en La Cepa" },
+        { tipo: "local", vertical: true, src: "assets/video/lacepa/primer-comensal.mp4", poster: "assets/poster/lacepa/primer-comensal.jpg", titulo: "Primer comensal" },
+        { tipo: "local", vertical: true, src: "assets/video/lacepa/hay-algo-que-no-se-ve.mp4", poster: "assets/poster/lacepa/hay-algo-que-no-se-ve.jpg", titulo: "Hay algo que no se ve" },
+        { tipo: "local", vertical: true, src: "assets/video/lacepa/la-sobremesa.mp4", poster: "assets/poster/lacepa/la-sobremesa.jpg", titulo: "La sobremesa" },
+        { tipo: "local", vertical: true, src: "assets/video/lacepa/octubre.mp4", poster: "assets/poster/lacepa/octubre.jpg", titulo: "Octubre" },
+        { tipo: "local", vertical: true, src: "assets/video/lacepa/pereira-te-espera.mp4", poster: "assets/poster/lacepa/pereira-te-espera.jpg", titulo: "Pereira te espera" },
+        { tipo: "local", vertical: true, src: "assets/video/lacepa/plan-pareja.mp4", poster: "assets/poster/lacepa/plan-pareja.jpg", titulo: "Plan pareja" },
         { tipo: "local", vertical: true, src: "assets/video/corto-01.mp4", poster: "assets/poster/corto-01.webp", titulo: "Volver a La Cepa" },
         { tipo: "local", vertical: true, src: "assets/video/corto-03.mp4", poster: "assets/poster/corto-03.webp", titulo: "Cocina y barra" },
-        { tipo: "local", vertical: true, src: "assets/video/corto-05.mp4", poster: "assets/poster/corto-05.webp", titulo: "Sabores que cuentan historias" }
+        { tipo: "local", vertical: true, src: "assets/video/corto-05.mp4", poster: "assets/poster/corto-05.webp", titulo: "Sabores que cuentan historias" },
+        // horizontales: para las pantallas del hotel
+        { tipo: "local", src: "assets/video/lacepa/diciembre-1.mp4", poster: "assets/poster/lacepa/diciembre-1.jpg", titulo: "Diciembre tiene algo particular" },
+        { tipo: "local", src: "assets/video/lacepa/diciembre-2.mp4", poster: "assets/poster/lacepa/diciembre-2.jpg", titulo: "Pereira en diciembre es otra cosa" },
+        { tipo: "local", src: "assets/video/lacepa/diciembre-3.mp4", poster: "assets/poster/lacepa/diciembre-3.jpg", titulo: "Una carta nueva" },
+        { tipo: "local", src: "assets/video/lacepa/hotel-y-la-cepa.mp4", poster: "assets/poster/lacepa/hotel-y-la-cepa.jpg", titulo: "Hotel Pinares Plaza y La Cepa" },
+        { tipo: "local", src: "assets/video/lacepa/restaurante-la-cepa.mp4", poster: "assets/poster/lacepa/restaurante-la-cepa.jpg", titulo: "Restaurante La Cepa" }
       ],
       verTambien: { texto: "Ver la carta y el hablador", href: "diseno.html#carta-la-cepa" }
     },
@@ -314,6 +362,44 @@ window.PORTFOLIO = {
       { src: "assets/foto/artistica/arti-12.jpg", m: "assets/foto/artistica/arti-12-m.jpg", w: 640, h: 427 }
     ],
     institucional: [
+      // Creative Mornings: «Altitud» (octubre) y «Devoción» (noviembre)
+      { src: "assets/foto/institucional/cm-01.jpg", m: "assets/foto/institucional/cm-01-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-02.jpg", m: "assets/foto/institucional/cm-02-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-03.jpg", m: "assets/foto/institucional/cm-03-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-04.jpg", m: "assets/foto/institucional/cm-04-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-05.jpg", m: "assets/foto/institucional/cm-05-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-06.jpg", m: "assets/foto/institucional/cm-06-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-07.jpg", m: "assets/foto/institucional/cm-07-m.jpg", w: 438, h: 640 },
+      { src: "assets/foto/institucional/cm-08.jpg", m: "assets/foto/institucional/cm-08-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-09.jpg", m: "assets/foto/institucional/cm-09-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-10.jpg", m: "assets/foto/institucional/cm-10-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-11.jpg", m: "assets/foto/institucional/cm-11-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-12.jpg", m: "assets/foto/institucional/cm-12-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-13.jpg", m: "assets/foto/institucional/cm-13-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-14.jpg", m: "assets/foto/institucional/cm-14-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-15.jpg", m: "assets/foto/institucional/cm-15-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-16.jpg", m: "assets/foto/institucional/cm-16-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-17.jpg", m: "assets/foto/institucional/cm-17-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-18.jpg", m: "assets/foto/institucional/cm-18-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-19.jpg", m: "assets/foto/institucional/cm-19-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-20.jpg", m: "assets/foto/institucional/cm-20-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-21.jpg", m: "assets/foto/institucional/cm-21-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-22.jpg", m: "assets/foto/institucional/cm-22-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-23.jpg", m: "assets/foto/institucional/cm-23-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-24.jpg", m: "assets/foto/institucional/cm-24-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-25.jpg", m: "assets/foto/institucional/cm-25-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-26.jpg", m: "assets/foto/institucional/cm-26-m.jpg", w: 640, h: 427 },
+      { src: "assets/foto/institucional/cm-27.jpg", m: "assets/foto/institucional/cm-27-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-28.jpg", m: "assets/foto/institucional/cm-28-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-29.jpg", m: "assets/foto/institucional/cm-29-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-30.jpg", m: "assets/foto/institucional/cm-30-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-31.jpg", m: "assets/foto/institucional/cm-31-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-32.jpg", m: "assets/foto/institucional/cm-32-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-33.jpg", m: "assets/foto/institucional/cm-33-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-34.jpg", m: "assets/foto/institucional/cm-34-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-35.jpg", m: "assets/foto/institucional/cm-35-m.jpg", w: 427, h: 640 },
+      { src: "assets/foto/institucional/cm-36.jpg", m: "assets/foto/institucional/cm-36-m.jpg", w: 640, h: 427 },
+      // Areandina
       { src: "assets/foto/institucional/inst-01.jpg", m: "assets/foto/institucional/inst-01-m.jpg", w: 640, h: 427 },
       { src: "assets/foto/institucional/inst-02.jpg", m: "assets/foto/institucional/inst-02-m.jpg", w: 640, h: 427 },
       { src: "assets/foto/institucional/inst-03.jpg", m: "assets/foto/institucional/inst-03-m.jpg", w: 640, h: 427 },
@@ -356,11 +442,60 @@ window.PORTFOLIO = {
   /* Reels: todo el formato vertical y corto en una sola sección. */
   reels: [
     {
-      "src": "assets/video/la-cepa-vacaciones.mp4",
-      "poster": "assets/poster/la-cepa-vacaciones.webp",
+      "src": "assets/video/activa-inmobiliaria.mp4",
+      "poster": "assets/poster/activa-inmobiliaria.jpg",
+      "titulo": "Activa Inmobiliaria",
+      "cliente": "Activa Inmobiliaria",
+      "dur": "1:04"
+    },
+    {
+      "src": "assets/video/lacepa/vacaciones.mp4",
+      "poster": "assets/poster/lacepa/vacaciones.jpg",
       "titulo": "Vacaciones en La Cepa",
       "cliente": "La Cepa · Hotel Pinares Plaza",
       "dur": "0:20"
+    },
+    {
+      "src": "assets/video/lacepa/primer-comensal.mp4",
+      "poster": "assets/poster/lacepa/primer-comensal.jpg",
+      "titulo": "Primer comensal",
+      "cliente": "La Cepa · Hotel Pinares Plaza",
+      "dur": "0:21"
+    },
+    {
+      "src": "assets/video/lacepa/hay-algo-que-no-se-ve.mp4",
+      "poster": "assets/poster/lacepa/hay-algo-que-no-se-ve.jpg",
+      "titulo": "Hay algo que no se ve",
+      "cliente": "La Cepa · Hotel Pinares Plaza",
+      "dur": "0:34"
+    },
+    {
+      "src": "assets/video/lacepa/la-sobremesa.mp4",
+      "poster": "assets/poster/lacepa/la-sobremesa.jpg",
+      "titulo": "La sobremesa",
+      "cliente": "La Cepa · Hotel Pinares Plaza",
+      "dur": "0:20"
+    },
+    {
+      "src": "assets/video/lacepa/octubre.mp4",
+      "poster": "assets/poster/lacepa/octubre.jpg",
+      "titulo": "Octubre",
+      "cliente": "La Cepa · Hotel Pinares Plaza",
+      "dur": "0:18"
+    },
+    {
+      "src": "assets/video/lacepa/pereira-te-espera.mp4",
+      "poster": "assets/poster/lacepa/pereira-te-espera.jpg",
+      "titulo": "Pereira te espera",
+      "cliente": "La Cepa · Hotel Pinares Plaza",
+      "dur": "0:21"
+    },
+    {
+      "src": "assets/video/lacepa/plan-pareja.mp4",
+      "poster": "assets/poster/lacepa/plan-pareja.jpg",
+      "titulo": "Plan pareja",
+      "cliente": "La Cepa · Hotel Pinares Plaza",
+      "dur": "0:26"
     },
     {
       "src": "assets/video/san-isidro.mp4",
@@ -736,7 +871,7 @@ window.PORTFOLIO = {
     { id: "gladys", grupo: "cero", titulo: "Gladys del Campo", tipo: "Sitio homenaje", url: "https://gladydelcampo.netlify.app/", img: "assets/web/gladys.jpg", larga: "assets/web/largas/gladys.jpg", anio: "2025",
       hice: "Todo el sitio: diseño, código y contenido.", con: "Código · HTML, CSS y JavaScript",
       funciona: "Cuenta la vida de una pionera de la radio y la televisión colombiana en cuatro paradas: inicio, biografía, carrera y legado." },
-    { id: "finanzas", grupo: "cero", titulo: "Mis Finanzas", tipo: "App web de presupuesto personal", url: "https://finanzas-personale.netlify.app/", img: "", anio: "",
+    { id: "finanzas", grupo: "cero", titulo: "Mis Finanzas", tipo: "App web de presupuesto personal", url: "https://finanzas-personale.netlify.app/", img: "", larga: "assets/web/largas/finanzas.jpg", anio: "",
       hice: "Todo: la idea, el diseño y el código.", con: "Código · HTML, CSS y JavaScript",
       funciona: "Escribes un gasto como en WhatsApp («almuerzo 25000») y queda anotado. Muestra lo que te queda en el mes, lo pendiente y las metas de ahorro, con respaldo en archivo o en Google." },
     { id: "audigesco", grupo: "modificadas", titulo: "Audigesco", tipo: "Firma contable y de SST · Pereira", url: "https://audigesco.com/", img: "assets/web/audigesco.jpg", larga: "assets/web/largas/audigesco.jpg", anio: "",

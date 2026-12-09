@@ -1,5 +1,5 @@
-# Material en bruto: no se publica (se sacan clips comprimidos a assets/video)
-Videos/
+.DS_Store
+Thumbs.db
 
-# originales de fotos (pesados); al sitio van las versiones optimizadas en assets/img
-assets/img/nuevas/
+# copias de alta calidad del material (pesadas): no se publican
+fuente/

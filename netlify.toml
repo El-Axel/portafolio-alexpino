@@ -5,3 +5,61 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Las direcciones del sitio anterior llevan a su parte del cuarto
+[[redirects]]
+  from = "/audiovisual*"
+  to = "/#/audiovisual"
+  status = 301
+[[redirects]]
+  from = "/diseno*"
+  to = "/#/diseno"
+  status = 301
+[[redirects]]
+  from = "/grafico*"
+  to = "/#/diseno"
+  status = 301
+[[redirects]]
+  from = "/editorial*"
+  to = "/#/diseno"
+  status = 301
+[[redirects]]
+  from = "/web*"
+  to = "/#/web"
+  status = 301
+[[redirects]]
+  from = "/sobre-mi*"
+  to = "/#/sobre-mi"
+  status = 301
+[[redirects]]
+  from = "/contacto*"
+  to = "/#/contacto"
+  status = 301
+[[redirects]]
+  from = "/proyecto-austin*"
+  to = "/#/audiovisual/austin"
+  status = 301
+[[redirects]]
+  from = "/proyecto-la-cepa*"
+  to = "/#/audiovisual/lacepa"
+  status = 301
+[[redirects]]
+  from = "/proyecto-nos-fui-pues-mijo*"
+  to = "/#/audiovisual/nosfui"
+  status = 301
+[[redirects]]
+  from = "/proyecto-paisajes-intimos*"
+  to = "/#/audiovisual/ckabai"
+  status = 301
+[[redirects]]
+  from = "/proyecto-pregon-de-la-plaza*"
+  to = "/#/audiovisual/pregon"
+  status = 301
+[[redirects]]
+  from = "/proyecto-telecafe*"
+  to = "/#/audiovisual/telecafe"
+  status = 301
+[[redirects]]
+  from = "/proyecto-videoclips*"
+  to = "/#/audiovisual/videoclips"
+  status = 301
