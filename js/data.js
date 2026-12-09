@@ -11,6 +11,13 @@ window.PORTFOLIO = {
     behance: "https://www.behance.net/alexandpinoca1",
     whatsapp: "573042969936", // mensaje inicial abajo
     mensajeWhatsapp: "👋 ¡Hola Alex! Vi tu portafolio y quiero hablar de un proyecto contigo 🎬", // mensaje si no eligen nada (WhatsApp y correo)
+    /* la app para los clientes (también sirve a otros freelancers): sale en Contacto, debajo del pedido por WhatsApp */
+    app: {
+      nombre: "Claqueta",
+      url: "https://claqueta-alexpino.netlify.app/",
+      cliente: "Ahí ves los rodajes que tenemos disponibles, las fechas y las notas, me dejas notas a mí y me pides lo que necesites.",
+      freelance: "¿Eres freelancer? También te sirve para manejar tus clientes, agendar, cotizar y llevar tus finanzas."
+    },
     /* "Arma tu pedido": tres preguntas rápidas que llenan el mensaje de WhatsApp.
        Cambia, quita o agrega opciones. Si borras "presupuesto", esa pregunta desaparece. */
     brief: {

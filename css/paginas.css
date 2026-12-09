@@ -730,3 +730,15 @@ h2.sub,.pg-cuerpo section>h2{font-size:var(--fs-xl);margin-bottom:var(--s6)}
 
 /* Diseño: la página derecha baja con el scroll (en el celular ya va debajo y se llega sola) */
 @media (min-width:761px){.cu-der-in{position:sticky;top:clamp(16px,2.4vw,32px)}}
+
+/* Contacto: la app para clientes */
+.app-cliente{margin-top:1.4em;display:flex;flex-direction:column;gap:.5em}
+.app-cliente h2.burbuja{font-weight:400}
+.app-tarjeta{max-width:560px;padding:1em 1.1em;background:rgba(42,81,89,.35);border-left:3px solid var(--teal,#2EA690);border-radius:4px}
+.app-tarjeta p{margin:0 0 .6em;line-height:1.45;color:rgba(244,241,234,.86)}
+.app-tarjeta .app-nombre{font:400 1.25em/1.2 'Krona One',sans-serif;color:var(--texto)}
+.app-tarjeta .acciones{margin:.8em 0 .5em}
+.app-tarjeta .app-nota{font-size:.85em;color:var(--gris)}
+.app-tarjeta .app-free{margin:.8em 0 0;padding-top:.7em;border-top:1px solid rgba(244,241,234,.12);font-size:.9em;color:var(--gris)}
+[data-skin="celular"] .app-tarjeta{max-width:none}
+[data-skin="celular"] .app-tarjeta .btn{font-size:.85em;padding:.55em 1em}

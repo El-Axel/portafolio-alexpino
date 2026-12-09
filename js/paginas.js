@@ -565,6 +565,9 @@
         }).join("") + "</div></fieldset>";
       }).join("") +
       '<p class="acciones"><a class="btn btn-grande" id="wa" target="_blank" rel="noopener">Escribir por WhatsApp</a></p></form>' +
+      (c.app ? '<section class="app-cliente"><h2 class="burbuja">¿Ya eres cliente? Descarga la app 📲</h2><div class="app-tarjeta"><p class="app-nombre">' + esc(c.app.nombre) + "</p>" +
+        "<p>" + esc(c.app.cliente) + '</p><p class="acciones"><a class="btn" href="' + esc(c.app.url) + '" target="_blank" rel="noopener">Abrir ' + esc(c.app.nombre) + " ↗</a></p>" +
+        '<p class="app-nota">Ábrela en tu celular y agrégala a la pantalla de inicio.</p>' + (c.app.freelance ? '<p class="app-free">' + esc(c.app.freelance) + "</p>" : "") + "</div></section>" : "") +
       '<section class="canales"><h2 class="burbuja">O escríbeme por donde prefieras:</h2><ul>' +
       '<li><span>Correo</span><a href="mailto:' + esc(c.correo) + '?subject=' + encodeURIComponent("Proyecto desde tu portafolio") + '">' + esc(c.correo) + "</a></li>" +
       '<li><span>Teléfono</span><a href="tel:' + esc(c.telefono.replace(/\s/g, "")) + '">' + esc(c.telefono) + "</a></li>" +
